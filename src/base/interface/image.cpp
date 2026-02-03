@@ -95,7 +95,7 @@ QPair<grpc::Status, image::ListDBReply> Image::_listDBImage(const image::ListDBR
     RPC_IMPL(image::ListDBReply, image::Image::NewStub, ListDB);
 }
 
-QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest &req, const QString &imageFile, const QString &signFile)
+QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest &req, const QString &imageFile)
 {
     /*注册任务*/
     const QString rpcId = __func__ + QUuid::createUuid().toString();
