@@ -139,38 +139,6 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
     size_t n;
     char buf[CHUNK_SIZE];
 
-    // 检测签名文件
-    if (!signFile.isEmpty())
-    {
-        QFile sigFile(signFile);
-        if (!sigFile.open(QIODevice::ReadOnly) || sigFile.size() > 8192 || sigFile.size() == 0)
-        {
-            KLOG_WARNING() << "Failed to open " << signFile;
-            imgFile.close();
-            r.first = grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
-                                   QObject::tr("Invalid Argument").toStdString());
-            emit Common::getInstance().transferImageFinished(name, version);
-            TaskManager::instance().unregisterTask(rpcId);
-            return r;
-        }
-
-        auto signContent = sigFile.readAll();
-        if (signContent.size() == 0)
-        {
-            // 读取签名文件错误
-            KLOG_WARNING() << "Read sign file " << signFile << "faild.";
-            r.first = grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
-                                   QObject::tr("Invalid Argument").toStdString());
-            emit Common::getInstance().transferImageFinished(name, version);
-            sigFile.close();
-            imgFile.close();
-            TaskManager::instance().unregisterTask(rpcId);
-            return r;
-        }
-        sigFile.close();
-        req.mutable_sign()->set_chunk_data(signContent.data(), signContent.size());
-    }
-
     auto stream = image::Image::NewStub(chan)->Upload(context.data(), &r.second);
     if (!stream->Write(req))
     {
