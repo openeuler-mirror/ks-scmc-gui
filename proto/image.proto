@@ -48,10 +48,12 @@ message UploadReply {
     int64 image_id = 1;  // in db
 }
 
+// 签名已内置于镜像文件中，由后端根据是否开启校验对镜像内签名验签，不再单独传 sign
 message UpdateRequest {
+    reserved 3;
+    reserved "sign";
     int64      image_id   = 1;
     UploadInfo info       = 2;
-    SignInfo   sign       = 3;
     bytes      chunk_data = 4;
 }
 
