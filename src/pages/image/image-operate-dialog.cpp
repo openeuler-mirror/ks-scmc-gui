@@ -177,7 +177,6 @@ void ImageOperateDialog::updateParamDeal()
     updateInfo.insert("Image Version", version);
     updateInfo.insert("Image Description", desc);
     updateInfo.insert("Image File", imageFile);
-    updateInfo.insert("Sign File", m_securityOpen ? signFile : "");
     emit sigUpdateSave(updateInfo);
     close();
 }
