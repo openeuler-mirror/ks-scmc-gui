@@ -753,21 +753,12 @@ void ImageListPage::updateSaveSlot(QMap<QString, QString> Info)
         QString suffix = "." + QFileInfo(imageFile).suffix();
         pInfo->set_type(suffix.toStdString());
         pInfo->set_checksum(strSha256.toStdString());
-
-        if (!signFile.isEmpty())
-        {
-            auto pSignInfo = request.mutable_sign();
-            QFileInfo fileInfo = QFileInfo(signFile);
-            KLOG_DEBUG() << "Get sign file info:" << signFile << fileInfo.fileName() << "file size: " << fileInfo.size();
-            pSignInfo->set_size(fileInfo.size());
-            pSignInfo->mutable_chunk_data();
-        }
     }
 
     pInfo->set_size(fileSize);
 
     Common::getInstance().stopTransfer(Info["Image Name"], Info["Image Version"], false);
-    Image::getInstance().updateImage(m_objId, request, imageFile, Info["Sign File"]);
+    Image::getInstance().updateImage(m_objId, request, imageFile);
 }
 
 void ImageListPage::downloadSaveSlot(QMap<QString, QString> Info)
