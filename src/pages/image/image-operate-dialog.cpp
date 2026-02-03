@@ -78,17 +78,15 @@ void ImageOperateDialog::initUI()
     connect(imageFileBtn, &QPushButton::clicked, this, &ImageOperateDialog::selectImage);
     initLineEdit(ui->lineEditImageFile, imageFileBtn);
 
-    QPushButton *imageSignBtn = new QPushButton(this);
-    imageSignBtn->setFocusPolicy(Qt::NoFocus);
-    connect(imageSignBtn, &QPushButton::clicked, this, &ImageOperateDialog::selectSign);
-    initLineEdit(ui->lineEditImageSign, imageSignBtn);
-
     if (m_type == IMAGE_OPERATE_TYPE_UPLOAD)
     {
         ui->labFile->setText(QString("<font color=red>*</font>%1").arg(tr("Image Select")));
-        m_securityOpen ? ui->labSign->setText(QString("<font color=red>*</font>%1").arg(tr("Signature file")))
-                       : ui->labSign->setText(tr("Signature file"));
     }
+
+    // 取消签名文件：签名已内置于镜像中，不再单独选择/上传，后端按配置验签；镜像审核、审核开关保留
+    ui->labSign->setVisible(false);
+    ui->lineEditImageSign->setVisible(false);
+    ui->label_tip_sign->setVisible(false);
 
     connect(ui->textDesc, &QTextEdit::textChanged, this, &ImageOperateDialog::limitLength);
 }
