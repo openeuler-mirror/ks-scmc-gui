@@ -122,7 +122,7 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
     if (Common::getInstance().getAuthKey().size() > 0)
         context->AddMetadata("authorization", Common::getInstance().getAuthKey());
 
-    // 检测镜像文件
+    // 检测镜像文件（签名已内置于镜像，后端按配置验签）
     QFile imgFile(imageFile);
     if (!imgFile.open(QIODevice::ReadOnly))
     {
