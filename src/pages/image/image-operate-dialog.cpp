@@ -110,9 +110,8 @@ void ImageOperateDialog::UploadParamDeal()
     QString version = ui->lineEditVersion->text().trimmed();
     QString desc = ui->textDesc->toPlainText();
     QString imageFile = ui->lineEditImageFile->text();
-    QString signFile = ui->lineEditImageSign->text();
 
-    if (name.isEmpty() || version.isEmpty() || imageFile.isEmpty() || (m_securityOpen && signFile.isEmpty()))
+    if (name.isEmpty() || version.isEmpty() || imageFile.isEmpty())
     {
         MessageDialog::message(tr("Upload Image"),
                                tr("Upload Image failed!"),
