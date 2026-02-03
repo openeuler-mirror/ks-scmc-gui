@@ -143,80 +143,32 @@ void ImageOperateDialog::updateParamDeal()
     QString desc = ui->textDesc->toPlainText();
     QString imageFile = ui->lineEditImageFile->text();
     QString imageId = m_imageId;
-    QString signFile = ui->lineEditImageSign->text();
 
     KLOG_DEBUG() << "Update image."
                  << "name: " << name
                  << "version: " << version
                  << "image id: " << imageId
                  << "desc: " << desc
-                 << "sign file:" << signFile
                  << "image file: " << imageFile;
 
-    // 逻辑没有问题，用户如果想把desc变空，只能将镜像和签名重新传一次
-    if (m_securityOpen)
+    if (imageFile.isEmpty() && desc.isEmpty())
     {
-        if (imageFile.isEmpty() && signFile.isEmpty() && desc.isEmpty())
-        {
-            MessageDialog::message(tr("Update Image"),
-                                   tr("Update Image failed!"),
-                                   tr("Please improve the content!"),
-                                   ":/images/warning.svg",
-                                   MessageDialog::StandardButton::Ok);
-            return;
-        }
-
-        if (imageFile.isEmpty() && !signFile.isEmpty())
-        {
-            ui->label_tip_image->setText(tr("Please input image file!"));
-            return;
-        }
-        else if (signFile.isEmpty() && !imageFile.isEmpty())
-        {
-            ui->label_tip_sign->setText(tr("Please input signature file!"));
-            return;
-        }
-        else if (!imageFile.isEmpty() && !signFile.isEmpty())
-        {
-            QFile fileImage(imageFile);
-            QFile fileSign(signFile);
-
-            if (!fileImage.open(QIODevice::ReadOnly))
-            {
-                ui->label_tip_image->setText(tr("Can't open image file!"));
-                return;
-            }
-            fileImage.close();
-
-            if (!fileSign.open(QIODevice::ReadOnly))
-            {
-                ui->label_tip_sign->setText(tr("Can't open signature file!"));
-                return;
-            }
-            fileSign.close();
-        }
+        MessageDialog::message(tr("Update Image"),
+                               tr("Update Image failed!"),
+                               tr("Please improve the content!"),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
     }
-    else
+    if (!imageFile.isEmpty())
     {
-        if (imageFile.isEmpty() && desc.isEmpty())
+        QFile fileImage(imageFile);
+        if (!fileImage.open(QIODevice::ReadOnly))
         {
-            MessageDialog::message(tr("Update Image"),
-                                   tr("Update Image failed!"),
-                                   tr("Please improve the content!"),
-                                   ":/images/warning.svg",
-                                   MessageDialog::StandardButton::Ok);
+            ui->label_tip_image->setText(tr("Can't open image file!"));
             return;
         }
-        else if (!imageFile.isEmpty())
-        {
-            QFile fileImage(imageFile);
-            if (!fileImage.open(QIODevice::ReadOnly))
-            {
-                ui->label_tip_image->setText(tr("Can't open image file!"));
-                return;
-            }
-            fileImage.close();
-        }
+        fileImage.close();
     }
 
     QMap<QString, QString> updateInfo;
