@@ -98,7 +98,11 @@ void FileProtectionPage::getUpdateFileProtectFinished(const QString objId, const
         return;
     }
 
-    NotificationManager::sendNotify(tr("Successful to update node protected files!"), "");
+    MessageDialog::message(tr("Node file protection"),
+                           tr("Operation succeeded!"),
+                           tr("File protection configuration saved successfully!"),
+                           ":/images/success.svg",
+                           MessageDialog::StandardButton::Ok);
 }
 
 void FileProtectionPage::getFileProtectFinished(const QString objId, const QPair<grpc::Status, node::GetFileProtectReply> &reply)
