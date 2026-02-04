@@ -3262,6 +3262,11 @@ Instruction</source>
         <translation>停用</translation>
     </message>
     <message>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="214"/>
+        <source>"Operation succeeded!"</source>
+        <translation>操作成功！</translation>
+    </message>
+    <message>
         <location filename="../src/pages/node/network/network-list-page.cpp" line="215"/>
         <source>Create virt interface failed!</source>
         <translation>创建虚拟网卡失败！</translation>
