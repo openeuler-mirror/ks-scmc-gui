@@ -1624,6 +1624,11 @@ The first characters must be letter or digit</source>
         <translation>更新节点文件保护成功！</translation>
     </message>
     <message>
+        <location filename="../src/pages/node/security-configuration/file-protection-page.cpp" line="102"/>
+        <source>File protection configuration saved successfully!</source>
+        <translation>文件保护配置保存成功！</translation>
+    </message>
+    <message>
         <location filename="../src/pages/node/security-configuration/file-protection-page.cpp" line="111"/>
         <location filename="../src/pages/node/security-configuration/file-protection-page.cpp" line="118"/>
         <source>Failed to get node protected files!</source>
