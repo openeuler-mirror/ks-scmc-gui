@@ -1397,6 +1397,12 @@ void ContainerSetting::getUpdateContainerResult(QString objId, const QPair<grpc:
     {
         sigUpdateContainer();
         close();
+
+        MessageDialog::message(tr("Update Container"),
+                               tr("Operation succeeded!"),
+                               tr("Update container success!"),
+                               ":/images/success.svg",
+                               MessageDialog::StandardButton::Ok);
     }
     else
     {
