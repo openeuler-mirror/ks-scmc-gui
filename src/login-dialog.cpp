@@ -27,18 +27,24 @@
 #include "user-configuration.h"
 
 #define TIMEOUT 300
+#define MAX_RECENT_USERNAMES 5
+#define GROUP_RECENT_LOGINS "RecentLogins"
+#define KEY_RECENT_LIST "List"
+#define RECENT_LIST_SEP "\x1f"
 
 using namespace CryptoPP;
 using namespace grpc;
 
 LoginDialog::LoginDialog(QWidget *parent) : KiranTitlebarWindow(parent),
                                             ui(new Ui::LoginDialog),
+                                            m_comboUsername(nullptr),
                                             m_mainWindow(nullptr),
                                             m_serverCfgDlg(nullptr),
                                             m_activateDialog(nullptr),
                                             m_licenseProxy(nullptr),
                                             m_isLogin(false),
-                                            m_isSessionExpired(false)
+                                            m_isSessionExpired(false),
+                                            m_userIcon(nullptr)
 {
     ui->setupUi(getWindowContentWidget());
 
