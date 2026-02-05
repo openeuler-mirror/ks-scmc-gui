@@ -77,3 +77,64 @@ void DiskConfTab::getSpeed(container::ResourceLimit* cfg)
     cfg->set_disk_rbw(readSpeed);
     cfg->set_disk_wbw(writeSpeed);
 }
+
+void DiskConfTab::setDiskLimit(container::ResourceLimit* cfg)
+{
+    if (!cfg)
+        return;
+
+    double diskLimitMB = cfg->disk_limit();
+    if (diskLimitMB > 0.0)
+    {
+        // 转换为 GB 显示
+        double diskLimitGB = diskLimitMB / 1024.0;
+        ui->lineEdit_disk_size->setText(QString::number(diskLimitGB, 'f', 2));
+    }
+    else
+    {
+        // 如果没有设置限制，默认显示 5GB
+        ui->lineEdit_disk_size->setText("5");
+    }
+    
+    KLOG_INFO() << "Get disk limit from backend:"
+                << "disk limit:" << diskLimitMB << "MB";
+}
+
+bool DiskConfTab::getDiskLimit(container::ResourceLimit* cfg, QString& errMsg)
+{
+    if (!cfg)
+        return false;
+
+    QString diskSizeText = ui->lineEdit_disk_size->text().trimmed();
+    if (diskSizeText.isEmpty())
+    {
+        // 如果为空，设置为默认值 5GB
+        diskSizeText = "5";
+        ui->lineEdit_disk_size->setText(diskSizeText);
+    }
+
+    bool ok = false;
+    double diskSizeGB = diskSizeText.toDouble(&ok);
+    if (!ok || diskSizeGB <= 0)
+    {
+        errMsg = tr("Disk size limit must be a positive number");
+        return false;
+    }
+
+    // 检查最大值：1000GB
+    if (diskSizeGB > 1000.0)
+    {
+        errMsg = tr("Disk size limit cannot exceed 1000 GB");
+        return false;
+    }
+
+    // 转换为 MB
+    double diskSizeMB = diskSizeGB * 1024.0;
+
+    cfg->set_disk_limit(diskSizeMB);
+    
+    KLOG_INFO() << "Set disk limit to backend:"
+                << "disk limit:" << diskSizeMB << "MB";
+
+    return true;
+}
