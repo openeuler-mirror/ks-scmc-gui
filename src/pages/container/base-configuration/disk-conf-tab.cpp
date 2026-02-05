@@ -18,15 +18,28 @@ DiskConfTab::DiskConfTab(QWidget* parent) : QWidget(parent),
 
     ui->lineEdit_read_speed->setTextMargins(10, 0, 0, 0);
     ui->lineEdit_write_speed->setTextMargins(10, 0, 0, 0);
+    ui->lineEdit_disk_size->setTextMargins(10, 0, 0, 0);
+    ui->lineEdit_disk_name->setTextMargins(10, 0, 0, 0);
+    ui->lineEdit_mount_point->setTextMargins(10, 0, 0, 0);
 
     ui->lineEdit_read_speed->setPlaceholderText(tr("0-4096, default 0"));
     ui->lineEdit_write_speed->setPlaceholderText(tr("0-4096, default 0"));
+    ui->lineEdit_disk_size->setPlaceholderText(tr("Disk size limit in GB, default 5"));
 
     ui->lineEdit_read_speed->setText("0");
     ui->lineEdit_write_speed->setText("0");
+    ui->lineEdit_disk_size->setText("5");  // 默认 5GB
+    
+    // 磁盘名和挂载点固定为根分区的值，设置为只读
+    // 目前只支持根分区的限制和修改，后续会考虑支持其他分区
+    ui->lineEdit_disk_name->setText(tr("Root Disk"));  // 固定值：根磁盘
+    ui->lineEdit_mount_point->setText("/");  // 固定值：根目录挂载点
+    ui->lineEdit_disk_name->setReadOnly(true);
+    ui->lineEdit_mount_point->setReadOnly(true);
 
     ui->lineEdit_read_speed->setValidator(new QIntValidator(0, 4096));
     ui->lineEdit_write_speed->setValidator(new QIntValidator(0, 4096));
+    ui->lineEdit_disk_size->setValidator(new QDoubleValidator(0.1, 1000.0, 2));
 }
 
 DiskConfTab::~DiskConfTab()
