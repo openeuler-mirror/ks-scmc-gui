@@ -455,6 +455,7 @@ void LoginDialog::getLogoutResult(const QString objID, const QPair<grpc::Status,
             m_mainWindow = nullptr;
         }
         ui->lineEdit_passwd->clear();
+        loadRecentUsernames();
         if (m_isSessionExpired)
         {
             ui->lab_tips->setText(tr("Session Expired,Please login again!"));
