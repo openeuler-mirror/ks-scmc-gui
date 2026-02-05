@@ -1549,6 +1549,36 @@ The first characters must be letter or digit</source>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="40"/>
+        <location filename="../build/src/ks-scmc-gui_autogen/include/ui_disk-conf-tab.h" line="151"/>
+        <source>Disk Name:</source>
+        <translation>磁盘名：</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="63"/>
+        <location filename="../build/src/ks-scmc-gui_autogen/include/ui_disk-conf-tab.h" line="152"/>
+        <source>Mount Point:</source>
+        <translation>挂载点：</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="86"/>
+        <location filename="../build/src/ks-scmc-gui_autogen/include/ui_disk-conf-tab.h" line="153"/>
+        <source>Capacity Size:</source>
+        <translation>容量大小</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="86"/>
+        <location filename="../build/src/ks-scmc-gui_autogen/include/ui_disk-conf-tab.h" line="153"/>
+        <source>Root Disk</source>
+        <translation>根磁盘</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="109"/>
+        <location filename="../build/src/ks-scmc-gui_autogen/include/ui_disk-conf-tab.h" line="154"/>
+        <source>GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="40"/>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.ui" line="93"/>
         <location filename="../build/src/ui_disk-conf-tab.h" line="106"/>
         <location filename="../build/src/ui_disk-conf-tab.h" line="109"/>
