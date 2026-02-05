@@ -1603,6 +1603,26 @@ The first characters must be letter or digit</source>
         <source>0-4096, default 0</source>
         <translation>0-4096, 默认 0</translation>
     </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="27"/>
+        <source>Disk size limit in GB, default 5</source>
+        <translation>磁盘容量大小限制默认5GB</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="35"/>
+        <source>Root Disk</source>
+        <translation>根磁盘</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="124"/>
+        <source>Disk size limit must be a positive number</source>
+        <translation>磁盘容量大小限制必须为正数</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="135"/>
+        <source>Disk size limit (%1 GB) cannot be less than used disk space (%2 GB)</source>
+        <translation>磁盘容量大小限制（%1 GB）不能小于已使用空间（%2 GB）</translation>
+    </message>
 </context>
 <context>
     <name>EnvsConfTab</name>
