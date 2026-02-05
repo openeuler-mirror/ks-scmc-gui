@@ -218,7 +218,57 @@ void LoginDialog::initUI()
     ui->lineEdit_passwd->setTextMargins(30, 0, 10, 0);
     ui->lineEdit_passwd->setMaxLength(32);
 
+    QFont usernameFont = m_comboUsername->lineEdit()->font();
+    usernameFont.setPixelSize(12);
+    m_comboUsername->lineEdit()->setFont(usernameFont);
+
     connect(ui->btn_login, &QPushButton::clicked, this, &LoginDialog::onLogin);
+}
+
+/*
+ * 加载最近登录的用户
+ */
+void LoginDialog::loadRecentUsernames()
+{
+    m_comboUsername->clear();
+    QString value;
+    UserConfiguration::getInstance().readConfig(CONFIG_SETTING_TYPE_LOGIN, GROUP_RECENT_LOGINS, KEY_RECENT_LIST, value);
+    if (value.isEmpty())
+        return;
+    QStringList list = value.split(RECENT_LIST_SEP, QString::SkipEmptyParts);
+    for (const QString &name : list)
+    {
+        QString trimmed = name.trimmed();
+        if (!trimmed.isEmpty())
+        {
+            m_comboUsername->addItem(trimmed);
+            KLOG_INFO() << "Load recent usernames name:" << trimmed;
+        }
+    }
+}
+
+/*
+ * 保存最近登录的用户
+ */
+void LoginDialog::saveRecentUsername(const QString &username)
+{
+    if (username.isEmpty())
+        return;
+    QString value;
+    UserConfiguration::getInstance().readConfig(CONFIG_SETTING_TYPE_LOGIN, GROUP_RECENT_LOGINS, KEY_RECENT_LIST, value);
+    QStringList list = value.split(RECENT_LIST_SEP, QString::SkipEmptyParts);
+    QStringList trimmedList;
+    for (const QString &s : list)
+    {
+        QString t = s.trimmed();
+        if (!t.isEmpty())
+            trimmedList.append(t);
+    }
+    trimmedList.removeAll(username);
+    trimmedList.prepend(username);
+    while (trimmedList.size() > MAX_RECENT_USERNAMES)
+        trimmedList.removeLast();
+    UserConfiguration::getInstance().writeConfig(CONFIG_SETTING_TYPE_LOGIN, GROUP_RECENT_LOGINS, KEY_RECENT_LIST, trimmedList.join(RECENT_LIST_SEP));
 }
 
 void LoginDialog::initActivation()
