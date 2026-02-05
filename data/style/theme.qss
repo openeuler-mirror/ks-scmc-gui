@@ -788,6 +788,64 @@ NodeOperateDialog QLineEdit:focus
     border-radius:4px;
 }
 
+/* 登录页用户名：整体为一个输入框，图标+下拉框内嵌 */
+LoginDialog #usernameInputBox
+{
+    background:transparent;
+    border:none;
+    min-height:36px;
+}
+LoginDialog #usernameInputBox QComboBox
+{
+    background:transparent;
+    border:1px solid #393939;
+    border-radius:4px;
+    font-size:12px;
+    color:#ffffff;
+    min-height:36px;
+}
+LoginDialog #usernameInputBox QLineEdit
+{
+    background-color:transparent;
+    border:none;
+    font-size:12px;
+}
+LoginDialog #usernameInputBox QLineEdit:focus
+{
+    background-color:transparent;
+    border:none;
+    font-size:12px;
+}
+LoginDialog #usernameInputBox QComboBox::drop-down
+{
+    border:none;
+    background:transparent;
+}
+LoginDialog #usernameInputBox QComboBox::down-arrow
+{
+    image: url(:/images/down-arrow.svg);
+    width:8px;
+    height:6px;
+}
+LoginDialog QComboBox QAbstractItemView
+{
+    background:#222222;
+    color:#ffffff;
+    outline:none;
+    border:1px solid #393939;
+    border-radius:4px;
+}
+LoginDialog QComboBox QAbstractItemView::item
+{
+    height:30px;
+    padding-left:0;
+}
+LoginDialog QComboBox QAbstractItemView::item:selected
+{
+    background-color:#2D2D2D;
+    color:#ffffff;
+}
+
 
 /****************************TransmissionList**************/
 TransmissionList
