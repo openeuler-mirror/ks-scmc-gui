@@ -97,12 +97,24 @@ void LoginDialog::keyPressEvent(QKeyEvent *event)
 {
     if (Qt::Key_Return == event->key() || Qt::Key_Enter == event->key())
     {
-        if (ui->lineEdit_username->hasFocus())
+        if (m_comboUsername && (m_comboUsername->hasFocus() || m_comboUsername->lineEdit()->hasFocus()))
             ui->lineEdit_passwd->setFocus();
         else if (ui->lineEdit_passwd->hasFocus())
             ui->btn_login->click();
     }
 }
+
+ bool LoginDialog::eventFilter(QObject *watched, QEvent *event)
+ {
+     if (watched == m_comboUsername && event->type() == QEvent::Resize && m_userIcon)
+     {
+         int h = m_comboUsername->height();
+         QSize iconSize = m_userIcon->pixmap() ? m_userIcon->pixmap()->size() : QSize(20, 20);
+         int iconY = (h - iconSize.height()) / 2;
+         m_userIcon->setGeometry(10, iconY, iconSize.width(), iconSize.height());
+     }
+     return false;
+ }
 
 void LoginDialog::initUI()
 {
