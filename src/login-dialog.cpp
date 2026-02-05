@@ -11,7 +11,9 @@
 #include <kiran-log/qt5-log-i.h>
 #include <kiran-message-box.h>
 #include <QApplication>
+#include <QComboBox>
 #include <QKeyEvent>
+#include <QLineEdit>
 #include <QMenu>
 #include <QPainter>
 #include <QThreadPool>
