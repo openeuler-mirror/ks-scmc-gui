@@ -377,7 +377,7 @@ void LoginDialog::onLogin()
     if (!inspectLoginParam())
         return;
 
-    User::getInstance().login(m_objID, ui->lineEdit_username->text().toStdString(), ui->lineEdit_passwd->text().toStdString());
+    User::getInstance().login(m_objID, m_comboUsername->currentText().trimmed().toStdString(), ui->lineEdit_passwd->text().toStdString());
     QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));  // 等待旋转
 }
 
