@@ -146,7 +146,7 @@
   </layout>
  </widget>
  <tabstops>
-  <tabstop>lineEdit_username</tabstop>
+  <tabstop>usernameContainer</tabstop>
   <tabstop>lineEdit_passwd</tabstop>
   <tabstop>btn_login</tabstop>
  </tabstops>
