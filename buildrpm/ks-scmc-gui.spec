@@ -175,6 +175,14 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Thu Feb 9 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-15.ky3
+- Implement username display via dropdown. (b:116463)
+- Optimize Security Container operation prompts. (b:116427)
+- Fix loading status not refreshing in real-time when uploading container images. (b:116429)
+- Fix freezing issue when saving after uploading image. (b:116428)
+- Fix issue where GUI application closes when client exits. (b:116503)
+- Fix incomplete display of shared directory environment variables and occasional crashes. (b:115732)
+
 * Tue Jan 27 2026 yubin <yubin@kylinos.com.cn> - 1.2.1-14
 - Fix the application crash issue. (b:116527)
 
