@@ -456,8 +456,6 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         return r;
     }
 
-    const auto name = QString::fromStdString(reply.img_name());
-    const auto version = QString::fromStdString(reply.img_version());
     const auto size = reply.img_size();
     QString exportName = name + "-" + version;
     KLOG_DEBUG() << "export name:" << name << "export version:" << version << "export size:" << size;
