@@ -29,7 +29,6 @@ public:
     void ModifyModelByRow(int Row, QSharedPointer<ModelItem> pItem);
     QSharedPointer<ModelItem> getModelByRow(int Row);
     QList<QSharedPointer<ModelItem>> getAllModel();
-    QString expandEnvValue(const QString &value, int currentRow) const;
 
 private:
     void ShowTableinfo();
