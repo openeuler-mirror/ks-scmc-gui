@@ -36,6 +36,8 @@ DiskConfTab::DiskConfTab(QWidget* parent) : QWidget(parent),
     ui->lineEdit_mount_point->setText("/");  // 固定值：根目录挂载点
     ui->lineEdit_disk_name->setReadOnly(true);
     ui->lineEdit_mount_point->setReadOnly(true);
+    ui->lineEdit_disk_name->setStyleSheet("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+    ui->lineEdit_mount_point->setStyleSheet("QLineEdit{background-color:#e8e8e8;color:#606060;}");
 
     ui->lineEdit_read_speed->setValidator(new QIntValidator(0, 4096));
     ui->lineEdit_write_speed->setValidator(new QIntValidator(0, 4096));
