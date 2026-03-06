@@ -22,7 +22,7 @@ class ImageListPage : public TablePage
 {
     Q_OBJECT
 public:
-    explicit ImageListPage(QWidget *parent = nullptr, bool flag = false,  bool showAuditOperationColumn = true);
+    explicit ImageListPage(QWidget *parent = nullptr, bool flag = false);
     ~ImageListPage();
     void updateInfo(QString keyword = "");                               // 刷新表格
     void setDelRow(const QString type1 = "", const QString type2 = "");  //"Wait for Approve","Rejected","Passed"
@@ -89,7 +89,6 @@ private:
     QTimer *m_timer;
     bool m_listRequestInFlight = false;
     bool m_preserveCheckStateOnNextResult = false;
-    bool m_showAuditOperationColumn = true;
 };
 
 #endif  // IMAGELISTPAGE_H

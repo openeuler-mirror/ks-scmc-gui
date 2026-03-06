@@ -303,8 +303,6 @@ void ContainerSetting::initSummaryUI()
     ui->lineEdit_describe->setTextMargins(10, 0, 0, 0);
     ui->lineEdit_name->setTextMargins(10, 0, 0, 0);
     ui->lineEdit_host_name->setTextMargins(10, 0, 0, 0);
-    ui->label_3->hide();
-    ui->lineEdit_host_name->hide();
     switch (m_type)
     {
     case CONTAINER_SETTING_TYPE_CONTAINER_CREATE:
@@ -771,7 +769,8 @@ void ContainerSetting::createContainer()
     QString contName = ui->lineEdit_name->text().trimmed();
     cntrCfg->set_name(contName.toStdString());
 
-    cntrCfg->set_hostname("");
+    QString hostName = ui->lineEdit_host_name->text().trimmed();
+    cntrCfg->set_hostname(hostName.toStdString());
 
     // cntrCfg->set_name(ui->lineEdit_name->text().toStdString());
     // cntrCfg->set_status("");
