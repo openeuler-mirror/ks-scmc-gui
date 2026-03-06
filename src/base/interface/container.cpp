@@ -437,6 +437,10 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         return r;
     }
 
+    const auto name = QString::fromStdString(reply.img_name());
+    const auto version = QString::fromStdString(reply.img_version());
+    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, 0);
+
     // 导出到镜像仓库，不处理data 流数据
     if (!isDownload)
     {
