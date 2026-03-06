@@ -22,7 +22,7 @@ class ImageListPage : public TablePage
 {
     Q_OBJECT
 public:
-    explicit ImageListPage(QWidget *parent = nullptr, bool flag = false);
+    explicit ImageListPage(QWidget *parent = nullptr, bool flag = false,  bool showAuditOperationColumn = true);
     ~ImageListPage();
     void updateInfo(QString keyword = "");                               // 刷新表格
     void setDelRow(const QString type1 = "", const QString type2 = "");  //"Wait for Approve","Rejected","Passed"
