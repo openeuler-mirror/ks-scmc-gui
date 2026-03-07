@@ -27,6 +27,7 @@ public:
     bool isDefaultPort();
     void getInfo(QStringList &protocols, QString &addr, int &port);
     void setInfo(QStringList protocols, QString addr, int port);
+    bool hasEmptyOrInvalidMask() const;
 
 private slots:
     void ondelete();
