@@ -98,6 +98,24 @@ void NetworkAccessCtlTab::getNetworkAccessInfo(container::SecurityConfig *securi
     }
 }
 
+bool NetworkAccessCtlTab::checkAccessIpValid() const
+{
+    if (!m_isEnable)
+    {
+        return false;
+    }
+    for (int i = 0; i < m_listWidget->count(); i++)
+    {
+        auto listItem = m_listWidget->item(i);
+        auto item = qobject_cast<NetworkAccessItem *>(m_listWidget->itemWidget(listItem));
+        if (item && item->hasEmptyOrInvalidMask())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 void NetworkAccessCtlTab::enforceNetworkAccessOpen(bool mustOpen)
 {
     // 若允许网络访问控制，则m_btnOpen设置为选中,且无法关闭
