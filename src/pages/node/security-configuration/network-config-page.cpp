@@ -281,20 +281,6 @@ void NetworkConfigPage::saveNetworkRules()
 
     auto infos = m_accessList->getNeteworkInfos();
 
-    // 校验地址不能为空，弹窗提示用户
-    for (const auto &info : infos)
-    {
-        if (m_accessCtrlEnabled && info.addr.trimmed().isEmpty())
-        {
-            MessageDialog::message(tr("Update Node Network Rules"),
-                                   tr("Failed to update node network rules"),
-                                   tr("Please input a valid network address."),
-                                   ":/images/error.svg",
-                                   MessageDialog::StandardButton::Ok);
-            return;
-        }
-    }
-
     for (auto info : infos)
     {
         auto rules = networkRule->add_rules();
