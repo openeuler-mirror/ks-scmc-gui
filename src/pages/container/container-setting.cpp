@@ -1109,6 +1109,17 @@ void ContainerSetting::onDelItem()
 
 void ContainerSetting::onConfirm()
 {
+    auto networkAccessCtlPage = qobject_cast<NetworkAccessCtlTab *>(m_securityConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_NETWORK_ACCESS_CONTROL));
+    if (networkAccessCtlPage && networkAccessCtlPage->checkAccessIpValid())
+    {
+        MessageDialog::message(windowTitle(),
+                               tr("Input error"),
+                               tr("Invalid address exists in the network address of network access control."),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     switch (m_type)
     {
     case CONTAINER_SETTING_TYPE_CONTAINER_CREATE:
