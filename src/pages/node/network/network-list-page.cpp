@@ -321,9 +321,10 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
 
     QLabel *labName = new QLabel(QString("<font color=red>*</font>%1").arg(tr("Name:")), content);
     QLineEdit *lineEditName = new QLineEdit(content);
-    lineEditName->setMaxLength(50);
+    lineEditName->setMaxLength(4);
+    lineEditName->setValidator(new QRegularExpressionValidator(QRegularExpression("[a-zA-Z0-9]*"), lineEditName));
     lineEditName->setFixedHeight(36);
-    lineEditName->setPlaceholderText(tr("Please input 1 to 50 characters"));
+    lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
     if (!name.isEmpty())
         lineEditName->setText(name);
 
