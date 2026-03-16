@@ -408,7 +408,7 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
                 {
                     network::CreateNicRequest req;
                     req.set_node_id(m_nodeId);
-                    req.set_name(lineEditName->text().toStdString());
+                    req.set_name(nameText.toStdString());
                     if (QString(tr("None(bridge)")) != cbBindRealIfs->currentText())
                     {
                         KLOG_DEBUG() << "Bind type: macvlan net";
