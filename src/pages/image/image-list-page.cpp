@@ -863,7 +863,7 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
         imageList.push_back(&reply.second.images(i));
     }
 
-    // 对镜像列表进行排序：先按镜像名排序，再按节点名排序
+    // 对镜像列表进行排序：先按镜像名排序，再按镜像版本名排序
     std::sort(imageList.begin(), imageList.end(), [](const image::ImageDBInfo* a, const image::ImageDBInfo* b) {
         QString nameA = QString::fromStdString(a->name());
         QString nameB = QString::fromStdString(b->name());
