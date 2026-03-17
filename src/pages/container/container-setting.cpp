@@ -1221,8 +1221,6 @@ void ContainerSetting::getCreateContainerResult(QString objId, const QPair<grpc:
     if (m_objId != objId)
         return;
 
-    ui->btn_confirm->setEnabled(true);
-
     if (reply.first.ok())
     {
         emit sigUpdateContainer();

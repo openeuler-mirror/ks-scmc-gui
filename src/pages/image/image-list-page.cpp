@@ -883,7 +883,7 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
     for (const auto* imagePtr : imageList)
     {
         const auto& image = *imagePtr;
-        if (image.approval_status() == 0 && (!is_init_audit_btn || image.verify_status() == 2))
+        if (image.approval_status() == 0)
             count++;
         QMap<QString, QVariant> infoMap;
         qint64 imageId = image.id();
@@ -984,19 +984,6 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
         QStandardItem *itemUpdateTime = new QStandardItem(updateTime);
 
         itemName->setData(QVariant::fromValue(infoMap));
-
-        // 审批列表：校验未通过（非 Passed）的行在待审核/通过/拒绝三个列表中均不显示
-        if (is_init_audit_btn && image.verify_status() != 2)
-        {
-            delete itemCheck;
-            delete itemName;
-            delete itemVer;
-            delete itemDesc;
-            delete itemChkStatus;
-            delete itemApprovalStatus;
-            delete itemUpdateTime;
-            goto _END;
-        }
 
         for (int i = 0; i < is_del_row.count(); i++)
         {
