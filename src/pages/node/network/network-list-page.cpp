@@ -377,12 +377,23 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
             [=]
             {
                 auto ipMask = lineEditIpMask->getIpMask();
-                if (lineEditName->text().isEmpty() || ipMask.isEmpty())
+                QString nameText = lineEditName->text().trimmed();
+                if (nameText.isEmpty() || ipMask.isEmpty())
                 {
                     labTip->setText(tr("Please input complete infomation!"));
                     labTip->show();
                     return;
                 }
+
+                // 虚拟网卡名称：1-4 个字母或数字，不能包含特殊字符和中文
+                QRegularExpression nameRegex("^[a-zA-Z0-9]{1,4}$");
+                if (!nameRegex.match(nameText).hasMatch())
+                {
+                    labTip->setText(tr("Please input 1-4 alphanumeric characters"));
+                    labTip->show();
+                    return;
+                }
+
                 else if (!lineEditIpMask->isValidIpMask(ipMask))
                 {
                     KLOG_INFO() << "The input ip mask:" << ipMask << "is invalid.";
