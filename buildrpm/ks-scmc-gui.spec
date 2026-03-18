@@ -175,6 +175,12 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Wed Mar 18 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-17.ky3
+- Fix sorting issue for duplicate image names in list. (b:128416)
+- Limit virtual network interface name to at most 4 characters (b:126989)
+- resolve approval issue when check err. (b.127184)
+- Disable muti-click when create container. (b.126590)
+
 * Fri Mar 6 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-16.ky3
 - Support environment variable nesting settings (b:120263)
 - Unified floating window style. (b:120663)
