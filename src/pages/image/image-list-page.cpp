@@ -872,10 +872,10 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
         {
             return nameA < nameB;
         }
-        // 镜像名相同时，按节点名排序
-        QString nodeA = QString::fromStdString(a->node_name());
-        QString nodeB = QString::fromStdString(b->node_name());
-        return nodeA < nodeB;
+        // 镜像名相同时，按镜像版本排序
+        QString verA = QString::fromStdString(a->version());
+        QString verB = QString::fromStdString(b->version());
+        return verA < verB;
     });
 
     int row = 0;
