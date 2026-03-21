@@ -1119,6 +1119,12 @@ The first characters must be letter or digit</source>
         <translation>删除</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="878"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="884"/>
+        <source>App Start Stop</source>
+        <translation>应用启停</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="934"/>
         <source>Container Name</source>
         <translation>容器名</translation>
