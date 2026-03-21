@@ -1293,6 +1293,11 @@ void ContainerListPage::initButtons()
             {
                 m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_DELETE]->setDisabled(hasRunningCtn);
             });
+    connect(this, &ContainerListPage::sigDisableAppStartStopBtn,
+            [this](bool disable)
+            {
+                m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP]->setDisabled(disable);
+            });
 
     addSingleOperationButton(btnCreate);
     addBatchOperationButtons(m_batchOpBtnMap.values());
