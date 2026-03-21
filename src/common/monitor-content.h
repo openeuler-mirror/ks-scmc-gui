@@ -70,6 +70,7 @@ private slots:
     void popupStartDatePicker();
     void popupEndDatePicker();
     void applyDatePicker();
+    QString timeParticleTitleForInterval(int intervalMinutes) const;
     void getMonitorHistoryResult(const QString objID, const QPair<grpc::Status, container::MonitorHistoryReply> &reply);
     bool eventFilter(QObject *watched, QEvent *event);
     void updateCharts();
