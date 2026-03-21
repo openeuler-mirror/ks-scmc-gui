@@ -611,6 +611,7 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
         return;
 
     bool hasRunningCtn = false;
+    bool hasOfflineApp = false;
     for (int i = 0; i < m_model->rowCount(); i++)
     {
         // 针对容器列表：获取列表中是否有正在运行的容器
