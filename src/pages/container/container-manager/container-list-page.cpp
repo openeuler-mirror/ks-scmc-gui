@@ -1310,7 +1310,8 @@ void ContainerListPage::initTable()
     QStringList tableHHeaderDate = {
         "",
         QString(tr("Container Name")),
-        QString(tr("Status")),        
+        QString(tr("Status")),
+        QString(tr("Application status")),
         QString(tr("Image")),
         QString(tr("Node")),
         "CPU",
