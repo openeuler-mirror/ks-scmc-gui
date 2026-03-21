@@ -36,6 +36,10 @@ public:
     void removeDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID);
     qint64 loadDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID);
     QMap<qint64, qint64> loadAllDetachedPids(int64_t nodeId, const std::string &containerId);
+    /** 读取单条 detached PID（含 pid==0），不存在则返回 false */
+    bool tryGetDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID, qint64 *pidOut);
+    /** 加载并校验：pid>0 时 kill -0，失效项会从配置中删除 */
+    QMap<qint64, qint64> loadValidatedDetachedPids(int64_t nodeId, const std::string &containerId);
 
 private:
     void initConfig();
