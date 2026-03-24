@@ -144,23 +144,26 @@ do_build() {
 		exit 1
 	fi
 
-	if [[ "$(id -u)" != 0 ]]; then
-		echo "must be root user, mock cmd need it"
+	# Root required for local and mock; docker build runs as root inside container
+	if [[ "$build_type" != "container" && "$(id -u)" != 0 ]]; then
+		echo "Must be root user for local/mock build, or use build_type=docker for container build"
 		return
 	fi
-        
+
 	if [[ -n $rel ]];then
-        	release=$rel
+		release=$rel
 		sed "s/^%global pkg_rel.*$/%global pkg_rel $rel/g" ${SHELL_FOLDER}/${pkgname}.spec -i
-        fi
-
-	git pull
-
-	if [[ $use_mock_build == "1" ]];then
-		mock_build $rel
-	else
-		normal_build $rel
 	fi
+
+	case "$build_type" in
+		local) local_build $rel ;;
+		mock)   mock_build $rel ;;
+		container)  container_build $rel ;;
+		*)
+			echo "Unknown build_type: $build_type, must be local|mock|container"
+			exit 1
+			;;
+	esac
 }
 
 clean() {
