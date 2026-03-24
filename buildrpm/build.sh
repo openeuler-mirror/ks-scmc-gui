@@ -94,6 +94,47 @@ local_build() {
 	cp -aR $build_base_dir/RPMS/$arch/${pkgname}-${version}-${release}.*.rpm ${resultdir}
 }
 
+# Container build: run rpmbuild inside build:v1 container with project code mounted
+container_build() {
+	if ! docker image inspect "$container_build_image" &>/dev/null; then
+		echo "Build image $container_build_image not found. Run: $0 --build-image"
+		exit 1
+	fi
+
+	mkdir -p "$builddir" "$resultdir"
+	project_root="$(cd ${SHELL_FOLDER}/.. && pwd)"
+	resultdir_abs="$(cd "$resultdir" && pwd)"
+
+	docker run --rm \
+		-v "${project_root}:/workspace:rw" \
+		-v "${resultdir_abs}:/result:rw" \
+		-e "pkgname=$pkgname" \
+		-e "version=$version" \
+		-e "release=$release" \
+		-e "use_git_code=$use_git_code" \
+		-e "arch=$arch" \
+		-w /workspace \
+		"$container_build_image" \
+		/bin/bash -c '
+			set -x
+			build_base_dir=/root/rpmbuild
+			source_dir=$build_base_dir/SOURCES
+			spec_dir=$build_base_dir/SPECS
+			mkdir -p $source_dir $spec_dir
+			cd /workspace
+			if [[ "$use_git_code" == "1" ]]; then
+				git archive --prefix=${pkgname}-${version}/ -o "${source_dir}/${pkgname}-${version}.tar.gz" HEAD
+			else
+				tar --transform "s,^.,${pkgname}-${version}," -zcf "${source_dir}/${pkgname}-${version}.tar.gz" .
+			fi
+			cp --preserve=time /workspace/buildrpm/${pkgname}.spec ${spec_dir}
+			rpmbuild -ba ${spec_dir}/${pkgname}.spec
+			[[ $? -ne 0 ]] && { echo "Rpmbuild failed"; exit 1; }
+			cp -aR $build_base_dir/SRPMS/${pkgname}-${version}-${release}*.src.rpm /result/
+			cp -aR $build_base_dir/RPMS/$arch/${pkgname}-${version}-${release}.*.rpm /result/
+		'
+}
+
 do_build() {
 	rel=$1
 
