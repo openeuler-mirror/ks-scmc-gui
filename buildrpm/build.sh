@@ -63,21 +63,21 @@ mock_build() {
 
 }
 
-normal_build() {
+local_build() {
 
-        build_base_dir=/root/rpmbuild
-        cat /etc/.kyinfo | grep milestone | grep '3.0-' > /dev/null
-        if [[ $? -eq 0 ]];then
-            build_base_dir=/usr/src/kylin
-        fi
+	build_base_dir=/root/rpmbuild
+	cat /etc/.kyinfo | grep milestone | grep '3.0-' > /dev/null
+	if [[ $? -eq 0 ]];then
+		build_base_dir=/usr/src/kylin
+	fi
 
-        source_dir=$build_base_dir/SOURCES
-        spec_dir=$build_base_dir/SPECS
+	source_dir=$build_base_dir/SOURCES
+	spec_dir=$build_base_dir/SPECS
 	mkdir -p $source_dir $spec_dir
 
 	cd ${SHELL_FOLDER}/..
         if [[ $use_git_code == "1" ]];then
-        	# --prefix make all files in ${pkgname}-${version} dir
+		# --prefix make all files in ${pkgname}-${version} dir
 		git archive --prefix=${pkgname}-${version}/ -o "${source_dir}/${pkgname}-${version}.tar.gz" HEAD
 	else
 		tar --transform "s,^.,${pkgname}-${version}," -zcf "${source_dir}/${pkgname}-${version}.tar.gz" .
