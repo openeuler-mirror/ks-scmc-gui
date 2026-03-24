@@ -215,17 +215,61 @@ init() {
 
 usage() {
 	echo "Usage:"
-	echo "    $0 [--clean|--help|-h|\$pkgversion] [\$ky_version]"
+	echo "    $0 [--clean|--help|-h|--build-image|--build-type=TYPE|\$pkgversion] [\$ky_version]"
+	echo ""
+	echo "Options:"
+	echo "    --build-type=TYPE   Build type: local, mock, container (default: mock)"
+	echo "    --local             Same as --build-type=local"
+	echo "    --mock              Same as --build-type=mock"
+	echo "    --container            Same as --build-type=container"
+	echo "    \$pkgversion         Release number for package (e.g. 17)"
+	echo "    \$ky_version         Kylin OS version: 3.3-6 or 3.4-4 (required when build_type=container on non-Kylin host)"
 }
 
-if [[ $1 == "--help" || $1 == "-h" ]];then
+parse_args() {
+	while [[ $# -gt 0 ]]; do
+		case "$1" in
+			--build-type=*)
+				build_type="${1#*=}"
+				shift
+				;;
+			--local)
+				build_type="local"
+				shift
+				;;
+			--mock)
+				build_type="mock"
+				shift
+				;;
+			--container)
+				build_type="container"
+				shift
+				;;
+			*)
+				break
+				;;
+		esac
+	done
+	# Validate build_type
+	if [[ "$build_type" != "local" && "$build_type" != "mock" && "$build_type" != "container" ]]; then
+		echo "Invalid build_type: $build_type, must be local|mock|container"
+		exit 1
+	fi
+}
+
+if [[ $1 == "--help" || $1 == "-h" ]]; then
 	usage
-elif [[ $1 == "--clean" ]];then
+elif [[ $1 == "--clean" ]]; then
 	clean
 else
+	parse_args "$@"
+	# Remaining args after build-type: pkgversion, ky_version
+	args=()
+	for a in "$@"; do
+		[[ "$a" == --build-type=* || "$a" == --local || "$a" == --mock || "$a" == --container ]] || args+=("$a")
+	done
 	clean
-	init $2
-
-	do_build $1
+	init "${args[1]:-}"
+	do_build "${args[0]:-}"
 fi
 
