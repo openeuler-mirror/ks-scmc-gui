@@ -389,7 +389,36 @@ QPair<grpc::Status, container::UpdateBackupReply> Container::_updateBackup(const
 
 QPair<grpc::Status, container::CreateBackupReply> Container::_createBackup(const container::CreateBackupRequest &req)
 {
-    RPC_IMPL(container::CreateBackupReply, container::Container::NewStub, CreateBackup);
+    constexpr int kCreateBackupDeadlineMs = 60 * 60 * 1000;
+    const QString rpcId = __func__ + QUuid::createUuid().toString();
+    QSharedPointer<grpc::ClientContext> context(new grpc::ClientContext());
+    TaskManager::instance().registerTask(rpcId, context);
+
+    QPair<grpc::Status, container::CreateBackupReply> r;
+    auto chan = get_rpc_channel(UserConfiguration::getServerAddr());
+    if (!chan)
+    {
+        KLOG_WARNING("%s failed to get connection", __func__);
+        r.first = grpc::Status(grpc::StatusCode::UNKNOWN,
+                               QObject::tr("Network Error").toStdString());
+        TaskManager::instance().unregisterTask(rpcId);
+        return r;
+    }
+    auto deadline = std::chrono::system_clock::now() + std::chrono::milliseconds(kCreateBackupDeadlineMs);
+    context->set_deadline(deadline);
+    if (Common::getInstance().getAuthKey().size() > 0)
+        context->AddMetadata("authorization", Common::getInstance().getAuthKey());
+    r.first = container::Container::NewStub(chan)->CreateBackup(context.data(), req, &r.second);
+    if (grpc::StatusCode(ErrUnauthenticated) == r.first.error_code())
+        emit Common::getInstance().sessionExpire();
+    else if (grpc::StatusCode::DEADLINE_EXCEEDED == r.first.error_code())
+    {
+        r.first = grpc::Status(grpc::StatusCode::DEADLINE_EXCEEDED,
+                               QObject::tr("Response timeout").toStdString());
+    }
+
+    TaskManager::instance().unregisterTask(rpcId);
+    return r;
 }
 
 QPair<grpc::Status, container::ResumeBackupReply> Container::_resumeBackup(const container::ResumeBackupRequest &req)
