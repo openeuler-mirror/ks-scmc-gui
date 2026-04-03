@@ -22,7 +22,6 @@ LogListView::LogListView(QWidget *parent, bool is_open_paging) : TablePage(paren
     is_openPaging = is_open_paging;
     m_objId = Logging::generateId(this);
     initButtons();
-    initTable();
     initLogListConnect();
 
     connect(this, &TablePage::sigPagingSearch, this, &LogListView::searchClicked);
