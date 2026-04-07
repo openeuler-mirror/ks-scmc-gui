@@ -391,7 +391,7 @@ void MonitorContent::onCycleChanged(int index)
             m_xStart = startDate;
             m_xEnd = currDate;
             m_xInterval = 1;
-            m_xTitle = tr("Time particle density(%1 minute)").arg(m_xInterval);
+            m_xTitle = timeParticleTitleForInterval(m_xInterval);
             break;
         case CHART_CYCLE_ONE_HOUR:
             startDate = currDate.addSecs(-(60 * 60));
