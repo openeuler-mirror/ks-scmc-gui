@@ -140,7 +140,7 @@ void Container::monitorHistory(const QString objId, int node_id, int start_time,
     req.set_node_id(node_id);
     req.set_start_time(start_time);
     req.set_end_time(end_time);
-    req.set_interval(interval);
+    req.set_interval(interval == 0 ? 1 : interval);
     req.set_container_id(container_id);
     RPC_ASYNC(container::MonitorHistoryReply, _monitorHistory, monitorHistoryFinished, objId, req);
 }
