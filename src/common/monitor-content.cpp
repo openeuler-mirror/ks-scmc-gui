@@ -415,12 +415,12 @@ void MonitorContent::onCycleChanged(int index)
             m_xStart = startDate;
             m_xEnd = currDate;
             m_xInterval = 1 * 60;
-            m_xTitle = tr("Time particle density(%1 hour)").arg(m_xInterval / 60);
+            m_xTitle = timeParticleTitleForInterval(m_xInterval);
             break;
         default:
             break;
         }
-        Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), m_xInterval, m_containerId);
+        Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), qMax(m_xInterval, 1), m_containerId);
     }
 }
 
