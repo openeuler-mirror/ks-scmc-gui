@@ -446,8 +446,8 @@ void MonitorContent::applyDatePicker()
     m_xStart = m_datePicker->getStartDate();
     m_xEnd = m_datePicker->getEndDate();
     m_xInterval = 1 * 60;
-    m_xTitle = tr("Time particle density(%1 hour)").arg(m_xInterval / 60);
-    Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), m_xInterval, m_containerId);
+    m_xTitle = timeParticleTitleForInterval(m_xInterval);
+    Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), qMax(m_xInterval, 1), m_containerId);
 }
 
 void MonitorContent::getMonitorHistoryResult(const QString objID, const QPair<grpc::Status, container::MonitorHistoryReply> &reply)
