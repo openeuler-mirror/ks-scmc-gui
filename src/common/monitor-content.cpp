@@ -360,6 +360,15 @@ void MonitorContent::processNetworkUsage(const container::MonitorHistoryReply &r
     }
 }
 
+QString MonitorContent::timeParticleTitleForInterval(int intervalMinutes) const
+{
+    // 避免 interval 为 0 时出现「时间粒子密度（0分钟/0小时）」
+    int safeInterval = qMax(intervalMinutes, 1);
+    if (safeInterval >= 60 && safeInterval % 60 == 0)
+        return tr("Time particle density(%1 hour)").arg(safeInterval / 60);
+    return tr("Time particle density(%1 minute)").arg(safeInterval);
+}
+
 void MonitorContent::onCycleChanged(int index)
 {
     ui->widget_date_selete->hide();
