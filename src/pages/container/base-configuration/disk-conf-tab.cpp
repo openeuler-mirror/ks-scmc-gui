@@ -11,8 +11,9 @@
 #include <QDoubleValidator>
 #include "ui_disk-conf-tab.h"
 
-DiskConfTab::DiskConfTab(QWidget* parent) : QWidget(parent),
-                                            ui(new Ui::DiskConfTab)
+DiskConfTab::DiskConfTab(QWidget* parent, bool allowEditNameAndMountPoint) : QWidget(parent),
+                                            ui(new Ui::DiskConfTab),
+                                            m_extraDiskMode(false)
 {
     ui->setupUi(this);
 
