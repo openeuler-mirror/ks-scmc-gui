@@ -215,6 +215,8 @@ void ContainerSetting::initUI()
     m_addMenu = new QMenu(this);
     QAction *act = m_addMenu->addAction(tr("Network"));
     act->setData(TAB_CONFIG_GUIDE_ITEM_TYPE_NETWORK_CARD);
+    QAction *diskAct = m_addMenu->addAction(tr("Disk"));
+    diskAct->setData(TAB_CONFIG_GUIDE_ITEM_TYPE_DISK);
     m_addMenu->setObjectName("addMenu");
     connect(m_addMenu, &QMenu::triggered, this, &ContainerSetting::onAddItem);
 
