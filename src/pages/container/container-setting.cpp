@@ -1584,6 +1584,53 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
     diskPage->setSpeed(&limit);
     // 设置磁盘大小限制
     diskPage->setDiskLimit(&limit);
+    // 根磁盘：容器在线时容量不可调整
+    diskPage->setDiskLimitEditable(offline);
+
+    // extra disks
+    // 清理已存在的额外磁盘页（保留根盘页）
+    while (m_diskPages.size() > 1)
+    {
+        auto page = m_diskPages.takeLast();
+        if (page)
+        {
+            int idx = m_baseConfStack->indexOf(page);
+            if (idx >= 0)
+            {
+                // 同步删除侧边栏项
+                QListWidgetItem *it = ui->listwidget_base_config->item(idx);
+                if (it)
+                {
+                    ui->listwidget_base_config->takeItem(idx);
+                    m_baseItems.removeAt(idx);
+                }
+                m_baseConfStack->removeWidget(page);
+            }
+            delete page;
+        }
+    }
+    m_diskCount = 1;
+
+    for (int i = 0; i < info.disks_size(); ++i)
+    {
+        auto d = info.disks(i);
+        int insertRow = firstBaseItemIndex(NETWORK_CARD);
+        if (insertRow < 0)
+            insertRow = ui->listwidget_base_config->count();
+
+        GuideItem *item = createGuideItemAt(ui->listwidget_base_config,
+                                            insertRow,
+                                            DISK,
+                                            GUIDE_ITEM_TYPE_NORMAL,
+                                            ":/images/container-disk.svg");
+        m_baseItems.insert(insertRow, item);
+        DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config, true);
+        diskConfTab->setExtraDiskInfo(&d);
+        diskConfTab->setExtraDiskEditable(offline);
+        m_diskPages.append(diskConfTab);
+        m_baseConfStack->insertWidget(insertRow, diskConfTab);
+    }
+    updateRemovableItem(DISK);
 
     // security
     auto securityCfg = info.security_config();
