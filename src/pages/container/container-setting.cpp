@@ -81,6 +81,12 @@ ContainerSetting::ContainerSetting(ContainerSettingType type, QWidget *parent) :
     loadSettings();
 }
 
+static bool isOfflineContainerStatus(const QString &status)
+{
+    auto s = status.trimmed().toLower();
+    return (s == "created" || s == "exited" || s == "dead");
+}
+
 ContainerSetting::~ContainerSetting()
 {
     delete ui;
