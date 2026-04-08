@@ -145,3 +145,123 @@ bool DiskConfTab::getDiskLimit(container::ResourceLimit* cfg, QString& errMsg)
 
     return true;
 }
+
+void DiskConfTab::setExtraDiskMode(bool enable)
+{
+    m_extraDiskMode = enable;
+    if (m_extraDiskMode)
+    {
+        ui->lineEdit_disk_name->setReadOnly(false);
+        ui->lineEdit_mount_point->setReadOnly(false);
+        ui->lineEdit_disk_name->setStyleSheet("");
+        ui->lineEdit_mount_point->setStyleSheet("");
+        ui->lineEdit_disk_name->setPlaceholderText(tr("Disk name, e.g. disk1"));
+        ui->lineEdit_mount_point->setPlaceholderText(tr("Mount point, e.g. /data"));
+        ui->lineEdit_disk_name->setMaxLength(20);
+        ui->lineEdit_disk_size->setValidator(new QDoubleValidator(0.01, 500.0, 2, ui->lineEdit_disk_size));
+        ui->lineEdit_disk_size->setPlaceholderText(tr("Extra disk size in GB, 0.01 to 500"));
+    }
+    else
+    {
+        ui->lineEdit_disk_name->setReadOnly(true);
+        ui->lineEdit_mount_point->setReadOnly(true);
+        ui->lineEdit_disk_name->setStyleSheet("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+        ui->lineEdit_mount_point->setStyleSheet("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+        ui->lineEdit_disk_name->setMaxLength(32767);
+        ui->lineEdit_disk_size->setValidator(new QDoubleValidator(0.1, 1000.0, 2, ui->lineEdit_disk_size));
+        ui->lineEdit_disk_size->setPlaceholderText(tr("Disk size limit in GB, default 5"));
+    }
+}
+
+void DiskConfTab::setExtraDiskEditable(bool editable)
+{
+    if (!m_extraDiskMode)
+        return;
+
+    ui->lineEdit_disk_name->setReadOnly(!editable);
+    ui->lineEdit_mount_point->setReadOnly(!editable);
+    ui->lineEdit_disk_size->setReadOnly(!editable);
+
+    const QString style = editable ? QString("") : QString("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+    ui->lineEdit_disk_name->setStyleSheet(style);
+    ui->lineEdit_mount_point->setStyleSheet(style);
+    ui->lineEdit_disk_size->setStyleSheet(style);
+}
+
+void DiskConfTab::setExtraDiskInfo(const container::ContainerDisk* disk)
+{
+    if (!disk)
+        return;
+    setExtraDiskMode(true);
+    QString name = QString::fromStdString(disk->name());
+    // 名称超过 20 字时仍完整展示（旧数据），保存时 getExtraDiskInfo 会校验
+    ui->lineEdit_disk_name->setMaxLength(name.length() > 20 ? 32767 : 20);
+    ui->lineEdit_disk_name->setText(name);
+    ui->lineEdit_mount_point->setText(QString::fromStdString(disk->mount_point()));
+    // size_mb -> GB
+    if (disk->size_mb() > 0)
+    {
+        double gb = disk->size_mb() / 1024.0;
+        ui->lineEdit_disk_size->setText(QString::number(gb, 'f', 2));
+    }
+}
+
+void DiskConfTab::setExtraDiskDefaults(const QString &diskName, const QString &mountPoint, double sizeGB)
+{
+    setExtraDiskMode(true);
+    ui->lineEdit_disk_name->setText(diskName);
+    ui->lineEdit_mount_point->setText(mountPoint);
+    if (sizeGB <= 0)
+        sizeGB = 5.0;
+    ui->lineEdit_disk_size->setText(QString::number(sizeGB, 'f', 2));
+}
+
+bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errMsg) const
+{
+    if (!disk)
+        return false;
+    QString name = ui->lineEdit_disk_name->text().trimmed();
+    QString mp = ui->lineEdit_mount_point->text().trimmed();
+    if (name.isEmpty())
+    {
+        errMsg = tr("Disk name is required");
+        return false;
+    }
+    if (name.length() > 20)
+    {
+        errMsg = tr("Disk name must be at most 20 characters");
+        return false;
+    }
+    if (mp.isEmpty() || !mp.startsWith("/"))
+    {
+        errMsg = tr("Mount point must be an absolute path");
+        return false;
+    }
+
+    // size: reuse existing input field (GB) and convert to MB
+    QString diskSizeText = ui->lineEdit_disk_size->text().trimmed();
+    if (diskSizeText.isEmpty())
+        diskSizeText = "5";
+    bool ok = false;
+    double diskSizeGB = diskSizeText.toDouble(&ok);
+    if (!ok)
+    {
+        errMsg = tr("Extra disk size must be a number");
+        return false;
+    }
+    if (diskSizeGB < 0.01)
+    {
+        errMsg = tr("Extra disk size cannot be less than 0.01 GB");
+        return false;
+    }
+    if (diskSizeGB > 500.0)
+    {
+        errMsg = tr("Extra disk size cannot exceed 500 GB");
+        return false;
+    }
+
+    disk->set_name(name.toStdString());
+    disk->set_mount_point(mp.toStdString());
+    disk->set_size_mb(diskSizeGB * 1024.0);
+    return true;
+}
