@@ -64,7 +64,6 @@ ContainerSetting::ContainerSetting(ContainerSettingType type, QWidget *parent) :
                                                                                  m_addMenu(nullptr),
                                                                                  m_templateId(-1),
                                                                                  m_netWorkCount(0),
-                                                                                 m_diskCount(0),
                                                                                  m_type(type),
                                                                                  m_envEditable(true),
                                                                                  m_volumesEditable(true)
@@ -79,12 +78,6 @@ ContainerSetting::ContainerSetting(ContainerSettingType type, QWidget *parent) :
     initUI();
     initConnection();
     loadSettings();
-}
-
-static bool isOfflineContainerStatus(const QString &status)
-{
-    auto s = status.trimmed().toLower();
-    return (s == "created" || s == "exited" || s == "dead");
 }
 
 ContainerSetting::~ContainerSetting()
@@ -215,8 +208,6 @@ void ContainerSetting::initUI()
     m_addMenu = new QMenu(this);
     QAction *act = m_addMenu->addAction(tr("Network"));
     act->setData(TAB_CONFIG_GUIDE_ITEM_TYPE_NETWORK_CARD);
-    QAction *diskAct = m_addMenu->addAction(tr("Disk"));
-    diskAct->setData(TAB_CONFIG_GUIDE_ITEM_TYPE_DISK);
     m_addMenu->setObjectName("addMenu");
     connect(m_addMenu, &QMenu::triggered, this, &ContainerSetting::onAddItem);
 
@@ -441,73 +432,12 @@ GuideItem *ContainerSetting::createGuideItem(QListWidget *parent, QString text, 
         }
         connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
     }
-    else if (text == DISK)
-    {
-        customItem->setDeleteBtn();
-        ++m_diskCount;
-        if (m_diskCount == 1)
-        {
-            customItem->setName(QString("%1%2").arg(text).arg("1"));
-            customItem->setDeleteBtnVisible(false);
-        }
-        connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
-    }
     customItem->setTipLinePosition(TIP_LINE_POSITION_RIGHT);
     parent->addItem(newItem);
     parent->setItemWidget(newItem, customItem);
     newItem->setTextAlignment(Qt::AlignVCenter);
     newItem->setSizeHint(QSize(220, 30));
     return customItem;
-}
-
-GuideItem *ContainerSetting::createGuideItemAt(QListWidget *parent, int row, QString text, int type, QString icon)
-{
-    if (!parent)
-        return nullptr;
-
-    QListWidgetItem *newItem = new QListWidgetItem();
-    parent->insertItem(row, newItem);
-
-    GuideItem *customItem = new GuideItem(text, icon, type, parent);
-    if (text == NETWORK_CARD)
-    {
-        customItem->setDeleteBtn();
-        ++m_netWorkCount;
-        if (m_netWorkCount == 1)
-        {
-            customItem->setName(QString("%1%2").arg(text).arg("1"));
-            customItem->setDeleteBtnVisible(false);
-        }
-        connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
-    }
-    else if (text == DISK)
-    {
-        customItem->setDeleteBtn();
-        ++m_diskCount;
-        if (m_diskCount == 1)
-        {
-            customItem->setName(QString("%1%2").arg(text).arg("1"));
-            customItem->setDeleteBtnVisible(false);
-        }
-        connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
-    }
-
-    customItem->setTipLinePosition(TIP_LINE_POSITION_RIGHT);
-    parent->setItemWidget(newItem, customItem);
-    newItem->setTextAlignment(Qt::AlignVCenter);
-    newItem->setSizeHint(QSize(220, 30));
-    return customItem;
-}
-
-int ContainerSetting::firstBaseItemIndex(QString itemText) const
-{
-    for (int i = 0; i < m_baseItems.size(); ++i)
-    {
-        auto it = m_baseItems.at(i);
-        if (it && it->getItemText() == itemText)
-            return i;
-    }
-    return -1;
 }
 
 void ContainerSetting::initBaseConfPages()
@@ -520,7 +450,6 @@ void ContainerSetting::initBaseConfPages()
 
     DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config);
     m_baseConfStack->addWidget(diskConfTab);
-    m_diskPages.append(diskConfTab);
 
     NetworkConfTab *networkConfTab = new NetworkConfTab(ui->tab_base_config);
     m_baseConfStack->addWidget(networkConfTab);
@@ -632,20 +561,6 @@ void ContainerSetting::deleteItem(QString itemText, int row)
         delete delItem;
         delItem = nullptr;
     }
-    else if (itemText == DISK)
-    {
-        QListWidgetItem *delItem = ui->listwidget_base_config->takeItem(row);
-        m_baseItems.removeAt(row);
-        auto page = m_baseConfStack->widget(row);
-        m_baseConfStack->removeWidget(page);
-        m_diskPages.removeOne(qobject_cast<DiskConfTab *>(page));
-        --m_diskCount;
-
-        delete page;
-        page = nullptr;
-        delete delItem;
-        delItem = nullptr;
-    }
 }
 
 void ContainerSetting::updateRemovableItem(QString itemText)
@@ -672,35 +587,6 @@ void ContainerSetting::updateRemovableItem(QString itemText)
             {
                 item->setDeleteBtnVisible(false);
                 item->setName(QString("%1%2").arg(itemText).arg(count++));
-            }
-        }
-    }
-
-    if (itemText == DISK)
-    {
-        count = 1;
-        if (m_diskCount > 1)
-        {
-            for (int i = 0; i < m_baseItems.count(); i++)
-            {
-                GuideItem *item = m_baseItems.at(i);
-                if (item->getItemText() == itemText)
-                {
-                    item->setDeleteBtnVisible(true);
-                    item->setName(QString("%1%2").arg(itemText).arg(count++));
-                }
-            }
-        }
-        else if (m_diskCount == 1)
-        {
-            for (int i = 0; i < m_baseItems.count(); i++)
-            {
-                GuideItem *item = m_baseItems.at(i);
-                if (item->getItemText() == itemText)
-                {
-                    item->setDeleteBtnVisible(false);
-                    item->setName(QString("%1%2").arg(itemText).arg(count++));
-                }
             }
         }
     }
@@ -810,28 +696,6 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
     }
     diskPage->getSpeed(limit);
 
-    // extra disks
-    cntrCfg->clear_disks();
-    // m_diskPages[0] 为根盘页（不写入 disks），其余为额外磁盘
-    for (int i = 1; i < m_diskPages.size(); ++i)
-    {
-        auto page = m_diskPages.at(i);
-        if (!page)
-            continue;
-        QString diskErr;
-        auto d = cntrCfg->add_disks();
-        if (!page->getExtraDiskInfo(d, diskErr))
-        {
-            MessageDialog::message(tr("Disk Data"),
-                                   tr("Input error"),
-                                   diskErr,
-                                   ":/images/error.svg",
-                                   MessageDialog::StandardButton::Ok);
-            errMsg = diskErr;
-            return false;
-        }
-    }
-
     // memory
     auto memoryPage = qobject_cast<MemoryConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_MEMORY));
     if (!memoryPage->getMemoryInfo(limit, errMsg))
@@ -921,10 +785,6 @@ void ContainerSetting::createContainer()
 	KLOG_INFO() << "createRequest:" << request.DebugString().data();
         Container::getInstance().createContainer(m_objId, request);
     }
-    else
-    {
-        ui->btn_confirm->setEnabled(true);
-    }
 }
 
 void ContainerSetting::updateContainer()
@@ -970,26 +830,6 @@ void ContainerSetting::updateContainer()
         return;
     }
     diskPage->getSpeed(rsrcCfg);
-
-    // extra disks（新增/删盘/改容量须离线；读写限速可运行中修改）
-    request.clear_disks();
-    for (int i = 1; i < m_diskPages.size(); ++i)
-    {
-        auto page = m_diskPages.at(i);
-        if (!page)
-            continue;
-        QString diskErr;
-        auto d = request.add_disks();
-        if (!page->getExtraDiskInfo(d, diskErr))
-        {
-            MessageDialog::message(tr("Disk Data"),
-                                   tr("Input error"),
-                                   diskErr,
-                                   ":/images/error.svg",
-                                   MessageDialog::StandardButton::Ok);
-            return;
-        }
-    }
 
     auto policy = request.mutable_restart_policy();
     auto highAvailabilityPage = qobject_cast<HighAvailabilityTab *>(m_advancedConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_HIGH_AVAILABILITY));
@@ -1239,58 +1079,6 @@ void ContainerSetting::onAddItem(QAction *action)
         networkConfPage->initVirtNetworkInfo(m_networksMap.values(nodeId));
         break;
     }
-    case TAB_CONFIG_GUIDE_ITEM_TYPE_DISK:
-    {
-        if (m_type == CONTAINER_SETTING_TYPE_CONTAINER_EDIT && !isOfflineContainerStatus(m_containerStatus))
-        {
-            MessageDialog::message(windowTitle(),
-                                   tr("Operation not allowed"),
-                                   tr("Creating or modifying disks requires the container to be offline."),
-                                   ":/images/error.svg",
-                                   MessageDialog::StandardButton::Ok);
-            break;
-        }
-
-        int insertRow = firstBaseItemIndex(NETWORK_CARD);
-        if (insertRow < 0)
-            insertRow = ui->listwidget_base_config->count();
-
-        GuideItem *item = createGuideItemAt(ui->listwidget_base_config,
-                                            insertRow,
-                                            DISK,
-                                            GUIDE_ITEM_TYPE_NORMAL,
-                                            ":/images/container-disk.svg");
-        m_baseItems.insert(insertRow, item);
-        updateRemovableItem(DISK);
-        DiskConfTab *diskPage = new DiskConfTab(this, true);
-
-        // 新增磁盘默认值：磁盘 N，挂载点 /dataN，容量默认 5GB
-        const int diskNo = m_diskCount; // createGuideItemAt 内已 ++m_diskCount
-        diskPage->setExtraDiskDefaults(QString("%1%2").arg(DISK).arg(diskNo),
-                                       QString("/data%1").arg(diskNo),
-                                       5.0);
-
-        m_diskPages.append(diskPage);
-        m_baseConfStack->insertWidget(insertRow, diskPage);
-
-        // 新增后自动选中该磁盘页（像网卡一样的体验）
-        if (insertRow >= 0 && insertRow < ui->listwidget_base_config->count())
-        {
-            ui->listwidget_base_config->setCurrentRow(insertRow);
-            auto lwItem = ui->listwidget_base_config->item(insertRow);
-            if (lwItem)
-            {
-                // 注意：不要直接调用 onItemClicked（其依赖 sender()），否则 sender() 为空会导致崩溃
-                m_baseConfStack->setCurrentIndex(insertRow);
-                auto gi = qobject_cast<GuideItem *>(ui->listwidget_base_config->itemWidget(lwItem));
-                foreach (GuideItem *baseItem, m_baseItems)
-                {
-                    baseItem->setSelected(baseItem == gi);
-                }
-            }
-        }
-        break;
-    }
     default:
         break;
     }
@@ -1299,33 +1087,21 @@ void ContainerSetting::onAddItem(QAction *action)
 void ContainerSetting::onDelItem()
 {
     GuideItem *guideItem = qobject_cast<GuideItem *>(sender());
-    QString itemText = guideItem ? guideItem->getItemText() : "";
-    if (itemText == DISK && m_type == CONTAINER_SETTING_TYPE_CONTAINER_EDIT && !isOfflineContainerStatus(m_containerStatus))
-    {
-        MessageDialog::message(windowTitle(),
-                               tr("Operation not allowed"),
-                               tr("Creating or modifying disks requires the container to be offline."),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-        return;
-    }
-    QString title = (itemText == DISK) ? tr("Delete Disk") : tr("Delete Network card");
-    QString msg = (itemText == DISK) ? tr("Are you sure you want to delete the disk?") : tr("Are you sure you want to delete the network card?");
-    auto ret = MessageDialog::message(title,
-                                      msg,
+    auto ret = MessageDialog::message(tr("Delete Network card"),
+                                      tr("Are you sure you want to delete the network card?"),
                                       tr("It can't be recovered after deletion.Are you sure you want to continue?"),
                                       ":/images/warning.svg",
                                       MessageDialog::StandardButton::Yes | MessageDialog::StandardButton::Cancel);
     if (ret == MessageDialog::StandardButton::Yes)
     {
         int row = 0;
-        while (row < ui->listwidget_base_config->count())
+        while (row < ui->listwidget_base_config->count() && m_netWorkCount > 1)
         {
             QListWidgetItem *item = ui->listwidget_base_config->item(row);
             if (ui->listwidget_base_config->itemWidget(item) == guideItem)
             {
-                deleteItem(itemText, row);
-                updateRemovableItem(itemText);
+                deleteItem(NETWORK_CARD, row);
+                updateRemovableItem(NETWORK_CARD);
                 break;
             }
             row++;
@@ -1490,8 +1266,6 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
 
     // init ui
     auto info = reply.second.configs();
-    m_containerStatus = QString::fromStdString(info.status());
-    bool offline = isOfflineContainerStatus(m_containerStatus);
 
     // 名字
     showLongText(ui->lineEdit_name, info.name().data());
@@ -1593,54 +1367,6 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
     diskPage->setSpeed(&limit);
     // 设置磁盘大小限制
     diskPage->setDiskLimit(&limit);
-    // 根磁盘：容器在线时容量不可调整
-    diskPage->setDiskLimitEditable(offline);
-
-    // extra disks
-    // 清理已存在的额外磁盘页（保留根盘页）
-    while (m_diskPages.size() > 1)
-    {
-        auto page = m_diskPages.takeLast();
-        if (page)
-        {
-            int idx = m_baseConfStack->indexOf(page);
-            if (idx >= 0)
-            {
-                // 同步删除侧边栏项
-                QListWidgetItem *it = ui->listwidget_base_config->item(idx);
-                if (it)
-                {
-                    ui->listwidget_base_config->takeItem(idx);
-                    m_baseItems.removeAt(idx);
-                }
-                m_baseConfStack->removeWidget(page);
-            }
-            delete page;
-        }
-    }
-    m_diskCount = 1;
-
-    for (int i = 0; i < info.disks_size(); ++i)
-    {
-        auto d = info.disks(i);
-        int insertRow = firstBaseItemIndex(NETWORK_CARD);
-        if (insertRow < 0)
-            insertRow = ui->listwidget_base_config->count();
-
-        GuideItem *item = createGuideItemAt(ui->listwidget_base_config,
-                                            insertRow,
-                                            DISK,
-                                            GUIDE_ITEM_TYPE_NORMAL,
-                                            ":/images/container-disk.svg");
-        m_baseItems.insert(insertRow, item);
-        DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config, true);
-        diskConfTab->setExtraDiskInfo(&d);
-        // offline 仅控制名称/挂载/容量；读写限速运行中仍可编辑（见 DiskConfTab::setExtraDiskEditable）
-        diskConfTab->setExtraDiskEditable(offline);
-        m_diskPages.append(diskConfTab);
-        m_baseConfStack->insertWidget(insertRow, diskConfTab);
-    }
-    updateRemovableItem(DISK);
 
     // security
     auto securityCfg = info.security_config();
@@ -1858,49 +1584,6 @@ void ContainerSetting::getInspectTemplateFinishResult(QString objId, const QPair
     diskPage->setSpeed(&limit);
     // 设置磁盘大小限制
     diskPage->setDiskLimit(&limit);
-
-    // extra disks (template)
-    while (m_diskPages.size() > 1)
-    {
-        auto page = m_diskPages.takeLast();
-        if (page)
-        {
-            int idx = m_baseConfStack->indexOf(page);
-            if (idx >= 0)
-            {
-                QListWidgetItem *it = ui->listwidget_base_config->item(idx);
-                if (it)
-                {
-                    ui->listwidget_base_config->takeItem(idx);
-                    m_baseItems.removeAt(idx);
-                }
-                m_baseConfStack->removeWidget(page);
-            }
-            delete page;
-        }
-    }
-    m_diskCount = 1;
-
-    for (int i = 0; i < info.disks_size(); ++i)
-    {
-        auto d = info.disks(i);
-        int insertRow = firstBaseItemIndex(NETWORK_CARD);
-        if (insertRow < 0)
-            insertRow = ui->listwidget_base_config->count();
-
-        GuideItem *item = createGuideItemAt(ui->listwidget_base_config,
-                                            insertRow,
-                                            DISK,
-                                            GUIDE_ITEM_TYPE_NORMAL,
-                                            ":/images/container-disk.svg");
-        m_baseItems.insert(insertRow, item);
-        DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config, true);
-        diskConfTab->setExtraDiskInfo(&d);
-        diskConfTab->setExtraDiskEditable(true);
-        m_diskPages.append(diskConfTab);
-        m_baseConfStack->insertWidget(insertRow, diskConfTab);
-    }
-    updateRemovableItem(DISK);
 
     // security
     auto securityCfg = info.security_config();
