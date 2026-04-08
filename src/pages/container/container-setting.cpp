@@ -64,6 +64,7 @@ ContainerSetting::ContainerSetting(ContainerSettingType type, QWidget *parent) :
                                                                                  m_addMenu(nullptr),
                                                                                  m_templateId(-1),
                                                                                  m_netWorkCount(0),
+                                                                                 m_diskCount(0),
                                                                                  m_type(type),
                                                                                  m_envEditable(true),
                                                                                  m_volumesEditable(true)
