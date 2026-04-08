@@ -2484,11 +2484,6 @@ The first characters must be letter or digit</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="70"/>
-        <source>Username</source>
-        <translation>用户名</translation>
-    </message>
-    <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="67"/>
         <source>Object</source>
         <translation>对象</translation>
@@ -2507,6 +2502,11 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="70"/>
         <source>Operation Result</source>
         <translation>操作结果</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="71"/>
+        <source>Operation Details</source>
+        <translation>操作详情</translation>
     </message>
     <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="119"/>
