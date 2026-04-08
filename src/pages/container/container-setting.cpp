@@ -810,6 +810,23 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
     }
     diskPage->getSpeed(limit);
 
+    // extra disks
+    cntrCfg->clear_disks();
+    // m_diskPages[0] 为根盘页（不写入 disks），其余为额外磁盘
+    for (int i = 1; i < m_diskPages.size(); ++i)
+    {
+        auto page = m_diskPages.at(i);
+        if (!page)
+            continue;
+        QString diskErr;
+        auto d = cntrCfg->add_disks();
+        if (!page->getExtraDiskInfo(d, diskErr))
+        {
+            errMsg = diskErr;
+            return false;
+        }
+    }
+
     // memory
     auto memoryPage = qobject_cast<MemoryConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_MEMORY));
     if (!memoryPage->getMemoryInfo(limit, errMsg))
