@@ -65,6 +65,7 @@ struct NodeInfo
 
 class GuideItem;
 class NetworkConfTab;
+class DiskConfTab;
 class ContainerSetting : public QWidget
 {
     Q_OBJECT
