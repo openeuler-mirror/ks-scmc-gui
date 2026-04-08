@@ -962,6 +962,26 @@ void ContainerSetting::updateContainer()
     }
     diskPage->getSpeed(rsrcCfg);
 
+    // extra disks（后端要求离线状态校验）
+    request.clear_disks();
+    for (int i = 1; i < m_diskPages.size(); ++i)
+    {
+        auto page = m_diskPages.at(i);
+        if (!page)
+            continue;
+        QString diskErr;
+        auto d = request.add_disks();
+        if (!page->getExtraDiskInfo(d, diskErr))
+        {
+            MessageDialog::message(tr("Disk Data"),
+                                   tr("Input error"),
+                                   diskErr,
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return;
+        }
+    }
+
     auto policy = request.mutable_restart_policy();
     auto highAvailabilityPage = qobject_cast<HighAvailabilityTab *>(m_advancedConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_HIGH_AVAILABILITY));
     highAvailabilityPage->getRestartPolicy(policy);
