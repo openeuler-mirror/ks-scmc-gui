@@ -460,6 +460,56 @@ GuideItem *ContainerSetting::createGuideItem(QListWidget *parent, QString text, 
     return customItem;
 }
 
+GuideItem *ContainerSetting::createGuideItemAt(QListWidget *parent, int row, QString text, int type, QString icon)
+{
+    if (!parent)
+        return nullptr;
+
+    QListWidgetItem *newItem = new QListWidgetItem();
+    parent->insertItem(row, newItem);
+
+    GuideItem *customItem = new GuideItem(text, icon, type, parent);
+    if (text == NETWORK_CARD)
+    {
+        customItem->setDeleteBtn();
+        ++m_netWorkCount;
+        if (m_netWorkCount == 1)
+        {
+            customItem->setName(QString("%1%2").arg(text).arg("1"));
+            customItem->setDeleteBtnVisible(false);
+        }
+        connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
+    }
+    else if (text == DISK)
+    {
+        customItem->setDeleteBtn();
+        ++m_diskCount;
+        if (m_diskCount == 1)
+        {
+            customItem->setName(QString("%1%2").arg(text).arg("1"));
+            customItem->setDeleteBtnVisible(false);
+        }
+        connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
+    }
+
+    customItem->setTipLinePosition(TIP_LINE_POSITION_RIGHT);
+    parent->setItemWidget(newItem, customItem);
+    newItem->setTextAlignment(Qt::AlignVCenter);
+    newItem->setSizeHint(QSize(220, 30));
+    return customItem;
+}
+
+int ContainerSetting::firstBaseItemIndex(QString itemText) const
+{
+    for (int i = 0; i < m_baseItems.size(); ++i)
+    {
+        auto it = m_baseItems.at(i);
+        if (it && it->getItemText() == itemText)
+            return i;
+    }
+    return -1;
+}
+
 void ContainerSetting::initBaseConfPages()
 {
     CPUConfTab *cpuInfoTab = new CPUConfTab(ui->tab_base_config);
