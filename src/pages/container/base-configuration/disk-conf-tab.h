@@ -21,7 +21,7 @@ class DiskConfTab : public QWidget
     Q_OBJECT
 
 public:
-    explicit DiskConfTab(QWidget* parent = nullptr);
+    explicit DiskConfTab(QWidget* parent = nullptr, bool allowEditNameAndMountPoint = false);
     ~DiskConfTab();
 
     void setSpeed(container::ResourceLimit* cfg);
