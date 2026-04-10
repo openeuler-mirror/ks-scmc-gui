@@ -470,7 +470,7 @@ void MonitorContent::getMonitorHistoryResult(const QString objID, const QPair<gr
     // 处理磁盘使用量数据
     processDiskUsage(reply.second, chartInfo);
 
-    // 处理接收/发送网络吞吐量
+    // 处理接收/发送网络吞吐量（双序列共用 Y 轴；有 RX 时轴范围须合并 TX，避免 TX 冲出坐标轴）
     bool hasNetRx = false;
 
     ChartInfo netChartInfo = chartInfo;

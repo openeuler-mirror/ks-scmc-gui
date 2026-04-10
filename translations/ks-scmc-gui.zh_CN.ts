@@ -1504,18 +1504,6 @@ The first characters must be letter or digit</source>
         <source>Update template failed!</source>
         <translation>更新模板失败！</translation>
     </message>
-    <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="1238"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="1289"/>
-        <source>Operation not allowed</source>
-        <translation>不允许操作</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="1239"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="1290"/>
-        <source>Creating or modifying disks requires the container to be offline.</source>
-        <translation>新增或修改磁盘需要容器处于离线状态。</translation>
-    </message>
 </context>
 <context>
     <name>ContainerUpdateImage</name>
@@ -1639,41 +1627,6 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="135"/>
         <source>Disk size limit (%1 GB) cannot be less than used disk space (%2 GB)</source>
         <translation>磁盘容量大小限制（%1 GB）不能小于已使用空间（%2 GB）</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="162"/>
-        <source>Extra disk size in GB, 0.01 to 500</source>
-        <translation>额外磁盘容量（GB），范围 0.01～500</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="232"/>
-        <source>Disk name must be at most 20 characters</source>
-        <translation>磁盘名不能超过 20 个字符</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="249"/>
-        <source>Extra disk size must be a number</source>
-        <translation>额外磁盘容量必须为数字</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="254"/>
-        <source>Extra disk size cannot be less than 0.01 GB</source>
-        <translation>额外磁盘容量不能小于 0.01 GB</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="259"/>
-        <source>Extra disk size cannot exceed 500 GB</source>
-        <translation>额外磁盘容量不能超过 500 GB</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="227"/>
-        <source>Disk name is required</source>
-        <translation>请填写磁盘名</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="237"/>
-        <source>Mount point must be an absolute path</source>
-        <translation>挂载点必须为绝对路径</translation>
     </message>
 </context>
 <context>
