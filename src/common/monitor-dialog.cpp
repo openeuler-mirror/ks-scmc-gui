@@ -12,8 +12,7 @@ MonitorDialog::MonitorDialog(int nodeId, const std::string &containerId = "", QW
     setIcon(QIcon(":/images/logo.png"));
     setAttribute(Qt::WA_DeleteOnClose);
     setTitle(tr("Monitor"));
-    //#132957 应用级模态会阻塞主窗口输入，按照需求改为非模态窗口
-    setWindowModality(Qt::NonModal);
+    setWindowModality(Qt::ApplicationModal);
     setMonitorContent(nodeId, containerId);
 }
 
