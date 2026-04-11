@@ -1627,25 +1627,31 @@ The first characters must be letter or digit</source>
         <translation>磁盘读速度</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="21"/>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="22"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="71"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="72"/>
         <source>0-4096, default 0</source>
         <translation>0-4096, 默认 0</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="27"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="73"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="217"/>
         <source>Disk size limit in GB, default 5</source>
         <translation>磁盘容量大小限制默认5GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="35"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="80"/>
         <source>Root Disk</source>
         <translation>根磁盘</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="124"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="172"/>
         <source>Disk size limit must be a positive number</source>
         <translation>磁盘容量大小限制必须为正数</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="179"/>
+        <source>Disk size limit cannot exceed 1000 GB</source>
+        <translation>磁盘容量大小限制不能超过 1000 GB</translation>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="135"/>
@@ -1653,37 +1659,62 @@ The first characters must be letter or digit</source>
         <translation>磁盘容量大小限制（%1 GB）不能小于已使用空间（%2 GB）</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="162"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="203"/>
+        <source>Disk name, e.g. disk1</source>
+        <translation>磁盘名称，例如 disk1</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="204"/>
+        <source>Mount point, e.g. /data</source>
+        <translation>挂载点，例如 /data</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="207"/>
         <source>Extra disk size in GB, 0.01 to 500</source>
         <translation>额外磁盘容量（GB），范围 0.01～500</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="232"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="282"/>
         <source>Disk name must be at most 20 characters</source>
         <translation>磁盘名不能超过 20 个字符</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="249"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="299"/>
         <source>Extra disk size must be a number</source>
         <translation>额外磁盘容量必须为数字</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="254"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="304"/>
         <source>Extra disk size cannot be less than 0.01 GB</source>
         <translation>额外磁盘容量不能小于 0.01 GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="259"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="309"/>
         <source>Extra disk size cannot exceed 500 GB</source>
         <translation>额外磁盘容量不能超过 500 GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="227"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="331"/>
+        <source>Extra disk read speed must be an integer from 0 to 4096 (MB/s)</source>
+        <translation>额外磁盘读速度须为 0～4096 之间的整数（MB/s）</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="341"/>
+        <source>Extra disk write speed must be an integer from 0 to 4096 (MB/s)</source>
+        <translation>额外磁盘写速度须为 0～4096 之间的整数（MB/s）</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="272"/>
         <source>Disk name is required</source>
         <translation>请填写磁盘名</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="237"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="277"/>
+        <source>Invalid disk name: only digits, letters and Chinese characters are allowed; special characters are not allowed.</source>
+        <translation>磁盘名不合法：仅支持数字、英文字母与中文，不支持特殊字符（如空格、符号等）。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="287"/>
         <source>Mount point must be an absolute path</source>
         <translation>挂载点必须为绝对路径</translation>
     </message>
