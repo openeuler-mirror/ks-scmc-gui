@@ -822,6 +822,11 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
         auto d = cntrCfg->add_disks();
         if (!page->getExtraDiskInfo(d, diskErr))
         {
+            MessageDialog::message(tr("Disk Data"),
+                                   tr("Input error"),
+                                   diskErr,
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
             errMsg = diskErr;
             return false;
         }
