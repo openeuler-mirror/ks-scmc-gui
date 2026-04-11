@@ -921,6 +921,10 @@ void ContainerSetting::createContainer()
 	KLOG_INFO() << "createRequest:" << request.DebugString().data();
         Container::getInstance().createContainer(m_objId, request);
     }
+    else
+    {
+        ui->btn_confirm->setEnabled(true);
+    }
 }
 
 void ContainerSetting::updateContainer()
