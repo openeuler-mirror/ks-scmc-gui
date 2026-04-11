@@ -321,8 +321,35 @@ bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errM
         return false;
     }
 
+    QString rsText = ui->lineEdit_read_speed->text().trimmed();
+    QString wsText = ui->lineEdit_write_speed->text().trimmed();
+    int readSpeed = 0;
+    int writeSpeed = 0;
+    if (!rsText.isEmpty())
+    {
+        bool okR = false;
+        readSpeed = rsText.toInt(&okR);
+        if (!okR || readSpeed < 0 || readSpeed > 4096)
+        {
+            errMsg = tr("Extra disk read speed must be an integer from 0 to 4096 (MB/s)");
+            return false;
+        }
+    }
+    if (!wsText.isEmpty())
+    {
+        bool okW = false;
+        writeSpeed = wsText.toInt(&okW);
+        if (!okW || writeSpeed < 0 || writeSpeed > 4096)
+        {
+            errMsg = tr("Extra disk write speed must be an integer from 0 to 4096 (MB/s)");
+            return false;
+        }
+    }
+
     disk->set_name(name.toStdString());
     disk->set_mount_point(mp.toStdString());
     disk->set_size_mb(diskSizeGB * 1024.0);
+    disk->set_disk_rbw(readSpeed);
+    disk->set_disk_wbw(writeSpeed);
     return true;
 }
