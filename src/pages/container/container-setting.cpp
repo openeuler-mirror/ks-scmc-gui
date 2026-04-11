@@ -971,7 +971,7 @@ void ContainerSetting::updateContainer()
     }
     diskPage->getSpeed(rsrcCfg);
 
-    // extra disks（后端要求离线状态校验）
+    // extra disks（新增/删盘/改容量须离线；读写限速可运行中修改）
     request.clear_disks();
     for (int i = 1; i < m_diskPages.size(); ++i)
     {
