@@ -1400,7 +1400,10 @@ The first characters must be letter or digit</source>
         <translation>CPU数据</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="829"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="804"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="965"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="985"/>
         <source>Disk Data</source>
         <translation>磁盘数据</translation>
     </message>
