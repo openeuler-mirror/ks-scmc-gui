@@ -80,7 +80,7 @@ QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString container
     {
         result = cmd.replace("${nodeAddr}", nodeAddr).replace("${containerName}", containerName).replace("${appexec}", appexec);
     }
-    return result;
+    return ensureSshpassInTerminalCmd(result);
 }
 
 bool LoadConfiguration::startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut)
