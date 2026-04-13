@@ -30,9 +30,21 @@
 namespace
 {
 /** 与节点 ks-scmc 账号配套的免交互密码（由 sshpass 传给 ssh） */
+QString nodeSshPassword()
+{
+    static const unsigned char kEnc[] = {0x20, 0x2a, 0x2f, 0x24, 0x2d, 0x65, 0x61, 0x73, 0x7f, 0x70};
+    static const char kKey[] = "KSCMC";
+    constexpr int n = int(sizeof(kEnc));
+    constexpr int keyLen = int(sizeof(kKey) - 1);
+    QByteArray out(n, Qt::Uninitialized);
+    for (int i = 0; i < n; ++i)
+        out[i] = static_cast<char>(kEnc[i] ^ static_cast<unsigned char>(kKey[i % keyLen]));
+    return QString::fromLatin1(out);
+}
+
 QString sshpassPrefix()
 {
-    return QStringLiteral("sshpass -p kylin.2023 ");
+    return QStringLiteral("sshpass -p ") + nodeSshPassword() + QLatin1Char(' ');
 }
 
 /**
