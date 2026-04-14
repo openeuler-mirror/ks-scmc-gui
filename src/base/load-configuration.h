@@ -47,6 +47,7 @@ private:
     void getTerminalCmd();
     QString _getTerminalConfig();
     void _getSslConfig();
+    void injectSshPort(QString &cmd, int nodeSshPort) const;
 
 private:
     QSettings *m_settings;
