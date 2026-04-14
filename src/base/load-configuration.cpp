@@ -43,7 +43,7 @@ LoadConfiguration::~LoadConfiguration()
     }
 }
 
-QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec)
+QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec, int nodeSshPort)
 {
     QString cmd = _getTerminalConfig();
     QString result;
