@@ -39,6 +39,7 @@ set(link_lib_list
     Qt5::Widgets
     Qt5::Charts
     Qt5::DBus
+    Qt5::Network
     ${KIRAN_WIDGETS_QT5_LIBRARIES}
     ${KLOG_QT5_LIBRARIES}
     ${GRPCXX_LIBRARIES}
