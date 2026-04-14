@@ -15,7 +15,7 @@ add_definitions(-std=gnu++11)
 
 qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
 
-find_package(Qt5 COMPONENTS Widgets DBus Gui Core)
+find_package(Qt5 COMPONENTS Widgets DBus Gui Core Network)
 
 set(include_dir_list
     ${INCLUDE_DIRS}
