@@ -6,8 +6,8 @@
  */
 #include "load-configuration.h"
 #include <kiran-log/qt5-log-i.h>
+#include <QByteArray>
 #include <QFileInfo>
-#include <QRegularExpression>
 #include <QProcess>
 #include <QSettings>
 #include <QString>
@@ -27,6 +27,44 @@
 #define TIMEOUT_LOGOUT_DISABLE "timeout_logout_disable"
 #define DETACHED_PIDS_GROUP_NAME "detached_pids"
 
+namespace
+{
+/** 与节点 ks-scmc 账号配套的免交互密码（由 sshpass 传给 ssh） */
+QString nodeSshPassword()
+{
+    static const unsigned char kEnc[] = {0x20, 0x2a, 0x2f, 0x24, 0x2d, 0x65, 0x61, 0x73, 0x7f, 0x70};
+    static const char kKey[] = "KSCMC";
+    constexpr int n = int(sizeof(kEnc));
+    constexpr int keyLen = int(sizeof(kKey) - 1);
+    QByteArray out(n, Qt::Uninitialized);
+    for (int i = 0; i < n; ++i)
+        out[i] = static_cast<char>(kEnc[i] ^ static_cast<unsigned char>(kKey[i % keyLen]));
+    return QString::fromLatin1(out);
+}
+
+QString sshpassPrefix()
+{
+    return QStringLiteral("sshpass -p ") + nodeSshPassword() + QLatin1Char(' ');
+}
+
+/**
+ * ssh 命令前注入sshpass,实现免交互登录
+ */
+QString ensureSshpassInTerminalCmd(QString cmd)
+{
+    if (cmd.contains(QLatin1String("sshpass")))
+        return cmd;
+    const QString p = sshpassPrefix();
+    if (cmd.contains(QLatin1String("-e \"ssh ")))
+        return cmd.replace(QLatin1String("-e \"ssh "), QStringLiteral("-e \"") + p + QLatin1String("ssh "));
+    if (cmd.contains(QLatin1String("-e 'ssh ")))
+        return cmd.replace(QLatin1String("-e 'ssh "), QStringLiteral("-e '") + p + QLatin1String("ssh "));
+    if (cmd.contains(QLatin1String("-e ssh ")))
+        return cmd.replace(QLatin1String("-e ssh "), QStringLiteral("-e ") + p + QLatin1String("ssh "));
+    return cmd;
+}
+} // namespace
+
 LoadConfiguration::LoadConfiguration(QObject *parent) : m_settings(nullptr)
 {
     m_settings = new QSettings(QSettings::IniFormat, QSettings::UserScope, "kylinsec", "ks-scmc-config");
@@ -43,7 +81,7 @@ LoadConfiguration::~LoadConfiguration()
     }
 }
 
-QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec, int nodeSshPort)
+QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec)
 {
     QString cmd = _getTerminalConfig();
     QString result;
@@ -55,34 +93,18 @@ QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString container
     {
         result = cmd.replace("${nodeAddr}", nodeAddr).replace("${containerName}", containerName).replace("${appexec}", appexec);
     }
-    injectSshPort(result, nodeSshPort);
-    return result;
+    return ensureSshpassInTerminalCmd(result);
 }
 
-void LoadConfiguration::injectSshPort(QString &cmd, int nodeSshPort) const
+bool LoadConfiguration::startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut)
 {
-    if (cmd.isEmpty() || nodeSshPort <= 0 || nodeSshPort > 65535 || nodeSshPort == 22)
-    {
-        return;
-    }
-    if (cmd.contains(QRegularExpression(QStringLiteral(R"(ssh\s+-Xt\s+-p\s+\d+)"))) ||
-        cmd.contains(QRegularExpression(QStringLiteral(R"(ssh\s+-X\s+-p\s+\d+)"))))
-    {
-        return;
-    }
-
-    QString needle = QStringLiteral("ssh -Xt ");
-    int idx = cmd.indexOf(needle);
-    if (idx < 0)
-    {
-        needle = QStringLiteral("ssh -X ");
-        idx = cmd.indexOf(needle);
-    }
-    if (idx < 0)
-    {
-        return;
-    }
-    cmd.insert(idx + needle.size(), QStringLiteral("-p %1 ").arg(nodeSshPort));
+    QString cmd = getTerminalConfig(nodeAddr, containerName, appexec);
+    KLOG_DEBUG() << "Detached graphic container command:" << cmd;
+    qint64 pid = 0;
+    bool ok = QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid);
+    if (pidOut)
+        *pidOut = pid;
+    return ok;
 }
 
 void LoadConfiguration::getSslConfig(bool &enable, QString &ca, QString &cert, QString &key)
@@ -140,7 +162,9 @@ void LoadConfiguration::setValue()
 
 void LoadConfiguration::getTerminalCmd()
 {
-    const QString sshCmd = "ssh -Xt -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ks-scmc@${nodeAddr} sudo /etc/ks-scmc/access-container-gui ${containerName} ${appexec}";
+    const QString sshCmd = sshpassPrefix()
+                           + QStringLiteral("ssh -Xt -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "
+                                            "ks-scmc@${nodeAddr} sudo /etc/ks-scmc/access-container-gui ${containerName} ${appexec}");
     if (0 == QProcess::execute("which mate-terminal"))
     {
         m_cmd = "mate-terminal --disable-factory -e";
@@ -153,9 +177,12 @@ void LoadConfiguration::getTerminalCmd()
             m_cmd = "konsole --hide-tabbar --nofork -e";
             m_totalCmd = m_cmd + " " + sshCmd;
         }
-    }
+    }    
 
-    KLOG_INFO() << "Terminal command constructed:" << m_totalCmd;
+    // 日志打印去掉密码信息
+    QString logCmd = m_totalCmd;
+    logCmd.replace(QRegExp("sshpass -p \\S+"), "sshpass -p ******");
+    KLOG_INFO() << "Terminal command constructed:" << logCmd;
 }
 
 QString LoadConfiguration::_getTerminalConfig()
@@ -338,5 +365,66 @@ QMap<qint64, qint64> LoadConfiguration::loadAllDetachedPids(int64_t nodeId, cons
     m_settings->endGroup();
     
     KLOG_DEBUG() << "Loaded" << result.size() << "detached PIDs for node" << nodeId << "container" << QString::fromStdString(containerId);
+    return result;
+}
+
+bool LoadConfiguration::tryGetDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID, qint64 *pidOut)
+{
+    QString key = QString("node_%1_container_%2_app_%3")
+                      .arg(nodeId)
+                      .arg(QString::fromStdString(containerId))
+                      .arg(appID);
+
+    m_settings->beginGroup(DETACHED_PIDS_GROUP_NAME);
+    if (!m_settings->contains(key))
+    {
+        m_settings->endGroup();
+        return false;
+    }
+    bool pidOk = false;
+    qint64 pid = m_settings->value(key).toLongLong(&pidOk);
+    m_settings->endGroup();
+
+    if (!pidOk || pid < 0)
+        return false;
+    if (pidOut)
+        *pidOut = pid;
+    return true;
+}
+
+QMap<qint64, qint64> LoadConfiguration::loadValidatedDetachedPids(int64_t nodeId, const std::string &containerId)
+{
+    QMap<qint64, qint64> loadedPids = loadAllDetachedPids(nodeId, containerId);
+    QMap<qint64, qint64> result;
+
+    for (auto it = loadedPids.begin(); it != loadedPids.end(); ++it)
+    {
+        qint64 appID = it.key();
+        qint64 pid = it.value();
+
+        if (pid > 0)
+        {
+            QProcess checkProcess;
+            checkProcess.start(QStringLiteral("kill"), QStringList() << QStringLiteral("-0") << QString::number(pid));
+            checkProcess.waitForFinished();
+
+            if (checkProcess.exitCode() == 0)
+            {
+                result[appID] = pid;
+                KLOG_DEBUG() << "Restored detached PID from config: appID=" << appID << ", PID=" << pid;
+            }
+            else
+            {
+                removeDetachedPid(nodeId, containerId, appID);
+                KLOG_DEBUG() << "Removed invalid detached PID from config: appID=" << appID << ", PID=" << pid;
+            }
+        }
+        else if (pid == 0)
+        {
+            result[appID] = 0;
+            KLOG_DEBUG() << "Restored detached PID (unknown) from config: appID=" << appID;
+        }
+    }
+
     return result;
 }

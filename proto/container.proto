@@ -358,7 +358,6 @@ message UpdateRequest {
     string                 cmd             = 9;
     string                 ipcname         = 10;  // IPC 基准名称
     ContainerMiscConfig    misc_config     = 11;  // app 高可用
-    repeated ContainerDisk disks           = 12;  // 额外挂载磁盘（离线操作）
 }
 
 message UpdateReply {}
@@ -482,6 +481,7 @@ message ContainerInfo {
     map<string, string> labels       = 10;
     int64               started      = 11;  // 上次开机时间
     int64               active_apps  = 12; // 容器活跃的 app 数
+    int32               app_script_present = 13;
     ResourceStat resource_stat = 101;
 }
 
@@ -610,23 +610,9 @@ message ContainerConfigs {
     ResourceLimit          resource_limit  = 25;
     ContainerMiscConfig    misc_config    = 26;  // 其他配置选项
 
-    // 额外挂载磁盘（用于容器内部数据盘等场景）
-    // 注意：创建/修改磁盘要求容器离线（由后端校验）
-    repeated ContainerDisk disks = 27;
-
     SecurityConfig security_config = 31;  // 安全配置
     string         ipcname         = 32;  //IPC基准名称
     string         hostname        = 33;  // 容器主机名称，可以为空
-}
-
-// 容器额外挂载磁盘配置
-message ContainerDisk {
-    // 磁盘名（用于展示与持久化标识），例如：disk1 / disk2
-    string name = 1;
-    // 容器内挂载点，例如：/data
-    string mount_point = 2;
-    // 磁盘容量限制，单位 MB
-    double size_mb = 3;
 }
 
 message ContainerMiscConfig {

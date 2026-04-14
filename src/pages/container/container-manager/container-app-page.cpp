@@ -139,10 +139,7 @@ void ContainerAppPage::onRun(int row)
     // 判断app类型
     if (appInfo.value(CONTAINER_APP_IS_GUI).toBool())
     {
-        auto cmd = LoadConfiguration::Instance().getTerminalConfig(m_nodeAddr, m_containerName, appInfo.value(CONTAINER_APP_PATH).toString());
-        KLOG_DEBUG() << "Container app command:" << cmd;
-        
-        // 图形app则弹出终端
+        // 图形应用：本机终端 + SSH + access-container-gui 在容器内执行程序路径
         // 判断该应用程序是否已经在运行
         // 优先检查 detached 进程
         if (m_detachedPids.contains(appID))
@@ -182,31 +179,28 @@ void ContainerAppPage::onRun(int row)
             return;
         }
 
-        // Detached 方式启动进程
         qint64 pid = 0;
-        bool success = QProcess::startDetached("/bin/sh", QStringList() << "-c" << cmd, QString(), &pid);
-        
+        bool success = LoadConfiguration::Instance().startDetachedGraphicApp(m_nodeAddr, m_containerName, appInfo.value(CONTAINER_APP_PATH).toString(), &pid);
+
         if (success)
         {
             if (pid > 0)
             {
-                // 成功获取到 PID，存储真实的进程 ID
                 m_detachedPids[appID] = pid;
                 saveDetachedPidToConfig(appID, pid);
-                KLOG_DEBUG() << "Started detached process successfully, PID: " << pid << ", command: " << cmd;
+                KLOG_DEBUG() << "Started detached process successfully, PID: " << pid;
             }
             else
             {
-                // 启动成功但未获取到 PID（理论上不应该发生）
                 m_detachedPids[appID] = 0;
                 saveDetachedPidToConfig(appID, 0);
-                KLOG_INFO() << "Started detached process but PID is 0, command: " << cmd;
+                KLOG_INFO() << "Started detached process but PID is 0";
             }
             guiAppStatus(row, QProcess::ProcessState::Running);
         }
         else
         {
-            KLOG_ERROR() << "Failed to start detached process, command: " << cmd;
+            KLOG_ERROR() << "Failed to start detached graphic app for path:" << appInfo.value(CONTAINER_APP_PATH).toString();
             NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()), "");
         }
     }
@@ -689,6 +683,7 @@ bool ContainerAppPage::isGuiAppRunning(int appID)
         // pid < 0 的情况不应该发生，返回 false
         return false;
     }
+    return false; // 无本地 detached 记录时不应调用本函数；兜底避免未定义行为
 }
 
 ContainerAppDialog::ContainerAppDialog(int64_t nodeId, QString nodeAddr, std::string containerId, QString containerName, QWidget *parent) : KiranTitlebarWindow(parent)
@@ -708,42 +703,7 @@ ContainerAppDialog::ContainerAppDialog(int64_t nodeId, QString nodeAddr, std::st
 
 void ContainerAppPage::loadDetachedPidsFromConfig()
 {
-    // 从配置文件加载所有 detached PIDs
-    QMap<qint64, qint64> loadedPids = LoadConfiguration::Instance().loadAllDetachedPids(m_nodeId, m_containerId);
-    
-    // 验证每个 PID 是否仍然有效（进程是否仍在运行）
-    for (auto it = loadedPids.begin(); it != loadedPids.end(); ++it)
-    {
-        qint64 appID = it.key();
-        qint64 pid = it.value();
-        
-        if (pid > 0)
-        {
-            // 检查进程是否仍在运行
-            QProcess checkProcess;
-            checkProcess.start("kill", QStringList() << "-0" << QString::number(pid));
-            checkProcess.waitForFinished();
-            
-            if (checkProcess.exitCode() == 0)
-            {
-                // 进程仍在运行，恢复 PID 记录
-                m_detachedPids[appID] = pid;
-                KLOG_DEBUG() << "Restored detached PID from config: appID=" << appID << ", PID=" << pid;
-            }
-            else
-            {
-                // 进程已退出，从配置文件删除
-                removeDetachedPidFromConfig(appID);
-                KLOG_DEBUG() << "Removed invalid detached PID from config: appID=" << appID << ", PID=" << pid;
-            }
-        }
-        else if (pid == 0)
-        {
-            // PID 为 0 表示已启动但 PID 未知，恢复记录但不验证
-            m_detachedPids[appID] = 0;
-            KLOG_DEBUG() << "Restored detached PID (unknown) from config: appID=" << appID;
-        }
-    }
+    m_detachedPids = LoadConfiguration::Instance().loadValidatedDetachedPids(m_nodeId, m_containerId);
 }
 
 void ContainerAppPage::saveDetachedPidToConfig(qint64 appID, qint64 pid)
