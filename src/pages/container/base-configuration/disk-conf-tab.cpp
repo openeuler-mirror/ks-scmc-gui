@@ -7,54 +7,9 @@
 
 #include "disk-conf-tab.h"
 #include <kiran-log/qt5-log-i.h>
-#include <QChar>
 #include <QIntValidator>
 #include <QDoubleValidator>
 #include "ui_disk-conf-tab.h"
-
-namespace
-{
-bool isAllowedExtraDiskNameCodepoint(uint ucs4)
-{
-    if (ucs4 >= static_cast<uint>('0') && ucs4 <= static_cast<uint>('9'))
-        return true;
-    if (ucs4 >= static_cast<uint>('a') && ucs4 <= static_cast<uint>('z'))
-        return true;
-    if (ucs4 >= static_cast<uint>('A') && ucs4 <= static_cast<uint>('Z'))
-        return true;
-    return QChar::script(ucs4) == QChar::Script_Han;
-}
-
-bool isValidExtraDiskNameString(const QString &name)
-{
-    int i = 0;
-    const int n = name.size();
-    while (i < n)
-    {
-        const QChar hi = name.at(i);
-        uint ucs4 = 0;
-        if (hi.isHighSurrogate())
-        {
-            if (i + 1 >= n || !name.at(i + 1).isLowSurrogate())
-                return false;
-            ucs4 = QChar::surrogateToUcs4(hi, name.at(i + 1));
-            i += 2;
-        }
-        else if (hi.isLowSurrogate())
-        {
-            return false;
-        }
-        else
-        {
-            ucs4 = hi.unicode();
-            ++i;
-        }
-        if (!isAllowedExtraDiskNameCodepoint(ucs4))
-            return false;
-    }
-    return true;
-}
-}  // namespace
 
 DiskConfTab::DiskConfTab(QWidget* parent, bool allowEditNameAndMountPoint) : QWidget(parent),
                                             ui(new Ui::DiskConfTab),
@@ -223,21 +178,14 @@ void DiskConfTab::setExtraDiskEditable(bool editable)
     if (!m_extraDiskMode)
         return;
 
-    // 名称/挂载点/容量：与后端一致，仅离线可改
     ui->lineEdit_disk_name->setReadOnly(!editable);
     ui->lineEdit_mount_point->setReadOnly(!editable);
     ui->lineEdit_disk_size->setReadOnly(!editable);
 
-    const QString greyStyle = QString("QLineEdit{background-color:#e8e8e8;color:#606060;}");
-    ui->lineEdit_disk_name->setStyleSheet(editable ? QString("") : greyStyle);
-    ui->lineEdit_mount_point->setStyleSheet(editable ? QString("") : greyStyle);
-    ui->lineEdit_disk_size->setStyleSheet(editable ? QString("") : greyStyle);
-
-    // 读写限速：与根分区一致，运行中可修改（由 Agent Update + blkio 合并生效）
-    ui->lineEdit_read_speed->setReadOnly(false);
-    ui->lineEdit_write_speed->setReadOnly(false);
-    ui->lineEdit_read_speed->setStyleSheet(QString(""));
-    ui->lineEdit_write_speed->setStyleSheet(QString(""));
+    const QString style = editable ? QString("") : QString("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+    ui->lineEdit_disk_name->setStyleSheet(style);
+    ui->lineEdit_mount_point->setStyleSheet(style);
+    ui->lineEdit_disk_size->setStyleSheet(style);
 }
 
 void DiskConfTab::setExtraDiskInfo(const container::ContainerDisk* disk)
@@ -256,8 +204,6 @@ void DiskConfTab::setExtraDiskInfo(const container::ContainerDisk* disk)
         double gb = disk->size_mb() / 1024.0;
         ui->lineEdit_disk_size->setText(QString::number(gb, 'f', 2));
     }
-    ui->lineEdit_read_speed->setText(QString::number(disk->disk_rbw()));
-    ui->lineEdit_write_speed->setText(QString::number(disk->disk_wbw()));
 }
 
 void DiskConfTab::setExtraDiskDefaults(const QString &diskName, const QString &mountPoint, double sizeGB)
@@ -268,8 +214,6 @@ void DiskConfTab::setExtraDiskDefaults(const QString &diskName, const QString &m
     if (sizeGB <= 0)
         sizeGB = 5.0;
     ui->lineEdit_disk_size->setText(QString::number(sizeGB, 'f', 2));
-    ui->lineEdit_read_speed->setText(QStringLiteral("0"));
-    ui->lineEdit_write_speed->setText(QStringLiteral("0"));
 }
 
 bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errMsg) const
@@ -281,11 +225,6 @@ bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errM
     if (name.isEmpty())
     {
         errMsg = tr("Disk name is required");
-        return false;
-    }
-    if (!isValidExtraDiskNameString(name))
-    {
-        errMsg = tr("Invalid disk name: only digits, letters and Chinese characters are allowed; special characters are not allowed.");
         return false;
     }
     if (name.length() > 20)
@@ -321,35 +260,8 @@ bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errM
         return false;
     }
 
-    QString rsText = ui->lineEdit_read_speed->text().trimmed();
-    QString wsText = ui->lineEdit_write_speed->text().trimmed();
-    int readSpeed = 0;
-    int writeSpeed = 0;
-    if (!rsText.isEmpty())
-    {
-        bool okR = false;
-        readSpeed = rsText.toInt(&okR);
-        if (!okR || readSpeed < 0 || readSpeed > 4096)
-        {
-            errMsg = tr("Extra disk read speed must be an integer from 0 to 4096 (MB/s)");
-            return false;
-        }
-    }
-    if (!wsText.isEmpty())
-    {
-        bool okW = false;
-        writeSpeed = wsText.toInt(&okW);
-        if (!okW || writeSpeed < 0 || writeSpeed > 4096)
-        {
-            errMsg = tr("Extra disk write speed must be an integer from 0 to 4096 (MB/s)");
-            return false;
-        }
-    }
-
     disk->set_name(name.toStdString());
     disk->set_mount_point(mp.toStdString());
     disk->set_size_mb(diskSizeGB * 1024.0);
-    disk->set_disk_rbw(readSpeed);
-    disk->set_disk_wbw(writeSpeed);
     return true;
 }

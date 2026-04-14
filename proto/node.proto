@@ -226,6 +226,7 @@ message GetNodeDefaultPortRequest {
 
 message GetNodeDefaultPortReply {
     repeated PortStatus blocked_ports = 1;
+    int32               sshd_port     = 2;
 }
 
 message UpdateProcessWhiteListRequest {

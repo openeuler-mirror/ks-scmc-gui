@@ -1310,21 +1310,12 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-setting.cpp" line="723"/>
         <location filename="../src/pages/container/container-setting.cpp" line="784"/>
         <location filename="../src/pages/container/container-setting.cpp" line="795"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="805"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="806"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="826"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="824"/>
         <location filename="../src/pages/container/container-setting.cpp" line="841"/>
         <location filename="../src/pages/container/container-setting.cpp" line="852"/>
         <location filename="../src/pages/container/container-setting.cpp" line="863"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="748"/>
         <location filename="../src/pages/container/container-setting.cpp" line="889"/>
         <location filename="../src/pages/container/container-setting.cpp" line="905"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="965"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="966"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="985"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="986"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="1012"/>
         <source>Input error</source>
         <translation>输入错误</translation>
     </message>
@@ -1388,8 +1379,8 @@ The first characters must be letter or digit</source>
         <translation>生成容器模板</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="749"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="1013"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="629"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
         <source>Virtual network card is bound repeatedly, please reselect</source>
         <translation>虚拟网卡重复绑定，请重新选择</translation>
     </message>
@@ -1400,10 +1391,7 @@ The first characters must be letter or digit</source>
         <translation>CPU数据</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="804"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="965"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="985"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="829"/>
         <source>Disk Data</source>
         <translation>磁盘数据</translation>
     </message>
@@ -1627,31 +1615,25 @@ The first characters must be letter or digit</source>
         <translation>磁盘读速度</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="71"/>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="72"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="21"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="22"/>
         <source>0-4096, default 0</source>
         <translation>0-4096, 默认 0</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="73"/>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="217"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="27"/>
         <source>Disk size limit in GB, default 5</source>
         <translation>磁盘容量大小限制默认5GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="80"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="35"/>
         <source>Root Disk</source>
         <translation>根磁盘</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="172"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="124"/>
         <source>Disk size limit must be a positive number</source>
         <translation>磁盘容量大小限制必须为正数</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="179"/>
-        <source>Disk size limit cannot exceed 1000 GB</source>
-        <translation>磁盘容量大小限制不能超过 1000 GB</translation>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="135"/>
@@ -1659,62 +1641,37 @@ The first characters must be letter or digit</source>
         <translation>磁盘容量大小限制（%1 GB）不能小于已使用空间（%2 GB）</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="203"/>
-        <source>Disk name, e.g. disk1</source>
-        <translation>磁盘名称，例如 disk1</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="204"/>
-        <source>Mount point, e.g. /data</source>
-        <translation>挂载点，例如 /data</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="207"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="162"/>
         <source>Extra disk size in GB, 0.01 to 500</source>
         <translation>额外磁盘容量（GB），范围 0.01～500</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="282"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="232"/>
         <source>Disk name must be at most 20 characters</source>
         <translation>磁盘名不能超过 20 个字符</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="299"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="249"/>
         <source>Extra disk size must be a number</source>
         <translation>额外磁盘容量必须为数字</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="304"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="254"/>
         <source>Extra disk size cannot be less than 0.01 GB</source>
         <translation>额外磁盘容量不能小于 0.01 GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="309"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="259"/>
         <source>Extra disk size cannot exceed 500 GB</source>
         <translation>额外磁盘容量不能超过 500 GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="331"/>
-        <source>Extra disk read speed must be an integer from 0 to 4096 (MB/s)</source>
-        <translation>额外磁盘读速度须为 0～4096 之间的整数（MB/s）</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="341"/>
-        <source>Extra disk write speed must be an integer from 0 to 4096 (MB/s)</source>
-        <translation>额外磁盘写速度须为 0～4096 之间的整数（MB/s）</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="272"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="227"/>
         <source>Disk name is required</source>
         <translation>请填写磁盘名</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="277"/>
-        <source>Invalid disk name: only digits, letters and Chinese characters are allowed; special characters are not allowed.</source>
-        <translation>磁盘名不合法：仅支持数字、英文字母与中文，不支持特殊字符（如空格、符号等）。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="287"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="237"/>
         <source>Mount point must be an absolute path</source>
         <translation>挂载点必须为绝对路径</translation>
     </message>
