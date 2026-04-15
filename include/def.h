@@ -16,7 +16,6 @@
 #define CONTAINER_NAME "container name"
 #define CONTAINER_STATUS "container status"
 #define CONTAINER_APP_IS_RUNNING "container app is_running"
-#define CONTAINER_APP_SCRIPT_PRESENT "container app script present"
 #define CONTAINER_IMAGE "container image"
 #define TEMPLATE_ID "template id"
 #define TEMPLATE_NAME "template name"
@@ -102,8 +101,7 @@ enum OPERATION_BUTTOM
     OPERATION_BUTTOM_IMAGE_MANAGER_PASS,
     OPERATION_BUTTOM_IMAGE_MANAGER_REFUSE,
     OPERATION_BUTTOM_WARN_READ,
-    OPERATION_BUTTOM_WARN_IGNORE,
-    OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP
+    OPERATION_BUTTOM_WARN_IGNORE
 };
 
 enum ImageTransmissionStatus
