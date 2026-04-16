@@ -675,6 +675,20 @@ void ContainerListPage::onMonitor(int row)
                     m_monitor = nullptr;
                 });
     }
+
+    QDesktopWidget *desktop = QApplication::desktop();
+    if (desktop) {
+        int screenNum = desktop->screenNumber(QCursor::pos());
+        QRect screenGeometry = desktop->screenGeometry(screenNum);
+        if (screenGeometry.isValid()) {
+            m_monitor->move(screenGeometry.x() + (screenGeometry.width() - m_monitor->width()) / 2,
+                            screenGeometry.y() + (screenGeometry.height() - m_monitor->height()) / 2);
+        }
+    }
+    // 已存在时（含最小化后）再次点击：恢复并置前
+    m_monitor->showNormal();
+    m_monitor->raise();
+    m_monitor->activateWindow();
 }
 
 void ContainerListPage::onEdit(int row)
