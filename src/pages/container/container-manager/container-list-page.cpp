@@ -635,7 +635,9 @@ void ContainerListPage::onApp(int row)
     QDesktopWidget *desktop = QApplication::desktop();
     if (!desktop) {
         KLOG_WARNING() << "QApplication::desktop() returned nullptr";
-        appDialog->show();
+        appDialog->showNormal();
+        appDialog->raise();
+        appDialog->activateWindow();
         return;
     }
 
