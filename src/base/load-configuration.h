@@ -7,7 +7,16 @@
 #ifndef LOADCONFIGURATION_H
 #define LOADCONFIGURATION_H
 
+#include <QMap>
 #include <QSettings>
+#include <QString>
+#include <string>
+
+/** 列表页等共用的 detached PID 进程内缓存键：nodeId|containerId */
+inline QString detachedPidMemoryCacheKey(qint64 nodeId, const QString &containerId)
+{
+    return QString::number(nodeId) + QLatin1Char('|') + containerId;
+}
 
 class LoadConfiguration : public QObject
 {
