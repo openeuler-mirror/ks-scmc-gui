@@ -733,6 +733,7 @@ void TablePage::updateCheckStatus(bool toggled)
 
     // 使能批量操作按钮后设置删除按钮状态
     emit sigDisableDelBtn(toggled == false ? true : haskRunningCtn);
+    emit sigDisableAppStartStopBtn(toggled ? hasOfflineApp : false);
 }
 
 void TablePage::lastBtnClick()
