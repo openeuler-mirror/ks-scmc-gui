@@ -47,30 +47,6 @@ using namespace grpc;
 
 namespace
 {
-/** 列表页「默认 /app.sh」图形会话在 detached_pids 中的虚拟 appId，避免与容器内已配置应用 ID 冲突 */
-constexpr qint64 kListPageAppScriptVirtualAppId = -10001;
-
-static QString shellSingleQuoted(const QString &s)
-{
-    QString escaped = s;
-    escaped.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
-    return QLatin1Char('\'') + escaped + QLatin1Char('\'');
-}
-
-/** 与 LoadConfiguration 中 mate-terminal / konsole 模板一致，仅设置窗口标题 */
-static QString withContainerTerminalTitle(const QString &cmd, const QString &nodeAddr, const QString &containerName)
-{
-    const QString trimmed = cmd.trimmed();
-    const QString titleArg = shellSingleQuoted(QStringLiteral("ks-scmc-%1-%2").arg(nodeAddr, containerName));
-    static const QString mate = QStringLiteral("mate-terminal");
-    static const QString konsole = QStringLiteral("konsole");
-    if (trimmed.startsWith(mate))
-        return mate + QStringLiteral(" --title=") + titleArg + QLatin1Char(' ') + trimmed.mid(mate.size()).trimmed();
-    if (trimmed.startsWith(konsole))
-        return konsole + QStringLiteral(" -p tabtitle=") + titleArg + QLatin1Char(' ') + trimmed.mid(konsole.size()).trimmed();
-    return cmd;
-}
-
 constexpr int kSshProbeTimeoutMs = 1000;
 
 QString cacheKeyForNodeSshPort(qint64 nodeId)
@@ -219,304 +195,6 @@ void ContainerListPage::onBtnRestart()
     }
 }
 
-void ContainerListPage::onAppRun()
-{
-    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
-    if (rows.isEmpty())
-    {
-        MessageDialog::message(tr("Run Graphic Session"),
-                               tr("Please select at least one container."),
-                               QString(),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-        return;
-    }
-
-    const QString appScript = QStringLiteral("/app.sh");
-    int okCount = 0;
-    int alreadyRunningCount = 0;
-    for (const auto &info : rows)
-    {
-        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
-        {
-            KLOG_WARNING() << "Skip graphic /app.sh run, container not running:" << info.value(CONTAINER_NAME).toString();
-            continue;
-        }
-        if (info.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
-        {
-            KLOG_WARNING() << "Skip graphic /app.sh run, script not present:" << info.value(CONTAINER_NAME).toString();
-            continue;
-        }
-        const qint64 nodeId = info.value(NODE_ID).toLongLong();
-        const QString containerId = info.value(CONTAINER_ID).toString();
-        QString nodeAddr = info.value(NODE_ADDRESS).toString();
-        QString containerName = info.value(CONTAINER_NAME).toString();
-
-        if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
-        {
-            ++alreadyRunningCount;
-            continue;
-        }
-
-        qint64 pid = 0;
-        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid))
-        {
-            saveAppScriptDetachedPid(nodeId, containerId, pid);
-            ++okCount;
-        }
-        else
-            KLOG_ERROR() << "Failed to start graphic session for container:" << containerName;
-    }
-
-    if (okCount > 0)
-    {
-        KLOG_DEBUG() << "Started graphic session for " << okCount << " container(s).";
-    }
-    else if (alreadyRunningCount > 0)
-    {
-        MessageDialog::message(tr("Run Graphic Session"),
-                               tr("%1 container(s) already have an active graphic session.").arg(alreadyRunningCount),
-                               QString(),
-                               ":/images/warning.svg",
-                               MessageDialog::StandardButton::Ok);
-    }                     
-    else {
-        MessageDialog::message(tr("Run Graphic Session"),
-                               tr("No session started."),
-                               tr("Choose running containers that have the application script (/app.sh)."),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-    }
-}
-
-void ContainerListPage::hydrateAppScriptDetachedFromConfig(qint64 nodeId, const QString &containerId)
-{
-    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
-    if (m_listAppScriptDetachedPids.contains(key))
-        return;
-    qint64 pid = 0;
-    if (LoadConfiguration::Instance().tryGetDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId, &pid))
-        m_listAppScriptDetachedPids[key] = pid;
-}
-
-bool ContainerListPage::trySkipIfAppScriptGraphicRunning(qint64 nodeId, const QString &containerId, const QString &containerName)
-{
-    hydrateAppScriptDetachedFromConfig(nodeId, containerId);
-    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
-    if (!m_listAppScriptDetachedPids.contains(key))
-        return false;
-
-    qint64 pid = m_listAppScriptDetachedPids[key];
-    if (pid > 0)
-    {
-        QProcess checkProcess;
-        checkProcess.start(QStringLiteral("kill"), QStringList() << QStringLiteral("-0") << QString::number(pid));
-        checkProcess.waitForFinished();
-        if (checkProcess.exitCode() == 0)
-        {
-            return true;
-        }
-        removeAppScriptDetachedPid(nodeId, containerId);
-        return false;
-    }
-
-    
-    return true;
-}
-
-void ContainerListPage::saveAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 pid)
-{
-    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
-    m_listAppScriptDetachedPids[key] = pid;
-    LoadConfiguration::Instance().saveDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId, pid);
-}
-
-void ContainerListPage::removeAppScriptDetachedPid(qint64 nodeId, const QString &containerId)
-{
-    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
-    m_listAppScriptDetachedPids.remove(key);
-    LoadConfiguration::Instance().removeDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId);
-}
-
-bool ContainerListPage::lookupAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 *pidOut)
-{
-    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
-    if (m_listAppScriptDetachedPids.contains(key))
-    {
-        if (pidOut)
-            *pidOut = m_listAppScriptDetachedPids.value(key);
-        return true;
-    }
-    qint64 pid = 0;
-    if (LoadConfiguration::Instance().tryGetDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId, &pid))
-    {
-        if (pidOut)
-            *pidOut = pid;
-        return true;
-    }
-    return false;
-}
-
-void ContainerListPage::stopOneAppScriptGraphicSession(qint64 nodeId, const QString &containerId, const QString &containerName,
-                                                       int *killedCount, int *manualCloseCount, int *missingPidCount)
-{
-    qint64 pid = 0;
-    if (!lookupAppScriptDetachedPid(nodeId, containerId, &pid))
-    {
-        if (missingPidCount)
-            ++*missingPidCount;
-        KLOG_WARNING() << "No cached or stored graphic session PID for container:" << containerName;
-        return;
-    }
-
-    if (pid > 0)
-    {
-        QProcess killProcess;
-        killProcess.start(QStringLiteral("kill"), QStringList() << QString::number(pid));
-        killProcess.waitForFinished();
-        removeAppScriptDetachedPid(nodeId, containerId);
-        if (killedCount)
-            ++*killedCount;
-        KLOG_DEBUG() << "Stopped graphic session PID" << pid << "for container:" << containerName;
-    }
-    else
-    {
-        removeAppScriptDetachedPid(nodeId, containerId);
-        if (manualCloseCount)
-            ++*manualCloseCount;
-        NotificationManager::sendNotify(
-            tr("Cannot stop graphic session for container(%1) automatically. Please close the terminal window manually.")
-                .arg(containerName),
-            "");
-    }
-}
-
-void ContainerListPage::onAppStop()
-{
-    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
-    if (rows.isEmpty())
-    {
-        MessageDialog::message(tr("Stop Graphic Session"),
-                               tr("Please select at least one container."),
-                               QString(),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-        return;
-    }
-
-    int killedCount = 0;
-    int manualCloseCount = 0;
-    int missingPidCount = 0;
-
-    for (const auto &info : rows)
-    {
-        const qint64 nodeId = info.value(NODE_ID).toLongLong();
-        const QString containerId = info.value(CONTAINER_ID).toString();
-        const QString containerName = info.value(CONTAINER_NAME).toString();
-        stopOneAppScriptGraphicSession(nodeId, containerId, containerName, &killedCount, &manualCloseCount, &missingPidCount);
-    }
-
-    if (killedCount > 0)
-    {
-        KLOG_DEBUG() << "Stopped graphic session for " << killedCount << " container(s)."; 
-    }
-    else if (missingPidCount > 0 && manualCloseCount == 0)
-    {
-        MessageDialog::message(tr("Stop Graphic Session"),
-                               tr("No graphic session PID found for selected container(s). Nothing to stop."),
-                               QString(),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-    }
-}
-
-void ContainerListPage::onAppRestart()
-{
-    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
-    if (rows.isEmpty())
-    {
-        MessageDialog::message(tr("Restart Graphic Session"),
-                               tr("Please select at least one container."),
-                               QString(),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-        return;
-    }
-
-    const QString appScript = QStringLiteral("/app.sh");
-    int restartedCount = 0;
-    int startFailedCount = 0;
-    int skipNotRunningCount = 0;
-    int skipNoScriptCount = 0;
-
-    for (const auto &info : rows)
-    {
-        const qint64 nodeId = info.value(NODE_ID).toLongLong();
-        const QString containerId = info.value(CONTAINER_ID).toString();
-        const QString containerName = info.value(CONTAINER_NAME).toString();
-        const QString nodeAddr = info.value(NODE_ADDRESS).toString();
-
-        stopOneAppScriptGraphicSession(nodeId, containerId, containerName, nullptr, nullptr, nullptr);
-
-        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
-        {
-            ++skipNotRunningCount;
-            KLOG_WARNING() << "Skip graphic /app.sh restart, container not running:" << containerName;
-            continue;
-        }
-        if (info.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
-        {
-            ++skipNoScriptCount;
-            KLOG_WARNING() << "Skip graphic /app.sh restart, script not present:" << containerName;
-            continue;
-        }
-
-        if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
-            continue;
-
-        qint64 pid = 0;
-        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid))
-        {
-            saveAppScriptDetachedPid(nodeId, containerId, pid);
-            ++restartedCount;
-        }
-        else
-        {
-            ++startFailedCount;
-            KLOG_ERROR() << "Failed to restart graphic session for container:" << containerName;
-        }
-    }
-
-    if (restartedCount > 0)
-    {
-        KLOG_DEBUG() << "StartedRestarted graphic session for " << restartedCount << "container(s).";
-    }
-    else if (startFailedCount > 0)
-    {
-        MessageDialog::message(tr("Restart Graphic Session"),
-                               tr("Failed to restart graphic session for some container(s)."),
-                               QString(),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-    }
-    else if (skipNotRunningCount > 0 || skipNoScriptCount > 0)
-    {
-        MessageDialog::message(tr("Restart Graphic Session"),
-                               tr("No graphic session restarted."),
-                               tr("Select running containers with the application script (/app.sh)."),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-    }
-    else
-    {
-        MessageDialog::message(tr("Restart Graphic Session"),
-                               tr("No graphic session restarted."),
-                               QString(),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-    }
-}
-
 void ContainerListPage::onBtnRestart(QModelIndex index)
 {
     QMap<int64_t, QStringList> ids;
@@ -635,9 +313,7 @@ void ContainerListPage::onApp(int row)
     QDesktopWidget *desktop = QApplication::desktop();
     if (!desktop) {
         KLOG_WARNING() << "QApplication::desktop() returned nullptr";
-        appDialog->showNormal();
-        appDialog->raise();
-        appDialog->activateWindow();
+        appDialog->show();
         return;
     }
 
@@ -647,10 +323,7 @@ void ContainerListPage::onApp(int row)
         appDialog->move(screenGeometry.x() + (screenGeometry.width() - appDialog->width()) / 2,
                         screenGeometry.y() + (screenGeometry.height() - appDialog->height()) / 2);
     }
-    // 最小化后再次点击：需 showNormal 解除最小化，并 raise/activate 才能回到前台
-    appDialog->showNormal();
-    appDialog->raise();
-    appDialog->activateWindow();
+    appDialog->show();
 }
 
 void ContainerListPage::onMonitor(int row)
@@ -666,7 +339,13 @@ void ContainerListPage::onMonitor(int row)
     if (!m_monitor)
     {
         m_monitor = new MonitorDialog(nodeId, containerId);
+        int screenNum = QApplication::desktop()->screenNumber(QCursor::pos());
+        QRect screenGeometry = QApplication::desktop()->screenGeometry(screenNum);
         m_monitor->resize(QSize(1650, 832));
+        m_monitor->move(screenGeometry.x() + (screenGeometry.width() - m_monitor->width()) / 2,
+                        screenGeometry.y() + (screenGeometry.height() - m_monitor->height()) / 2);
+
+        m_monitor->show();
 
         connect(m_monitor, &MonitorDialog::destroyed,
                 [=]
@@ -675,20 +354,6 @@ void ContainerListPage::onMonitor(int row)
                     m_monitor = nullptr;
                 });
     }
-
-    QDesktopWidget *desktop = QApplication::desktop();
-    if (desktop) {
-        int screenNum = desktop->screenNumber(QCursor::pos());
-        QRect screenGeometry = desktop->screenGeometry(screenNum);
-        if (screenGeometry.isValid()) {
-            m_monitor->move(screenGeometry.x() + (screenGeometry.width() - m_monitor->width()) / 2,
-                            screenGeometry.y() + (screenGeometry.height() - m_monitor->height()) / 2);
-        }
-    }
-    // 已存在时（含最小化后）再次点击：恢复并置前
-    m_monitor->showNormal();
-    m_monitor->raise();
-    m_monitor->activateWindow();
 }
 
 void ContainerListPage::onEdit(int row)
@@ -734,13 +399,11 @@ void ContainerListPage::onTerminal(int row)
         }
     }
 
-    auto cmd = withContainerTerminalTitle(
-        LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName, QString(), sshPort),
-        nodeAddr, containerName);
+    auto cmd = LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName, QString(), sshPort);
+
     KLOG_DEBUG() << "Terminal command:" << cmd;
-    qint64 pid = 0;
-    if (!QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid))
-        KLOG_ERROR() << "Failed to start detached terminal for container:" << containerName;
+    QProcess proc;
+    proc.startDetached(cmd);
 }
 
 void ContainerListPage::getContainerListResult(const QString objId, const QPair<grpc::Status, container::ListReply> &reply)
@@ -792,7 +455,6 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         infoMap.insert(CONTAINER_STATUS, i.info().state().data());
         infoMap.insert(NODE_ADDRESS, i.node_address().data());
         infoMap.insert(CONTAINER_IMAGE, i.info().image().data());
-        infoMap.insert(CONTAINER_APP_SCRIPT_PRESENT, static_cast<int>(i.info().app_script_present()));
 
         QStandardItem *itemCheck = new QStandardItem();
         itemCheck->setCheckable(true);
@@ -804,19 +466,8 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         auto status = m_statusMap[i.info().state().data()];
         QStandardItem *itemStatus = new QStandardItem(status.first);
         itemStatus->setForeground(QBrush(QColor(status.second)));
-
-        // 应用状态：服务端检测容器内是否存在 /app.sh（1 有，0 无）
-        QString appStatusStr = tr("Offline");
-        QString appStatusColor = "#d30000";
-        if (i.info().app_script_present() == 1)
-        {
-            appStatusStr = tr("Online");
-            appStatusColor = "#00921b";
-        }
-        QStandardItem *itemAppStatus = new QStandardItem(appStatusStr);
-        itemAppStatus->setForeground(QBrush(QColor(appStatusColor)));
-
         QStandardItem *itemImage = new QStandardItem(i.info().image().data());
+
         QStandardItem *itemNodeAddress = new QStandardItem(i.node_address().data());
 
         std::string strCpuPct = "0.0";
@@ -867,7 +518,7 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         QStandardItem *itemNet = new QStandardItem(strNetwork.data());
         QStandardItem *onlineTime = new QStandardItem(strOnline);
 
-        setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << itemName << itemStatus << itemAppStatus << itemImage << itemNodeAddress << itemCpu << itemMem << itemDisk<<itemNet << onlineTime);
+        setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << itemName << itemStatus << itemImage << itemNodeAddress << itemCpu << itemMem << itemDisk<<itemNet << onlineTime);
         // 由于itemChecked槽函数中要判断item的容器容器状态是否时运行，所以必须插入后再设置状态
         if (-1 != ids[nodeId].indexOf(containerID))
         {
@@ -1366,38 +1017,6 @@ void ContainerListPage::initButtons()
         m_batchOpBtnMap.insert(iter.key(), btn);
     }
 
-    // 删除右侧：「应用」下拉，样式与「创建」一致，菜单为运行/停止/重启（与左侧批量按钮行为相同）
-    QPushButton *btnAppBatch = new QPushButton(this);
-    btnAppBatch->setText(tr("App Start Stop"));
-    btnAppBatch->setObjectName("btnAppBatch");
-    btnAppBatch->setFixedSize(QSize(78, 32));
-    btnAppBatch->setStyleSheet("#btnAppBatch{background-color:#2EB3FF;"
-                               "border:none;"
-                               "border-radius: 4px;"
-                               "font-size:12px;"
-                               "color:#ffffff;}"
-                               "#btnAppBatch:hover{background-color:#77ceff;}"
-                               "#btnAppBatch:disabled{color:#919191;background:#393939;}"
-                               "#btnAppBatch:focus{outline:none;}"
-                               "#btnAppBatch::menu-indicator{image: url(:/images/down-arrow.svg);"
-                               "subcontrol-position: right center;"
-                               "subcontrol-origin: padding;"
-                               " left: -5px;}");
-
-    QMenu *appBatchMenu = new QMenu(btnAppBatch);
-    appBatchMenu->setObjectName("btnCreateMenu");
-    QFont appMenuFont = appBatchMenu->font();
-    appMenuFont.setPixelSize(12);
-    appBatchMenu->setFont(appMenuFont);
-    QAction *actAppRun = appBatchMenu->addAction(tr("Run"));
-    QAction *actAppStop = appBatchMenu->addAction(tr("Stop"));
-    QAction *actAppRestart = appBatchMenu->addAction(tr("Restart"));
-    btnAppBatch->setMenu(appBatchMenu);
-    connect(actAppRun, &QAction::triggered, this, &ContainerListPage::onAppRun);
-    connect(actAppStop, &QAction::triggered, this, &ContainerListPage::onAppStop);
-    connect(actAppRestart, &QAction::triggered, this, &ContainerListPage::onAppRestart);
-    m_batchOpBtnMap.insert(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP, btnAppBatch);
-
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_RUN], SIGNAL(clicked()), this, SLOT(onBtnRun()));
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_STOP], SIGNAL(clicked()), this, SLOT(onBtnStop()));
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_RESTART], SIGNAL(clicked()), this, SLOT(onBtnRestart()));
@@ -1407,11 +1026,6 @@ void ContainerListPage::initButtons()
             [this](bool hasRunningCtn)
             {
                 m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_DELETE]->setDisabled(hasRunningCtn);
-            });
-    connect(this, &ContainerListPage::sigDisableAppStartStopBtn,
-            [this](bool disable)
-            {
-                m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP]->setDisabled(disable);
             });
 
     addSingleOperationButton(btnCreate);
@@ -1425,8 +1039,7 @@ void ContainerListPage::initTable()
     QStringList tableHHeaderDate = {
         "",
         QString(tr("Container Name")),
-        QString(tr("Status")),
-        QString(tr("Application status")),
+        QString(tr("Status")),        
         QString(tr("Image")),
         QString(tr("Node")),
         "CPU",
