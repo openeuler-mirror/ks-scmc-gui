@@ -1366,6 +1366,38 @@ void ContainerListPage::initButtons()
         m_batchOpBtnMap.insert(iter.key(), btn);
     }
 
+    // 删除右侧：「应用」下拉，样式与「创建」一致，菜单为运行/停止/重启（与左侧批量按钮行为相同）
+    QPushButton *btnAppBatch = new QPushButton(this);
+    btnAppBatch->setText(tr("App Start Stop"));
+    btnAppBatch->setObjectName("btnAppBatch");
+    btnAppBatch->setFixedSize(QSize(78, 32));
+    btnAppBatch->setStyleSheet("#btnAppBatch{background-color:#2EB3FF;"
+                               "border:none;"
+                               "border-radius: 4px;"
+                               "font-size:12px;"
+                               "color:#ffffff;}"
+                               "#btnAppBatch:hover{background-color:#77ceff;}"
+                               "#btnAppBatch:disabled{color:#919191;background:#393939;}"
+                               "#btnAppBatch:focus{outline:none;}"
+                               "#btnAppBatch::menu-indicator{image: url(:/images/down-arrow.svg);"
+                               "subcontrol-position: right center;"
+                               "subcontrol-origin: padding;"
+                               " left: -5px;}");
+
+    QMenu *appBatchMenu = new QMenu(btnAppBatch);
+    appBatchMenu->setObjectName("btnCreateMenu");
+    QFont appMenuFont = appBatchMenu->font();
+    appMenuFont.setPixelSize(12);
+    appBatchMenu->setFont(appMenuFont);
+    QAction *actAppRun = appBatchMenu->addAction(tr("Run"));
+    QAction *actAppStop = appBatchMenu->addAction(tr("Stop"));
+    QAction *actAppRestart = appBatchMenu->addAction(tr("Restart"));
+    btnAppBatch->setMenu(appBatchMenu);
+    connect(actAppRun, &QAction::triggered, this, &ContainerListPage::onAppRun);
+    connect(actAppStop, &QAction::triggered, this, &ContainerListPage::onAppStop);
+    connect(actAppRestart, &QAction::triggered, this, &ContainerListPage::onAppRestart);
+    m_batchOpBtnMap.insert(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP, btnAppBatch);
+
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_RUN], SIGNAL(clicked()), this, SLOT(onBtnRun()));
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_STOP], SIGNAL(clicked()), this, SLOT(onBtnStop()));
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_RESTART], SIGNAL(clicked()), this, SLOT(onBtnRestart()));
