@@ -94,8 +94,47 @@ QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString container
     {
         result = cmd.replace("${nodeAddr}", nodeAddr).replace("${containerName}", containerName).replace("${appexec}", appexec);
     }
+
     injectSshPort(result, nodeSshPort);
-    return result;
+
+    return ensureSshpassInTerminalCmd(result);
+}
+
+bool LoadConfiguration::startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut)
+{
+    QString cmd = getTerminalConfig(nodeAddr, containerName, appexec);
+    KLOG_DEBUG() << "Detached graphic container command:" << cmd;
+    qint64 pid = 0;
+    bool ok = QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid);
+    if (pidOut)
+        *pidOut = pid;
+    return ok;
+}
+
+void LoadConfiguration::injectSshPort(QString &cmd, int nodeSshPort) const
+{
+    if (cmd.isEmpty() || nodeSshPort <= 0 || nodeSshPort > 65535 || nodeSshPort == 22)
+    {
+        return;
+    }
+    if (cmd.contains(QRegularExpression(QStringLiteral(R"(ssh\s+-Xt\s+-p\s+\d+)"))) ||
+        cmd.contains(QRegularExpression(QStringLiteral(R"(ssh\s+-X\s+-p\s+\d+)"))))
+    {
+        return;
+    }
+
+    QString needle = QStringLiteral("ssh -Xt ");
+    int idx = cmd.indexOf(needle);
+    if (idx < 0)
+    {
+        needle = QStringLiteral("ssh -X ");
+        idx = cmd.indexOf(needle);
+    }
+    if (idx < 0)
+    {
+        return;
+    }
+    cmd.insert(idx + needle.size(), QStringLiteral("-p %1 ").arg(nodeSshPort));
 }
 
 void LoadConfiguration::injectSshPort(QString &cmd, int nodeSshPort) const
