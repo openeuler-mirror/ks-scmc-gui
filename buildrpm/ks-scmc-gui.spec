@@ -176,6 +176,11 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Thu Apr 16 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-19.ky3
+- Merge branch 'master' into 1.2. (b:124683)
+- implement extra disk feature. (b:127210)
+- Remove password prompt for ks-scmc on container terminal login. (b:129513)
+
 * Fri Mar 20 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-18.ky3
 - Fix kiran-log not installed on 3.3-6. (b:105411)
 - Fix issue with mirror list item sorting change. (b:128773)
