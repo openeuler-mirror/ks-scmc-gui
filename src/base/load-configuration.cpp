@@ -137,32 +137,6 @@ void LoadConfiguration::injectSshPort(QString &cmd, int nodeSshPort) const
     cmd.insert(idx + needle.size(), QStringLiteral("-p %1 ").arg(nodeSshPort));
 }
 
-void LoadConfiguration::injectSshPort(QString &cmd, int nodeSshPort) const
-{
-    if (cmd.isEmpty() || nodeSshPort <= 0 || nodeSshPort > 65535 || nodeSshPort == 22)
-    {
-        return;
-    }
-    if (cmd.contains(QRegularExpression(QStringLiteral(R"(ssh\s+-Xt\s+-p\s+\d+)"))) ||
-        cmd.contains(QRegularExpression(QStringLiteral(R"(ssh\s+-X\s+-p\s+\d+)"))))
-    {
-        return;
-    }
-
-    QString needle = QStringLiteral("ssh -Xt ");
-    int idx = cmd.indexOf(needle);
-    if (idx < 0)
-    {
-        needle = QStringLiteral("ssh -X ");
-        idx = cmd.indexOf(needle);
-    }
-    if (idx < 0)
-    {
-        return;
-    }
-    cmd.insert(idx + needle.size(), QStringLiteral("-p %1 ").arg(nodeSshPort));
-}
-
 void LoadConfiguration::getSslConfig(bool &enable, QString &ca, QString &cert, QString &key)
 {
     enable = m_enable;
