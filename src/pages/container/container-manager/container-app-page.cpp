@@ -179,8 +179,22 @@ void ContainerAppPage::onRun(int row)
             return;
         }
 
+        int sshPort = 0;
+        const auto portRes = LoadConfiguration::loadCachedNodeSshPort(m_nodeId, m_nodeAddr, &sshPort);
+        if (portRes != LoadConfiguration::NodeSshPortResolveOk)
+        {
+            if (portRes == LoadConfiguration::NodeSshPortResolveFetchFailed)
+                NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                                tr("Failed to fetch SSH port from server."));
+            else
+                NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                                tr("Fetched SSH port is unreachable."));
+            return;
+        }
+
         qint64 pid = 0;
-        bool success = LoadConfiguration::Instance().startDetachedGraphicApp(m_nodeAddr, m_containerName, appInfo.value(CONTAINER_APP_PATH).toString(), &pid);
+        bool success = LoadConfiguration::Instance().startDetachedGraphicApp(
+            m_nodeAddr, m_containerName, appInfo.value(CONTAINER_APP_PATH).toString(), &pid, sshPort);
 
         if (success)
         {
