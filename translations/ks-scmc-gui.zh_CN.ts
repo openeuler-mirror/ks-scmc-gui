@@ -1446,11 +1446,6 @@ The first characters must be letter or digit</source>
         <translation>请输入2 - 50个字符</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="778"/>
-        <source>Please input container name</source>
-        <translation>请输入容器名</translation>
-    </message>
-    <message>
         <location filename="../src/pages/container/container-setting.cpp" line="197"/>
         <source>Please input 0 to 50 characters</source>
         <translation>请输入0-50个字符</translation>

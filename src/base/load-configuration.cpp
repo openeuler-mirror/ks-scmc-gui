@@ -8,11 +8,11 @@
 #include <kiran-log/qt5-log-i.h>
 #include <QByteArray>
 #include <QFileInfo>
-#include <QRegularExpression>
 #include <QProcess>
 #include <QSettings>
 #include <QString>
 #include <QMap>
+#include <QRegExp>
 
 #define VERSION_NAME "version"
 #define VERSION_NUMBER "1.1.2"
