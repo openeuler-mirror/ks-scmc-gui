@@ -27,9 +27,18 @@ public:
     ~LoadConfiguration();
     // 日志用：将 sshpass -p 后的口令替换为占位符，避免泄露 
     static QString redactSshpassInCmdForLog(const QString &cmd);
-    /** 与容器应用页一致：本机起终端 + SSH，在容器内图形环境执行 appexec（如 /app.sh） */
-    bool startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut = nullptr);
+    /** 与容器应用页一致：本机起终端 + SSH，在容器内图形环境执行 appexec（如 /app.sh）；nodeSshPort 非 0 时经 injectSshPort 注入 ssh -p */
+    bool startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut = nullptr, int nodeSshPort = 0);
     QString getTerminalConfig(QString nodeAddr, QString containerName, QString appexec = "", int nodeSshPort = 0);
+    /** 节点 SSH 端口解析：读缓存、TCP 可达性校验，不足则从服务端拉取并写回缓存 */
+    enum NodeSshPortResolveResult {
+        NodeSshPortResolveOk = 0,
+        NodeSshPortResolveFetchFailed,
+        NodeSshPortResolveUnreachable
+    };
+    /** 成功时 *portOut 为可用端口（含 0 表示使用 ssh 默认）；正端口均已通过 TCP 探测 */
+    static NodeSshPortResolveResult loadCachedNodeSshPort(qint64 nodeId, const QString &nodeAddr, int *portOut);
+    static void saveCachedNodeSshPort(qint64 nodeId, int port);
     void getSslConfig(bool &enable, QString &ca, QString &cert, QString &key);
     bool getTimeoutLogoutDisable();
 
