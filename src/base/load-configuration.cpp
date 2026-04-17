@@ -67,6 +67,86 @@ QString ensureSshpassInTerminalCmd(QString cmd)
         return cmd.replace(QLatin1String("-e ssh "), QStringLiteral("-e ") + p + QLatin1String("ssh "));
     return cmd;
 }
+
+constexpr int kSshProbeTimeoutMs = 1000;
+
+int readStoredNodeSshPort(qint64 nodeId)
+{
+    if (nodeId <= 0)
+    {
+        return 0;
+    }
+    QSettings cache(QSettings::IniFormat, QSettings::UserScope, "kylinsec", "ks-scmc-config");
+    const int port = cache.value(QStringLiteral("ssh_port_cache/%1").arg(nodeId), 0).toInt();
+    if (port <= 0 || port > 65535)
+    {
+        return 0;
+    }
+    return port;
+}
+
+bool isNodeSshPortTcpReachable(const QString &host, int port)
+{
+    if (host.isEmpty() || port <= 0 || port > 65535)
+    {
+        return false;
+    }
+    QTcpSocket socket;
+    socket.connectToHost(host, static_cast<quint16>(port));
+    const bool connected = socket.waitForConnected(kSshProbeTimeoutMs);
+    socket.abort();
+    return connected;
+}
+
+/**
+ * 读缓存端口并做 TCP 探测；不可达或缺失时向服务端拉取，正端口再次探测通过后写回缓存。
+ * 返回 Ok 时：*portOut 为 0（走 ssh 默认）或已探测可达的正端口。
+ */
+LoadConfiguration::NodeSshPortResolveResult resolveNodeSshPortWithProbe(qint64 nodeId, const QString &nodeAddr, int *portOut)
+{
+    if (!portOut)
+    {
+        return LoadConfiguration::NodeSshPortResolveFetchFailed;
+    }
+    if (nodeId <= 0 || nodeAddr.trimmed().isEmpty())
+    {
+        *portOut = 0;
+        return LoadConfiguration::NodeSshPortResolveFetchFailed;
+    }
+
+    int sshPort = readStoredNodeSshPort(nodeId);
+    if (sshPort > 0 && !isNodeSshPortTcpReachable(nodeAddr, sshPort))
+    {
+        KLOG_INFO() << "Cached SSH port is unreachable, fallback to server query";
+        sshPort = 0;
+    }
+    if (sshPort <= 0)
+    {
+        const auto reply = Node::getInstance().getNodeDefaultPort(nodeId);
+        if (!reply.first.ok())
+        {
+            KLOG_WARNING() << "Fetch SSH port from server failed:" << QString::fromStdString(reply.first.error_message());
+            *portOut = 0;
+            return LoadConfiguration::NodeSshPortResolveFetchFailed;
+        }
+
+        sshPort = reply.second.sshd_port();
+        if (sshPort > 0)
+        {
+            if (!isNodeSshPortTcpReachable(nodeAddr, sshPort))
+            {
+                KLOG_WARNING() << "Fetched SSH port is unreachable:" << sshPort;
+                *portOut = 0;
+                return LoadConfiguration::NodeSshPortResolveUnreachable;
+            }
+            LoadConfiguration::saveCachedNodeSshPort(nodeId, sshPort);
+            KLOG_INFO() << "Updated cached SSH port:" << sshPort;
+        }
+    }
+
+    *portOut = sshPort;
+    return LoadConfiguration::NodeSshPortResolveOk;
+}
 } // namespace
 
 LoadConfiguration::LoadConfiguration(QObject *parent) : m_settings(nullptr)
