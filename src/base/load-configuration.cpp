@@ -5,6 +5,7 @@
  * @copyright (c) 2022 KylinSec. All rights reserved.
  */
 #include "load-configuration.h"
+#include "base/interface/node.h"
 #include <kiran-log/qt5-log-i.h>
 #include <QByteArray>
 #include <QFileInfo>
