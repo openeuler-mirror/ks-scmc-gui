@@ -217,9 +217,7 @@ void LoadConfiguration::getTerminalCmd()
     }    
 
     // 日志打印去掉密码信息
-    QString logCmd = m_totalCmd;
-    logCmd.replace(QRegExp("sshpass -p \\S+"), "sshpass -p ******");
-    KLOG_INFO() << "Terminal command constructed:" << logCmd;
+    KLOG_INFO() << "Terminal command constructed:" << redactSshpassInCmdForLog(m_totalCmd);
 }
 
 QString LoadConfiguration::_getTerminalConfig()
