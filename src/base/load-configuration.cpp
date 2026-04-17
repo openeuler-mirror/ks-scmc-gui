@@ -82,7 +82,14 @@ LoadConfiguration::~LoadConfiguration()
     }
 }
 
-QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec, int nodeSshPort)
+QString LoadConfiguration::redactSshpassInCmdForLog(const QString &cmd)
+{
+    QString logCmd = cmd;
+    logCmd.replace(QRegExp(QStringLiteral("sshpass -p \\S+")), QStringLiteral("sshpass -p ******"));
+    return logCmd;
+}
+
+QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec)
 {
     QString cmd = _getTerminalConfig();
     QString result;
