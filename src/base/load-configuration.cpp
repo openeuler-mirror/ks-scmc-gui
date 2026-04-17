@@ -172,7 +172,22 @@ QString LoadConfiguration::redactSshpassInCmdForLog(const QString &cmd)
     return logCmd;
 }
 
-QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec)
+void LoadConfiguration::saveCachedNodeSshPort(qint64 nodeId, int port)
+{
+    if (nodeId <= 0 || port <= 0 || port > 65535)
+    {
+        return;
+    }
+    QSettings cache(QSettings::IniFormat, QSettings::UserScope, "kylinsec", "ks-scmc-config");
+    cache.setValue(QStringLiteral("ssh_port_cache/%1").arg(nodeId), port);
+}
+
+LoadConfiguration::NodeSshPortResolveResult LoadConfiguration::loadCachedNodeSshPort(qint64 nodeId, const QString &nodeAddr, int *portOut)
+{
+    return resolveNodeSshPortWithProbe(nodeId, nodeAddr, portOut);
+}
+
+QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString containerName, QString appexec, int nodeSshPort)
 {
     QString cmd = _getTerminalConfig();
     QString result;
