@@ -434,8 +434,15 @@ void ContainerListPage::onAppRestart()
         if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
             continue;
 
+        int sshPort = 0;
+        if (LoadConfiguration::loadCachedNodeSshPort(nodeId, nodeAddr, &sshPort) != LoadConfiguration::NodeSshPortResolveOk)
+        {
+            KLOG_WARNING() << "Skip graphic restart, SSH port resolve failed for container:" << containerName;
+            ++startFailedCount;
+            continue;
+        }
         qint64 pid = 0;
-        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid))
+        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid, sshPort))
         {
             saveAppScriptDetachedPid(nodeId, containerId, pid);
             ++restartedCount;
