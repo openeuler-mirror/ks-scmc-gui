@@ -807,7 +807,7 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
             if (i.info().resource_stat().has_cpu_stat())
             {
                 char str[128]{};
-                snprintf(str, sizeof(str), "%0.1f%%", i.info().resource_stat().cpu_stat().core_used() * 100);
+                snprintf(str, sizeof(str), "%0.1f%%", i.info().resource_stat().cpu_stat().core_used());
                 strCpuPct = std::string(str);
             }
 

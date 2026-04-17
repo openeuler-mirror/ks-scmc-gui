@@ -9,6 +9,7 @@
 #include "common.h"
 
 #include <kiran-log/qt5-log-i.h>
+#include <QFile>
 #include <QMutexLocker>
 #include <QUuid>
 
@@ -499,6 +500,7 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
     const auto size = reply.img_size();
     QString exportName = name + "-" + version;
     KLOG_DEBUG() << "export name:" << name << "export version:" << version << "export size:" << size;
+    Common::getInstance().stopTransfer(name, version, false);
     if (Container::getInstance().m_exportList.contains(exportName))
     {
         r.first = grpc::Status(grpc::StatusCode::ALREADY_EXISTS, tr("The %1 backup is exporting,please wait a minute.").arg(exportName).toStdString());
@@ -526,6 +528,8 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         if (Common::getInstance().isTransferStoped(name, version))
         {
             imgFile.close();
+            if (!QFile::remove(filePath))
+                KLOG_WARNING() << "Failed to remove incomplete export backup file: " << filePath;
             r.first = grpc::Status(grpc::StatusCode::ABORTED, QObject::tr("Cancel").toStdString());
             Container::getInstance().m_exportList.removeAll(exportName);
             TaskManager::instance().unregisterTask(rpcId);
@@ -562,6 +566,8 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL, name, version, progress);
     }
     imgFile.close();
+    if (!r.first.ok() && !QFile::remove(filePath))
+        KLOG_WARNING() << "Failed to remove incomplete export backup file: " << filePath;
     Container::getInstance().m_exportList.removeAll(exportName);
     TaskManager::instance().unregisterTask(rpcId);
     return r;
