@@ -14,9 +14,7 @@
 #include <QLabel>
 #include <QMouseEvent>
 #include <QProcess>
-#include <QSettings>
 #include <QStandardItem>
-#include <QTcpSocket>
 #include <QTimer>
 #include <QPointer>
 #include "def.h"
