@@ -509,7 +509,7 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         return r;
     }
 
-    int64_t trans(0), progress(0);
+    int64_t trans(0); int progress(0);
     while (stream->Read(&reply))
     {
         if (Common::getInstance().isTransferStoped(name, version))
