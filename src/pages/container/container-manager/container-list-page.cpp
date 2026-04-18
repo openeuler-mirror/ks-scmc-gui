@@ -1383,7 +1383,9 @@ void ContainerListPage::initTable()
         QString(tr("Network(MB/s)")),
         QString(tr("Online Time")),
         QString(tr("Quick Actions"))};
-    setHeaderSections(tableHHeaderDate);
+    // 缩小默认列宽；关闭横向滚动条并让列随视口压缩（避免 AdjustToContents + stretchLast 导致整表宽超出窗口）
+    setHeaderSections(tableHHeaderDate, 64, 148, 16);
+    setTableHorizontalFitViewportWidth(true);
     QList<int> sortablCol = {1};
     setSortableCols(sortablCol);
     setTableActions(tableHHeaderDate.size() - 1, QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>{{ACTION_BUTTON_TYPE_APP, QPair<QString, QString>{tr("App"), ":/images/container-manager.svg"}},
