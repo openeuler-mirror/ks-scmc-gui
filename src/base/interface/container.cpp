@@ -523,21 +523,30 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
 
         imgFile.write(reply.data().data(), qint64(reply.data().size()));
         trans += reply.data().size();
-        int tmp = int(floor(trans * 100.0 / size));
+        int tmp = 0;
+        if (size > 0)
+            tmp = int(floor(trans * 100.0 / size));
         if (progress != tmp)
         {
-            progress = tmp > 100 ? 100 : tmp;  // steam数据包含镜像的信息，会比实际镜像大，所有进度>100后显示100
+            progress = tmp > 100 ? 100 : tmp;
             emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, progress);
         }
     }
-    if (progress != 100)
+    r.first = stream->Finish();
+    if (grpc::StatusCode(ErrUnauthenticated) == r.first.error_code())
+        emit Common::getInstance().sessionExpire();
+    else if (grpc::StatusCode::DEADLINE_EXCEEDED == r.first.error_code())
     {
-        r.first = grpc::Status(grpc::StatusCode::ABORTED, tr("Export interruption!").toStdString());
+        r.first = grpc::Status(grpc::StatusCode::DEADLINE_EXCEEDED,
+                               QObject::tr("Response timeout").toStdString());
+    }
+    if (!r.first.ok())
+    {
         emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING_FAILED, name, version, progress);
     }
     else
     {
-        r.first = grpc::Status(grpc::StatusCode::OK, tr("Ok").toStdString());
+        progress = 100;
         r.second = filePath;
         emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL, name, version, progress);
     }
