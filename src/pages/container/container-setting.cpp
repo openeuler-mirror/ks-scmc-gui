@@ -711,6 +711,56 @@ void ContainerSetting::setNodeNetworkList(int nodeId)
     }
 }
 
+bool ContainerSetting::validateNetworkStaticIpAndArp()
+{
+    if (!(m_type == CONTAINER_SETTING_TYPE_CONTAINER_CREATE ||
+          m_type == CONTAINER_SETTING_TYPE_CONTAINER_CREATE_FROM_TEMPLATE ||
+          m_type == CONTAINER_SETTING_TYPE_CONTAINER_EDIT))
+    {
+        return true;
+    }
+
+    QStringList usedIps;
+    for (auto *networkPage : m_netWorkPages)
+    {
+        QString e;
+        if (!networkPage->hasRequiredStaticIpv4ForSecureContainer(e))
+        {
+            MessageDialog::message(tr("Network configuration"),
+                                   tr("Input error"),
+                                   e,
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return false;
+        }
+        const QString ip = networkPage->staticIpv4Text();
+        if (usedIps.contains(ip))
+        {
+            MessageDialog::message(tr("Network configuration"),
+                                   tr("Input error"),
+                                   tr("容器IP冲突，请重新输入"),
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return false;
+        }
+        usedIps.append(ip);
+    }
+    for (auto *networkPage : m_netWorkPages)
+    {
+        QString detail;
+        if (!networkPage->probeStaticIpv4ArpConflict(detail))
+        {
+            MessageDialog::message(tr("Network configuration"),
+                                   tr("Input error"),
+                                   detail,
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return false;
+        }
+    }
+    return true;
+}
+
 bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg)
 {
     QString errMsg = "";
@@ -727,7 +777,9 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
         return false;
     }
 
-    // network
+    if (!validateNetworkStaticIpAndArp())
+        return false;
+
     foreach (auto networkPage, m_netWorkPages)
     {
         networkPage->getNetworkInfo(cntrCfg);
@@ -1003,6 +1055,9 @@ void ContainerSetting::updateContainer()
 
     auto miskConfig = request.mutable_misc_config();
     highAvailabilityPage->getAppHighAvailPolicy(miskConfig);
+
+    if (!validateNetworkStaticIpAndArp())
+        return;
 
     foreach (auto networkPage, m_netWorkPages)
     {

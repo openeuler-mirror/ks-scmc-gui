@@ -1425,8 +1425,23 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-setting.cpp" line="985"/>
         <location filename="../src/pages/container/container-setting.cpp" line="986"/>
         <location filename="../src/pages/container/container-setting.cpp" line="1012"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="730"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="740"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="754"/>
         <source>Input error</source>
         <translation>输入错误</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="729"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="739"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="753"/>
+        <source>Network configuration</source>
+        <translation>网络配置</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="741"/>
+        <source>容器IP冲突，请重新输入</source>
+        <translation>容器IP冲突，请重新输入</translation>
     </message>
     <message>
         <location filename="../src/pages/container/container-setting.cpp" line="645"/>
@@ -2393,8 +2408,24 @@ The first characters must be letter or digit</source>
     </message>
     <message>
         <location filename="../src/pages/image/image-list-page.cpp" line="916"/>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1138"/>
         <source>Remove image failed!</source>
         <translation>移除镜像失败！</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1127"/>
+        <source>Node "%1" containers: %2</source>
+        <translation>节点「%1」上的容器：%2</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1129"/>
+        <source>Image "%1" is used by: %2</source>
+        <translation>镜像「%1」被以下容器使用：%2</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1134"/>
+        <source>Open Container Manager, remove the containers above, then try deleting the image again.</source>
+        <translation>请进入容器管理，先删除上述容器后再重试删除镜像。</translation>
     </message>
     <message>
         <location filename="../src/pages/image/image-list-page.cpp" line="931"/>
@@ -2428,6 +2459,7 @@ The first characters must be letter or digit</source>
     </message>
     <message>
         <location filename="../src/pages/image/image-list-page.cpp" line="915"/>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1137"/>
         <source>Remove Image</source>
         <translation>移除镜像</translation>
     </message>
@@ -3361,11 +3393,36 @@ Instruction</source>
         <translation>上传速度限额：</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="28"/>
-        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="45"/>
-        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="80"/>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="60"/>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="100"/>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="178"/>
         <source>Subnet</source>
         <translation>网段</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="216"/>
+        <source>Please enter a full static IPv4 address for each virtual NIC (no empty octets).</source>
+        <translation>创建安全容器时，请为每块虚拟网卡填写完整的静态 IPv4 地址（不得留空）。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="221"/>
+        <source>Invalid IPv4 address.</source>
+        <translation>无效的 IPv4 地址。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="238"/>
+        <source>Could not resolve outbound interface for this IP (ip route failed). Check host routing.</source>
+        <translation>无法解析该 IP 的出站网卡（ip route 失败）。请检查本机路由配置。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="249"/>
+        <source>ARP probe timed out.</source>
+        <translation>ARP 探测超时。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/network-conf-tab.cpp" line="255"/>
+        <source>容器IP冲突，请重新输入</source>
+        <translation>容器IP冲突，请重新输入</translation>
     </message>
 </context>
 <context>
