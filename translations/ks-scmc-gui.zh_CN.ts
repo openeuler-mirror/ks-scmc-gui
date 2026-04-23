@@ -5177,12 +5177,11 @@ The first characters must be letter or digit</source>
         <translation>该操作不可恢复，确定要继续操作？</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/template-manager/template-list-page.cpp" line="527"/>
-        <source>CPU: %1 core 
- Memory: %2 G 
- Network: %3 piece</source>
-        <translation>CPU：%1核
-内存：%2 G  网卡：%3 块</translation>
+        <location filename="../src/pages/container/template-manager/template-list-page.cpp" line="529"/>
+        <source>CPU：%1核  磁盘：%2 块
+内存：%3 G  网卡：%4 块</source>
+        <translation>CPU：%1核  磁盘：%2 块
+内存：%3 G  网卡：%4 块</translation>
     </message>
     <message>
         <location filename="../src/pages/container/template-manager/template-list-page.cpp" line="385"/>
