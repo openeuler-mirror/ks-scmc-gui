@@ -180,7 +180,9 @@ void ContainerAppPage::onRun(int row)
         auto process = m_procs.value(appID, nullptr);
         if (process && process->state() == QProcess::ProcessState::Running)
         {
-            NotificationManager::sendNotify(tr("The app(%1) is running!").arg(appInfo.value(CONTAINER_APP_NAME).toString()), "");
+            MessageDialog::showInformation(tr("The app(%1) is running!").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                           QString(),
+                                           QStringLiteral(":/images/warning.svg"));
             return;
         }
 
