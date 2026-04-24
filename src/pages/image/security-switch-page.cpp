@@ -61,8 +61,9 @@ void SecuritySwitchPage::setSecuritySwitchResult(const QString objId, const QPai
     else
     {
         KLOG_WARNING() << "Set security switch failed!" << reply.first.error_message().data();
-        NotificationManager::sendNotify(tr("Set security switch failed!"),
-                                        QString::fromStdString(reply.first.error_message()));
+        MessageDialog::showInformation(tr("Set security switch failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
         m_checkbox->setChecked(!m_checkbox->isChecked());
     }
 }
