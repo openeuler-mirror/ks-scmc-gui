@@ -125,8 +125,9 @@ void ContainerAppPage::onEdit(int row)
     }
     else
     {
-        NotificationManager::sendNotify(tr("Can't edit the app %1").arg(name),
-                                        tr("The app is running!"));
+        MessageDialog::showInformation(tr("Can't edit the app %1").arg(name),
+                                       tr("The app is running!"),
+                                       QStringLiteral(":/images/warning.svg"));
     }
 }
 
