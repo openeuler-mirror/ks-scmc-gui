@@ -508,8 +508,9 @@ void ContainerAppPage::getAddAppEntryFinished(const QString objId, const QPair<g
         NotificationManager::sendNotify(tr("Add container app successful!"), "");
     }
     else
-        NotificationManager::sendNotify(tr("Add container app failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Add container app failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
 }
 
 void ContainerAppPage::getUpdateAppEntryFinished(const QString objId, const QPair<grpc::Status, container::UpdateAppEntryReply> &reply)
