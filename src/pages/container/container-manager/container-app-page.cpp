@@ -573,8 +573,9 @@ void ContainerAppPage::getKillAppEntryFinished(const QString objId, const QPair<
         NotificationManager::sendNotify(tr("Stop container app successful!"), "");
     }
     else
-        NotificationManager::sendNotify(tr("Stop container app failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Stop container app failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
 }
 
 void ContainerAppPage::initButtons()
