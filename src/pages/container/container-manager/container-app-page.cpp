@@ -276,7 +276,9 @@ void ContainerAppPage::onStop(int row)
             else
             {
                 // pid < 0 的情况不应该发生
-                NotificationManager::sendNotify(tr("The app(%1) is not running!").arg(appName), "");
+                MessageDialog::showInformation(tr("The app(%1) is not running!").arg(appName),
+                                               QString(),
+                                               QStringLiteral(":/images/warning.svg"));
                 m_detachedPids.remove(appID);
                 removeDetachedPidFromConfig(appID);
             }
