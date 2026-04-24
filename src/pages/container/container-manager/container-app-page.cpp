@@ -224,7 +224,9 @@ void ContainerAppPage::onRun(int row)
         else
         {
             KLOG_ERROR() << "Failed to start detached graphic app for path:" << appInfo.value(CONTAINER_APP_PATH).toString();
-            NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()), "");
+            MessageDialog::showInformation(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                           QString(),
+                                           QStringLiteral(":/images/error.svg"));
         }
     }
     else
