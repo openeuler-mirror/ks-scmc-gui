@@ -348,8 +348,9 @@ void ContainerAppPage::onDelete(int row)
     }
     else
     {
-        NotificationManager::sendNotify(tr("Can't delete the app %1").arg(name),
-                                        tr("The app is running!"));
+        MessageDialog::showInformation(tr("Can't delete the app %1").arg(name),
+                                       tr("The app is running!"),
+                                       QStringLiteral(":/images/warning.svg"));
     }
 }
 
