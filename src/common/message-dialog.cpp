@@ -6,6 +6,7 @@
  */
 #include "message-dialog.h"
 #include <kiran-log/qt5-log-i.h>
+#include <QCoreApplication>
 #include <QAbstractButton>
 #include <QMetaEnum>
 #include <QProxyStyle>
