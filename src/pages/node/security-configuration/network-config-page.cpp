@@ -333,13 +333,17 @@ void NetworkConfigPage::saveNetworkProcessWhiteList()
     QStringList procList;
     if (!m_processList->getSecurityInfos(procList))
     {
-        NotificationManager::sendNotify(tr("Failed to save the network process configuration"), tr("Please check the input parameters."));
+        MessageDialog::showInformation(tr("Failed to save the network process configuration"),
+                                       tr("Please check the input parameters."),
+                                       QStringLiteral(":/images/warning.svg"));
         return;
     }
 
     if (m_whiteListEnabled && procList.isEmpty())
     {
-        NotificationManager::sendNotify(tr("Failed to save the network process configuration"), tr("Please input the netword process white list when the network process white list is enabled."));
+        MessageDialog::showInformation(tr("Failed to save the network process configuration"),
+                                       tr("Please input the netword process white list when the network process white list is enabled."),
+                                       QStringLiteral(":/images/warning.svg"));
         return;
     }
 
