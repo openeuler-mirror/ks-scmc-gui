@@ -98,6 +98,12 @@ MessageDialog::StandardButton MessageDialog::message(const QString &title, const
     return msgDlg.standardButton(msgDlg.clickedButton());
 }
 
+void MessageDialog::showInformation(const QString &summary, const QString &body, const QString &iconPath)
+{
+    const QString title = QCoreApplication::translate("MessageDialog", "Notice");
+    message(title, summary, body, iconPath, StandardButton::Ok);
+}
+
 void MessageDialog::setButtonSize(const QSize &size)
 {
     QList<QAbstractButton *> btns = m_btnBox->buttons();
