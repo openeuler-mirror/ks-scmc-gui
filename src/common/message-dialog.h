@@ -59,6 +59,11 @@ public:
                                   const QString icon,
                                   StandardButtons buttons);
 
+    /** 模态信息弹窗，用于替代桌面通知类提示；summary 为主文案，body 为可选详情。 */
+    static void showInformation(const QString &summary,
+                                const QString &body = QString(),
+                                const QString &iconPath = QStringLiteral(":/images/tips.svg"));
+
     void setButtonSize(const QSize &size);
     void setDialogSize(const QSize &size);
 
