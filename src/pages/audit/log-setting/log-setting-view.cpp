@@ -60,7 +60,9 @@ void LogSettingView::setLogFinishedResult(const QString objId, const QPair<grpc:
     if (!reply.first.ok())
     {
         KLOG_WARNING() << "set log setting result failed: " << reply.first.error_message().data();
-        NotificationManager::sendNotify(tr("Failed to set log save days!"), "");
+        MessageDialog::showInformation(tr("Failed to set log save days!"),
+                                       QString(),
+                                       QStringLiteral(":/images/error.svg"));
         return;
     }
 
