@@ -154,7 +154,9 @@ void ContainerAppPage::onRun(int row)
                 checkProcess.waitForFinished();
                 if (checkProcess.exitCode() == 0)
                 {
-                    NotificationManager::sendNotify(tr("The app(%1) is running!").arg(appInfo.value(CONTAINER_APP_NAME).toString()), "");
+                    MessageDialog::showInformation(tr("The app(%1) is running!").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                                     QString(),
+                                                     QStringLiteral(":/images/warning.svg"));
                     return;
                 }
                 else
