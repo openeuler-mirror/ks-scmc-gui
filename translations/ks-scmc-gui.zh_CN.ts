@@ -5183,8 +5183,8 @@ The first characters must be letter or digit</source>
     </message>
     <message>
         <location filename="../src/pages/container/template-manager/template-list-page.cpp" line="529"/>
-        <source>CPU：%1核  磁盘：%2 块
-内存：%3 G  网卡：%4 块</source>
+        <source>CPU: %1 cores  Disks: %2
+Memory: %3 G  NICs: %4</source>
         <translation>CPU：%1核  磁盘：%2 块
 内存：%3 G  网卡：%4 块</translation>
     </message>
