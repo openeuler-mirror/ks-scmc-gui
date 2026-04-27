@@ -9,6 +9,8 @@
 #include <kiran-log/qt5-log-i.h>
 #include "common.h"
 
+#include <algorithm>
+
 #include <QMutexLocker>
 #include <QSharedPointer>
 #include <QUuid>
@@ -87,12 +89,12 @@ void Image::removeImage(const QString objId, const std::vector<int64_t> &image_i
 
 QPair<grpc::Status, image::ListReply> Image::_listImage(const image::ListRequest &req)
 {
-    RPC_IMPL(image::ListReply, image::Image::NewStub, List);
+    RPC_IMPL_MS(image::ListReply, image::Image::NewStub, List, RPC_CONTAINER_IMAGE_QUERY_DEADLINE_MS);
 }
 
 QPair<grpc::Status, image::ListDBReply> Image::_listDBImage(const image::ListDBRequest &req)
 {
-    RPC_IMPL(image::ListDBReply, image::Image::NewStub, ListDB);
+    RPC_IMPL_MS(image::ListDBReply, image::Image::NewStub, ListDB, RPC_CONTAINER_IMAGE_QUERY_DEADLINE_MS);
 }
 
 QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest &req, const QString &imageFile)
@@ -135,7 +137,9 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
     }
 
     const auto imgFileSize = imgFile.size();
-    int64_t trans(0); int progress(0);
+    int64_t trans(0);
+    int lastEmittedOverall(30);
+    bool streamInterrupted = false;
     size_t n;
     char buf[CHUNK_SIZE];
 
@@ -145,9 +149,10 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
         KLOG_WARNING() << "Send image param err";
         r.first = grpc::Status(grpc::StatusCode::INTERNAL,
                                QObject::tr("Internal Error").toStdString());
-        emit Common::getInstance().transferImageFinished(name, version);
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, 30);
         goto finish;
     }
+    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, lastEmittedOverall);
 
     while ((n = imgFile.read(buf, CHUNK_SIZE)) > 0)
     {
@@ -155,7 +160,8 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
         {
             KLOG_DEBUG() << "Transmission interruption";
             context->TryCancel();
-            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, progress);
+            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, lastEmittedOverall);
+            streamInterrupted = true;
             break;
         }
         else
@@ -166,26 +172,48 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
             if (!stream->Write(req))
             {
                 KLOG_DEBUG() << "Broken stream, bytes transmitted:" << trans;
-                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, progress);
+                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, lastEmittedOverall);
+                streamInterrupted = true;
                 break;
             }
-            auto prog = int(floor(trans * 100.0 / imgFileSize));
-            if (progress != prog)
+            int capped = lastEmittedOverall;
+            if (imgFileSize > 0)
             {
-                progress = prog;
-                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, progress);
-                if (prog == 100)
-                    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL, name, version, progress);
+                const int fileOverall = 30 + static_cast<int>((trans * 65LL) / imgFileSize);
+                capped = std::min(fileOverall, 95);
+            }
+            if (capped != lastEmittedOverall)
+            {
+                lastEmittedOverall = capped;
+                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, lastEmittedOverall);
             }
         }
     }
 
 finish:
     imgFile.close();
+    if (!streamInterrupted && trans == imgFileSize && imgFileSize > 0)
+    {
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER, name, version, 95);
+        lastEmittedOverall = 95;
+    }
     stream->WritesDone();
     r.first = stream->Finish();
+    // Keep explicit business errors (e.g. checksum INVALID_ARGUMENT) from server.
+    // Only map transport/finalize-like failures to a unified finalize guidance message.
+    if (!r.first.ok() &&
+        !streamInterrupted &&
+        trans == imgFileSize &&
+        r.first.error_code() != grpc::StatusCode::CANCELLED &&
+        r.first.error_code() != grpc::StatusCode::INVALID_ARGUMENT)
+    {
+        r.first = grpc::Status(r.first.error_code(), "UPLOAD_FINALIZE_FAILED");
+    }
     if (r.first.error_code() == grpc::StatusCode::CANCELLED)
         r.first = grpc::Status(r.first.error_code(), tr("The transmission was cancelled.").toStdString());
+
+    if (r.first.ok())
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL, name, version, 100);
 
     emit Common::getInstance().transferImageFinished(name, version);
     TaskManager::instance().unregisterTask(rpcId);
@@ -221,6 +249,11 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
 
     // 检测镜像文件（签名已内置于镜像，后端按配置验签）
     auto stream = image::Image::NewStub(chan)->Update(context.data(), &r.second);
+    int64_t trans(0);
+    int64_t imgFileSize(0);
+    int lastEmittedOverall(30);
+    bool streamInterrupted = false;
+
     if (imageFile.isEmpty())  // 只修改描述信息
     {
         if (!stream->Write(req))
@@ -246,8 +279,7 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
             return r;
         }
 
-        const auto imgFileSize = imgFile.size();
-        int64_t trans(0); int progress(0);
+        imgFileSize = imgFile.size();
         size_t n;
         char buf[CHUNK_SIZE];
 
@@ -256,10 +288,11 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
             KLOG_WARNING() << "Send image param err";
             r.first = grpc::Status(grpc::StatusCode::INTERNAL,
                                    QObject::tr("Internal Error").toStdString());
-            emit Common::getInstance().transferImageFinished(name, version);
+            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, 30);
             imgFile.close();
             goto finish;
         }
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, lastEmittedOverall);
 
         while ((n = imgFile.read(buf, CHUNK_SIZE)) > 0)
         {
@@ -267,7 +300,8 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
             {
                 KLOG_DEBUG() << "Transmission interruption";
                 context->TryCancel();
-                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, progress);
+                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, lastEmittedOverall);
+                streamInterrupted = true;
                 break;
             }
             else
@@ -278,26 +312,49 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
                 if (!stream->Write(req))
                 {
                     KLOG_DEBUG() << "Broken stream, bytes transmitted:" << trans;
-                    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, progress);
+                    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, lastEmittedOverall);
+                    streamInterrupted = true;
                     break;
                 }
-                auto prog = int(floor(trans * 100.0 / imgFileSize));
-                if (progress != prog)
+                int capped = lastEmittedOverall;
+                if (imgFileSize > 0)
                 {
-                    progress = prog;
-                    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, progress);
-                    if (prog == 100)
-                        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL, name, version, progress);
+                    const int fileOverall = 30 + static_cast<int>((trans * 65LL) / imgFileSize);
+                    capped = std::min(fileOverall, 95);
+                }
+                if (capped != lastEmittedOverall)
+                {
+                    lastEmittedOverall = capped;
+                    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, lastEmittedOverall);
                 }
             }
         }
         imgFile.close();
     }
 finish:
+    if (!imageFile.isEmpty() && !streamInterrupted && trans == imgFileSize && imgFileSize > 0)
+    {
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER, name, version, 95);
+        lastEmittedOverall = 95;
+    }
     stream->WritesDone();
     r.first = stream->Finish();
+    if (!r.first.ok() &&
+        !imageFile.isEmpty() &&
+        !streamInterrupted &&
+        trans == imgFileSize &&
+        r.first.error_code() != grpc::StatusCode::CANCELLED &&
+        r.first.error_code() != grpc::StatusCode::INVALID_ARGUMENT)
+    {
+        r.first = grpc::Status(r.first.error_code(), "UPLOAD_FINALIZE_FAILED");
+    }
     if (r.first.error_code() == grpc::StatusCode::CANCELLED)
         r.first = grpc::Status(r.first.error_code(), tr("The transmission was cancelled.").toStdString());
+
+    if (r.first.ok() && !imageFile.isEmpty())
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL, name, version, 100);
+    else if (!r.first.ok() && !imageFile.isEmpty())
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, 95);
 
     emit Common::getInstance().transferImageFinished(name, version);
     TaskManager::instance().unregisterTask(rpcId);
@@ -441,10 +498,10 @@ QPair<grpc::Status, downloadImageInfo> Image::_downloadImage(image::DownloadRequ
 
 QPair<grpc::Status, image::ApproveReply> Image::_checkImage(const image::ApproveRequest &req)
 {
-    RPC_IMPL(image::ApproveReply, image::Image::NewStub, Approve);
+    RPC_IMPL_MS(image::ApproveReply, image::Image::NewStub, Approve, RPC_CONTAINER_IMAGE_MUTATION_DEADLINE_MS);
 }
 
 QPair<grpc::Status, image::RemoveReply> Image::_removeImage(const image::RemoveRequest &req)
 {
-    RPC_IMPL(image::RemoveReply, image::Image::NewStub, Remove);
+    RPC_IMPL_MS(image::RemoveReply, image::Image::NewStub, Remove, RPC_CONTAINER_IMAGE_MUTATION_DEADLINE_MS);
 }

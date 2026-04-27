@@ -126,6 +126,21 @@ ContainerListPage::~ContainerListPage()
 
 void ContainerListPage::onBtnRun()
 {
+    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    for (const auto &info : rows)
+    {
+        if (info.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_MAINTENANCE))
+        {
+            MessageDialog::message(tr("Start Container"),
+                                   tr("Start container failed!"),
+                                   tr("One or more selected containers are in maintenance and cannot be started.\n"
+                                      "Please wait until maintenance is completed, or deselect those containers and try again."),
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return;
+        }
+    }
+
     QMap<int64_t, QStringList> ids;
     getCheckedItemsId(ids);
     if (!ids.empty())
@@ -137,6 +152,18 @@ void ContainerListPage::onBtnRun()
 
 void ContainerListPage::onBtnRun(QModelIndex index)
 {
+    auto item = getItem(index.row(), 1);
+    QMap<QString, QVariant> idMap = item->data().value<QMap<QString, QVariant>>();
+    if (idMap.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_MAINTENANCE))
+    {
+        MessageDialog::message(tr("Start Container"),
+                               tr("Start container failed!"),
+                               tr("Container \"%1\" is in maintenance and cannot be started.").arg(idMap.value(CONTAINER_NAME).toString()),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     QMap<int64_t, QStringList> ids;
     getItemId(index.row(), ids);
     setBusy(true);

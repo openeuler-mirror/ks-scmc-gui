@@ -36,7 +36,7 @@ private:
     void initTable();
     void initButtons();
     void initImageConnect();
-    int getImageFileInfo(const QString fileName, QString &strSha256, qint64 &fileSize);
+    int getImageFileInfo(const QString &fileName, const QString &imageName, const QString &version, QString &strSha256, qint64 &fileSize);
     QString checkImageLegality(const QString &fileName);
     QString parseManifest(const QString &manifestContent, const QStringList &fileList);
     void getImageList(bool showLoading = true);

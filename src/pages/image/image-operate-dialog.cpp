@@ -132,8 +132,8 @@ void ImageOperateDialog::UploadParamDeal()
     uploadInfo.insert("Image Version", version);
     uploadInfo.insert("Image Description", desc);
     uploadInfo.insert("Image File", imageFile);
-    emit sigUploadSave(uploadInfo);
     close();
+    emit sigUploadSave(uploadInfo);
 }
 
 void ImageOperateDialog::updateParamDeal()
@@ -177,8 +177,8 @@ void ImageOperateDialog::updateParamDeal()
     updateInfo.insert("Image Version", version);
     updateInfo.insert("Image Description", desc);
     updateInfo.insert("Image File", imageFile);
-    emit sigUpdateSave(updateInfo);
     close();
+    emit sigUpdateSave(updateInfo);
 }
 
 // void ImageOperateDialog::checkParamDeal()

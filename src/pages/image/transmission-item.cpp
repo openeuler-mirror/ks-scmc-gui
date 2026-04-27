@@ -48,15 +48,25 @@ void TransmissionItem::setStatus(ImageTransmissionStatus status)
 {
     m_status = status;
     QString strStatus;
+    bool allowClose = true;
     switch (status)
     {
+    case IMAGE_TRANSMISSION_STATUS_CALCULATING:
+        strStatus = tr("Calculating checksum");
+        ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
+        break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING:
         strStatus = tr("Uploading");
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
         break;
+    case IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER:
+        strStatus = tr("Awaiting server confirmation");
+        ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
+        allowClose = false;
+        break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED:
         strStatus = tr("Uploading failed");
-        ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
+        ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #e53935;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL:
         strStatus = tr("Uploading successful");
@@ -78,6 +88,8 @@ void TransmissionItem::setStatus(ImageTransmissionStatus status)
         break;
     }
     ui->lab_status->setText(strStatus);
+    ui->btn_close->setVisible(allowClose);
+    ui->btn_close->setEnabled(allowClose);
 }
 
 void TransmissionItem::setRate(int rate)
