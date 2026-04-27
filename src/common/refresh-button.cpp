@@ -15,7 +15,6 @@ RefreshButton::RefreshButton(QWidget *parent) : QToolButton(parent),
                                                 m_timer(nullptr)
 {
     this->setFixedSize(16, 16);
-    setFocusPolicy(Qt::NoFocus);
     setIcon(QIcon(":/images/refresh.svg"));
 
     m_timer = new QTimer(this);
