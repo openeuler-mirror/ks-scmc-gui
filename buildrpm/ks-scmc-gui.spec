@@ -177,6 +177,11 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Mon Apr 27 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-20.ky3
+- Fix missing prompt when creating an app with duplicate name. (b:138468)
+- Show disk info in container template basic config. (b:138407)
+- fix X button issue of container root disk. (b:134779)
+
 * Thu Apr 16 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-19.ky3
 - Merge branch 'master' into 1.2. (b:124683)
 - implement extra disk feature. (b:127210)
