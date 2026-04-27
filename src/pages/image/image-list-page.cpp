@@ -524,6 +524,35 @@ QString ImageListPage::getRefuseReason(bool *ok)
 
 void ImageListPage::onBtnUpload()
 {
+    m_uploadNodeCheckObjId = Node::generateId(this);
+    Node::getInstance().listNode(m_uploadNodeCheckObjId);
+}
+
+void ImageListPage::getListNodeBeforeUploadResult(const QString objId, const QPair<grpc::Status, node::ListReply> &reply)
+{
+    if (objId != m_uploadNodeCheckObjId || m_uploadNodeCheckObjId.isEmpty())
+        return;
+
+    m_uploadNodeCheckObjId.clear();
+
+    if (!reply.first.ok())
+    {
+        MessageDialog::message(tr("Upload Image"),
+                               tr("Failed to load node list. Please try again."),
+                               QString(),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+    if (reply.second.nodes_size() <= 0)
+    {
+        MessageDialog::message(tr("Upload Image"),
+                               tr("Please create a node in Node Management first, then upload the image."),
+                               QString(),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
     OperateImage(IMAGE_OPERATE_TYPE_UPLOAD);
 }
 
