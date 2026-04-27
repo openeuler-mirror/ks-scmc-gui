@@ -95,6 +95,9 @@ void TablePage::addSingleOperationButtons(QList<QPushButton *> opBtns)
 {
     foreach (QPushButton *btn, opBtns)
     {
+        btn->setFocusPolicy(Qt::NoFocus);
+        btn->setAutoDefault(false);
+        btn->setDefault(false);
         ui->operate_btns->layout()->addWidget(btn);
         m_singleOpBtns.append(btn);
     }
