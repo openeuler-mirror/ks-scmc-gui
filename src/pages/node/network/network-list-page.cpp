@@ -57,6 +57,21 @@ void NetworkListPage::setNodeId(int64_t nodeId)
 
 void NetworkListPage::onCreateVirtIfs()
 {
+    int bindable = 0;
+    for (const QString &n : m_realIfs)
+    {
+        if (!n.endsWith(QLatin1String("-real")))
+            ++bindable;
+    }
+    if (bindable <= 0)
+    {
+        MessageDialog::message(tr("Add virt interface"),
+                               tr("No bindable physical network interface. Cannot create a virtual network interface."),
+                               QString(),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
     showOperateDialog(OPERATE_TYPE_CREATE);
 }
 
@@ -321,10 +336,15 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
 
     QLabel *labName = new QLabel(QString("<font color=red>*</font>%1").arg(tr("Name:")), content);
     QLineEdit *lineEditName = new QLineEdit(content);
-    lineEditName->setMaxLength(4);
-    lineEditName->setValidator(new QRegularExpressionValidator(QRegularExpression("[a-zA-Z0-9]*"), lineEditName));
+    // 与 Linux 网卡名长度一致（IFNAMSIZ-1）；创建时名称与所选物理网卡同步，由只读框展示
+    lineEditName->setMaxLength(type == OPERATE_TYPE_CREATE ? 15 : 4);
+    lineEditName->setValidator(new QRegularExpressionValidator(
+        QRegularExpression(type == OPERATE_TYPE_CREATE ? "[a-zA-Z0-9._-]*" : "[a-zA-Z0-9]*"), lineEditName));
     lineEditName->setFixedHeight(36);
-    lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
+    if (type == OPERATE_TYPE_CREATE)
+        lineEditName->setPlaceholderText(QString());
+    else
+        lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
     if (!name.isEmpty())
         lineEditName->setText(name);
 
@@ -344,15 +364,27 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
     QLabel *labBindRealIfs = new QLabel(tr("Bind real interface:"), content);
     QComboBox *cbBindRealIfs = new QComboBox(content);
     cbBindRealIfs->setFixedHeight(36);
-    if (!m_realIfs.isEmpty())
+    QStringList realIfsList;
+    for (const QString &n : m_realIfs)
     {
-        QStringList realIfsList = m_realIfs;
-        realIfsList.append(tr("None(bridge)"));  // 不绑定(桥接)
+        if (!n.endsWith(QLatin1String("-real")))
+            realIfsList.append(n);
+    }
+    if (type == OPERATE_TYPE_EDIT && !realIfs.isEmpty() && !realIfsList.contains(realIfs))
+        realIfsList.append(realIfs);
+    if (!realIfsList.isEmpty())
+    {
         cbBindRealIfs->addItems(realIfsList);
         if (!realIfs.isEmpty())
-        {
             cbBindRealIfs->setCurrentText(realIfs);
-        }
+    }
+
+    if (type == OPERATE_TYPE_CREATE && !realIfsList.isEmpty())
+    {
+        lineEditName->setReadOnly(true);
+        lineEditName->setText(cbBindRealIfs->currentText());
+        connect(cbBindRealIfs, &QComboBox::currentTextChanged, lineEditName,
+                [lineEditName](const QString &text) { lineEditName->setText(text); });
     }
     QLabel *labTip = new QLabel(content);
     labTip->setStyleSheet("color:#d30000");
@@ -385,11 +417,13 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
                     return;
                 }
 
-                // 虚拟网卡名称：1-4 个字母或数字，不能包含特殊字符和中文
-                QRegularExpression nameRegex("^[a-zA-Z0-9]{1,4}$");
+                // 创建时名称与物理网卡一致（Linux 网卡名规则）；编辑时沿用 1-4 位字母数字规则
+                QRegularExpression nameRegex(type == OPERATE_TYPE_CREATE ? "^[-a-zA-Z0-9._]{1,15}$"
+                                                                        : "^[a-zA-Z0-9]{1,4}$");
                 if (!nameRegex.match(nameText).hasMatch())
                 {
-                    labTip->setText(tr("Please input 1-4 alphanumeric characters"));
+                    labTip->setText(type == OPERATE_TYPE_CREATE ? tr("Invalid network interface name.")
+                                                                : tr("Please input 1-4 alphanumeric characters"));
                     labTip->show();
                     return;
                 }
