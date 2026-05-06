@@ -1816,8 +1816,8 @@ The first characters must be letter or digit</source>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="207"/>
-        <source>Extra disk size in GB, 0.01 to 500</source>
-        <translation>额外磁盘容量（GB），范围 0.01～500</translation>
+        <source>0.01 to 500 GB</source>
+        <translation>范围 0.01～500 GB</translation>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="282"/>
