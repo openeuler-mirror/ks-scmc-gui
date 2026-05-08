@@ -38,6 +38,12 @@ void ConfigOperateWidget::setPage(int page)
     ui->stackedWidget->setCurrentIndex(page);
 }
 
+void ConfigOperateWidget::setBuiltInMode(bool builtIn)
+{
+    ui->m_pBtnEdit->setVisible(!builtIn);
+    ui->m_pBtnDel->setVisible(!builtIn);
+}
+
 void ConfigOperateWidget::initControl()
 {
     ui->m_pBtnSave->setText(tr("Save"));
