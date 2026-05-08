@@ -24,6 +24,7 @@ public:
     int getCurRow();
     int getCurPage();
     void setPage(int page);
+    void setBuiltInMode(bool builtIn);
 
 private:
     void initControl();
