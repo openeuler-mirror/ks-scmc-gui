@@ -60,8 +60,12 @@ QWidget *ConfigDelegate::createEditor(QWidget *parent, const QStyleOptionViewIte
         }
     }
 
+    const bool builtIn = isBuiltInItem(index);
+
     if (m_listPage.size() > row)
         curPage = m_listPage[row];
+    if (builtIn)
+        curPage = 1;
 
     if (index.column() == FIRST_COLUMN_HEADER || index.column() == SECOND_COLUMN_HEADER)
     {
