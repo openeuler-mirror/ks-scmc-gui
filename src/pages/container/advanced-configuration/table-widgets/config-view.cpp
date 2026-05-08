@@ -76,9 +76,12 @@ QWidget *ConfigDelegate::createEditor(QWidget *parent, const QStyleOptionViewIte
             m_pEditFirst.append(pEdit);
         else
             m_pEditSecond.append(pEdit);
-        if (curPage)
+        if (curPage || builtIn)
             pEdit->setDisabled(true);
-        pEdit->setStyleSheet("QLineEdit{border:1px solid #E4E7ED;}");
+        if (builtIn)
+            pEdit->setStyleSheet(kDisabledLineEditStyle);
+        else
+            pEdit->setStyleSheet("QLineEdit{border:1px solid #E4E7ED;}");
         return pEdit.data();
     }
     else if (index.column() == THIRD_COLUMN_HEADER)
