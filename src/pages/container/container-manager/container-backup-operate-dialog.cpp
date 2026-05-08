@@ -112,7 +112,7 @@ void ContainerBackupOperateDialog::save()
 
         if (isDownLoad)
         {
-            path = QFileDialog::getExistingDirectory(this, tr("Please select the path to save"), "./");
+            path = FileDialogHelper::getExistingDirectory(this, tr("Please select the path to save"), "./");
             if (path.isEmpty())
             {
                 return;
