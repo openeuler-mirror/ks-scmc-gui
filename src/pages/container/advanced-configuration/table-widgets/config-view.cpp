@@ -233,20 +233,9 @@ void ConfigDelegate::sendEditSlot(ConfigOperateWidget *pCurWidget)
     int row = pCurWidget->getCurRow();
     KLOG_DEBUG() << "row:" << row << ", var:" << m_pEditFirst.size() << ", val:" << m_pEditSecond.size();
 
-    if (m_buildIn.indexOf(m_pEditFirst[row]->text()) != -1)
-    {
-        // "修改容器" "确认继续?" "容器内置配置项，请谨慎修改！"
-        auto ret = MessageDialog::message(tr("Modify Container"),
-                                          tr("Confirm Continue?"),
-                                          tr("Container built-in configuration items, please modify with caution!"),
-                                          ":/images/warning.svg",
-                                          MessageDialog::StandardButton::Confirm | MessageDialog::StandardButton::Cancel);
-        if (ret != MessageDialog::StandardButton::Confirm)
-        {
-            KLOG_DEBUG() << pCurWidget->getCurPage();
-            return;
-        }
-    }
+    if (m_pEditFirst.size() <= row || m_buildIn.indexOf(m_pEditFirst[row]->text()) != -1)
+        return;
+
     pCurWidget->setPage(0);
     m_pEditFirst[row]->setDisabled(false);
     m_pEditSecond[row]->setDisabled(false);
