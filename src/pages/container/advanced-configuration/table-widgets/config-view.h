@@ -40,6 +40,7 @@ public:
 private:
     void dealOperateSig(const ConfigOperateWidget *pWidget) const;
     void dealMemberVar();
+    bool isBuiltInItem(const QModelIndex &index) const;
 
 signals:
     void sendSaveSig(int);
