@@ -1816,8 +1816,8 @@ The first characters must be letter or digit</source>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="207"/>
-        <source>0.01 to 500 GB</source>
-        <translation>范围 0.01～500 GB</translation>
+        <source>Extra disk size in GB, 0.01 to 500</source>
+        <translation>额外磁盘容量（GB），范围 0.01～500</translation>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="282"/>
@@ -3719,22 +3719,12 @@ Instruction</source>
         <translation>更新虚拟网卡失败！</translation>
     </message>
     <message>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="68"/>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="228"/>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="235"/>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="322"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="285"/>
         <source>Add virt interface</source>
         <translation>添加虚拟网卡</translation>
     </message>
     <message>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="69"/>
-        <source>No bindable physical network interface. Cannot create a virtual network interface.</source>
-        <translation>没有可绑定的物理网卡，无法创建虚拟网卡</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="272"/>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="279"/>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="322"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="285"/>
         <source>Edit virt interface</source>
         <translation>编辑虚拟网卡</translation>
     </message>
@@ -3770,11 +3760,6 @@ Instruction</source>
         <location filename="../src/pages/node/network/network-list-page.cpp" line="359"/>
         <source>Please input complete infomation!</source>
         <translation>请输入完整信息！</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="425"/>
-        <source>Invalid network interface name.</source>
-        <translation>无效的网卡名称。</translation>
     </message>
     <message>
         <location filename="../src/pages/node/network/network-list-page.cpp" line="403"/>
