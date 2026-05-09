@@ -417,11 +417,13 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
                     return;
                 }
 
-                // 虚拟网卡名称：1-4 个字母或数字，不能包含特殊字符和中文
-                QRegularExpression nameRegex("^[a-zA-Z0-9]{1,4}$");
+                // 创建时名称与物理网卡一致（Linux 网卡名规则）；编辑时沿用 1-4 位字母数字规则
+                QRegularExpression nameRegex(type == OPERATE_TYPE_CREATE ? "^[-a-zA-Z0-9._]{1,15}$"
+                                                                        : "^[a-zA-Z0-9]{1,4}$");
                 if (!nameRegex.match(nameText).hasMatch())
                 {
-                    labTip->setText(tr("Please input 1-4 alphanumeric characters"));
+                    labTip->setText(type == OPERATE_TYPE_CREATE ? tr("Invalid network interface name.")
+                                                                : tr("Please input 1-4 alphanumeric characters"));
                     labTip->show();
                     return;
                 }
