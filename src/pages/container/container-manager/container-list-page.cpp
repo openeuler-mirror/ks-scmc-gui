@@ -669,6 +669,11 @@ void ContainerListPage::onMonitor(int row)
                     m_monitor = nullptr;
                 });
     }
+    else
+    {
+        // 编辑配置后再次打开：须重新 MonitorHistory，否则 memory_limit 仍为首次 Inspect 结果
+        m_monitor->refreshMonitor(nodeId, containerId);
+    }
 
     QDesktopWidget *desktop = QApplication::desktop();
     if (desktop) {
