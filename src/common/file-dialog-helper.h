@@ -5,6 +5,8 @@
 #ifndef FILE_DIALOG_HELPER_H
 #define FILE_DIALOG_HELPER_H
 
+#include <QString>
+
 class QFileDialog;
 class QWidget;
 
