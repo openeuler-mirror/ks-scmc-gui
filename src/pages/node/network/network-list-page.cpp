@@ -364,15 +364,27 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
     QLabel *labBindRealIfs = new QLabel(tr("Bind real interface:"), content);
     QComboBox *cbBindRealIfs = new QComboBox(content);
     cbBindRealIfs->setFixedHeight(36);
-    if (!m_realIfs.isEmpty())
+    QStringList realIfsList;
+    for (const QString &n : m_realIfs)
     {
-        QStringList realIfsList = m_realIfs;
-        realIfsList.append(tr("None(bridge)"));  // 不绑定(桥接)
+        if (!n.endsWith(QLatin1String("-real")))
+            realIfsList.append(n);
+    }
+    if (type == OPERATE_TYPE_EDIT && !realIfs.isEmpty() && !realIfsList.contains(realIfs))
+        realIfsList.append(realIfs);
+    if (!realIfsList.isEmpty())
+    {
         cbBindRealIfs->addItems(realIfsList);
         if (!realIfs.isEmpty())
-        {
             cbBindRealIfs->setCurrentText(realIfs);
-        }
+    }
+
+    if (type == OPERATE_TYPE_CREATE && !realIfsList.isEmpty())
+    {
+        lineEditName->setReadOnly(true);
+        lineEditName->setText(cbBindRealIfs->currentText());
+        connect(cbBindRealIfs, &QComboBox::currentTextChanged, lineEditName,
+                [lineEditName](const QString &text) { lineEditName->setText(text); });
     }
     QLabel *labTip = new QLabel(content);
     labTip->setStyleSheet("color:#d30000");
