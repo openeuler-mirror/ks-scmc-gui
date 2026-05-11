@@ -181,6 +181,12 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Mon May 25 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-22.ky3
+- Fix missing progress for container image export (b:126742)
+- Support modification of security level configuration description (b:144272)
+- Fix inaccurate container monitoring chart (b:144264)
+- Fix page freeze on folder drag in upload & backup page (b:143839)
+
 * Mon May 11 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-21.ky3
 - Fix audadm container log page can not refresh (b:140316)
 - Fix incomplete disk capacity display (b:140624)
