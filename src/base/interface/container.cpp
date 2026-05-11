@@ -528,6 +528,8 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         if (Common::getInstance().isTransferStoped(name, version))
         {
             imgFile.close();
+            if (!QFile::remove(filePath))
+                KLOG_WARNING() << "Failed to remove incomplete export backup file: " << filePath;
             r.first = grpc::Status(grpc::StatusCode::ABORTED, QObject::tr("Cancel").toStdString());
             Container::getInstance().m_exportList.removeAll(exportName);
             TaskManager::instance().unregisterTask(rpcId);
