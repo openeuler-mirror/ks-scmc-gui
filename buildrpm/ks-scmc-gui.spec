@@ -181,6 +181,12 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Mon May 11 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-21.ky3
+- Fix audadm container log page can not refresh (b:140316)
+- Fix incomplete disk capacity display (b:140624)
+- Fix abnormal max Y-axis value of CPU usage in monitoring (b:140320)
+- Optimize based on macvlan virtual NIC (b:138455)
+
 * Mon Apr 27 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-20.ky3
 - Fix missing prompt when creating an app with duplicate name. (b:138468)
 - Show disk info in container template basic config. (b:138407)
