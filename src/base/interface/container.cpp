@@ -566,6 +566,8 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL, name, version, progress);
     }
     imgFile.close();
+    if (!r.first.ok() && !QFile::remove(filePath))
+        KLOG_WARNING() << "Failed to remove incomplete export backup file: " << filePath;
     Container::getInstance().m_exportList.removeAll(exportName);
     TaskManager::instance().unregisterTask(rpcId);
     return r;
