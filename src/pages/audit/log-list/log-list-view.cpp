@@ -393,7 +393,9 @@ void LogListView::popupEndDatePicker()
 void LogListView::applyDatePicker()
 {
     m_xStart = m_datePicker->getStartDate();
-    m_xEnd = m_datePicker->getEndDate();
+    m_xEnd = QDateTime(m_datePicker->getEndDate().date(), QTime(23, 59, 59), Qt::LocalTime);
+    KLOG_DEBUG() << "applyDatePicker: m_xStart = " << m_xStart.toString("yyyy/MM/dd hh:mm:ss")
+                 << ", m_xEnd = " << m_xEnd.toString("yyyy/MM/dd hh:mm:ss");
     updateInfo();
 }
 
