@@ -293,29 +293,31 @@ void ContainerListPage::hydrateAppScriptDetachedFromConfig(qint64 nodeId, const 
         m_listAppScriptDetachedPids[key] = pid;
 }
 
-bool ContainerListPage::trySkipIfAppScriptGraphicRunning(qint64 nodeId, const QString &containerId, const QString &containerName)
+bool ContainerListPage::isListAppScriptGraphicRunning(qint64 nodeId, const QString &containerId)
 {
     hydrateAppScriptDetachedFromConfig(nodeId, containerId);
     const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
     if (!m_listAppScriptDetachedPids.contains(key))
         return false;
 
-    qint64 pid = m_listAppScriptDetachedPids[key];
+    const qint64 pid = m_listAppScriptDetachedPids[key];
     if (pid > 0)
     {
         QProcess checkProcess;
         checkProcess.start(QStringLiteral("kill"), QStringList() << QStringLiteral("-0") << QString::number(pid));
         checkProcess.waitForFinished();
         if (checkProcess.exitCode() == 0)
-        {
             return true;
-        }
         removeAppScriptDetachedPid(nodeId, containerId);
         return false;
     }
 
-    
     return true;
+}
+
+bool ContainerListPage::trySkipIfAppScriptGraphicRunning(qint64 nodeId, const QString &containerId, const QString & /*containerName*/)
+{
+    return isListAppScriptGraphicRunning(nodeId, containerId);
 }
 
 void ContainerListPage::saveAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 pid)
