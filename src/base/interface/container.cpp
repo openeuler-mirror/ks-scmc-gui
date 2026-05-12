@@ -722,6 +722,13 @@ QPair<grpc::Status, container::KillAppEntryReply> Container::_killAppEntry(const
                 RPC_CONTAINER_IMAGE_MUTATION_DEADLINE_MS);
 }
 
+QPair<grpc::Status, container::CheckAppScriptAvailableReply> Container::_checkAppScriptAvailable(
+    const container::CheckAppScriptAvailableRequest &req)
+{
+    RPC_IMPL_MS(container::CheckAppScriptAvailableReply, container::Container::NewStub, CheckAppScriptAvailable,
+                RPC_CONTAINER_IMAGE_QUERY_DEADLINE_MS);
+}
+
 QPair<grpc::Status, container::UpdateContainerVersionReply> Container::_updateContainerVersion(const container::UpdateContainerVersionRequest &req)
 {
     RPC_IMPL_MS(container::UpdateContainerVersionReply, container::Container::NewStub, UpdateContainerVersion,
