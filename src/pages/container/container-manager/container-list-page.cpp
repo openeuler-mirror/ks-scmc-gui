@@ -443,7 +443,7 @@ void ContainerListPage::onAppRestart()
     int restartedCount = 0;
     int startFailedCount = 0;
     int skipNotRunningCount = 0;
-    int skipNoScriptCount = 0;
+    int skipNoAppScriptCount = 0;
 
     for (const auto &info : rows)
     {
