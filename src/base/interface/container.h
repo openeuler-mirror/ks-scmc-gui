@@ -64,6 +64,8 @@ public:
     void removeAppEntry(const QString objId, const int nodeId, const std::string &containerId, const QList<qint64> appIds);
     void runAppEntry(const QString objId, const int nodeId, const std::string &containerId, const int appId);
     void killAppEntry(const QString objId, const int nodeId, const std::string &containerId, const int appId);
+    /** 同步查询容器内 /app.sh 是否存在且可执行 */
+    bool checkAppScriptAvailable(qint64 nodeId, const QString &containerId);
 
     // container version
     void updateContainerVersion(const QString objId, const int nodeId, const std::string &containerId, const std::string &imageName, const std::string &imageVersion);
