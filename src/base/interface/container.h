@@ -109,6 +109,8 @@ private:
     static QPair<grpc::Status, container::RemoveAppEntryReply> _removeAppEntry(const container::RemoveAppEntryRequest &);
     static QPair<grpc::Status, container::RunAppEntryReply> _runAppEntry(const container::RunAppEntryRequest &);
     static QPair<grpc::Status, container::KillAppEntryReply> _killAppEntry(const container::KillAppEntryRequest &);
+    static QPair<grpc::Status, container::CheckAppScriptAvailableReply> _checkAppScriptAvailable(
+        const container::CheckAppScriptAvailableRequest &);
 
     // container version
     static QPair<grpc::Status, container::UpdateContainerVersionReply> _updateContainerVersion(const container::UpdateContainerVersionRequest &);
