@@ -64,6 +64,8 @@ service Container {
     rpc RemoveAppEntry(RemoveAppEntryRequest) returns (RemoveAppEntryReply) {}
     rpc RunAppEntry(RunAppEntryRequest) returns (RunAppEntryReply) {}
     rpc KillAppEntry(KillAppEntryRequest) returns (KillAppEntryReply) {}
+    // 检测容器内 /app.sh 是否存在且可执行
+    rpc CheckAppScriptAvailable(CheckAppScriptAvailableRequest) returns (CheckAppScriptAvailableReply) {}
 
     // 监控历史数据查询
     rpc MonitorHistory(MonitorHistoryRequest) returns (MonitorHistoryReply) {}
