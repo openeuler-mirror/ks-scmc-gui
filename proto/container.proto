@@ -222,6 +222,15 @@ message KillAppEntryRequest {
 
 message KillAppEntryReply {}
 
+message CheckAppScriptAvailableRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+}
+
+message CheckAppScriptAvailableReply {
+    bool available = 1;  // /app.sh 存在且可执行
+}
+
 message CreateBackupRequest {
     int64  node_id      = 1;
     string container_id = 2;
