@@ -223,15 +223,21 @@ void ContainerListPage::onAppRun()
             KLOG_WARNING() << "Skip graphic /app.sh run, container not running:" << info.value(CONTAINER_NAME).toString();
             continue;
         }
-        if (info.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
-        {
-            KLOG_WARNING() << "Skip graphic /app.sh run, script not present:" << info.value(CONTAINER_NAME).toString();
-            continue;
-        }
         const qint64 nodeId = info.value(NODE_ID).toLongLong();
         const QString containerId = info.value(CONTAINER_ID).toString();
         QString nodeAddr = info.value(NODE_ADDRESS).toString();
         QString containerName = info.value(CONTAINER_NAME).toString();
+
+        if (!Container::getInstance().checkAppScriptAvailable(nodeId, containerId))
+        {
+            KLOG_WARNING() << containerName << " is not configured with the container application correctly /app.sh";
+            MessageDialog::message(tr("Run Graphic Session"),
+                                   tr("%1 container is not configured with the container application correctly.").arg(containerName),
+                                   QString(),
+                                   ":/images/warning.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return;
+        }
 
         if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
         {
