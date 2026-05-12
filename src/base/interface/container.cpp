@@ -278,6 +278,21 @@ void Container::killAppEntry(const QString objId, const int nodeId, const std::s
     RPC_ASYNC(container::KillAppEntryReply, _killAppEntry, killAppEntryFinished, objId, req);
 }
 
+bool Container::checkAppScriptAvailable(qint64 nodeId, const QString &containerId)
+{
+    container::CheckAppScriptAvailableRequest req;
+    req.set_node_id(nodeId);
+    req.set_container_id(containerId.toStdString());
+    const auto reply = _checkAppScriptAvailable(req);
+    if (!reply.first.ok())
+    {
+        KLOG_WARNING() << "CheckAppScriptAvailable failed:" << reply.first.error_message().c_str()
+                       << "nodeId=" << nodeId << "containerId=" << containerId;
+        return false;
+    }
+    return reply.second.available();
+}
+
 void Container::updateContainerVersion(const QString objId, const int nodeId, const std::string &containerId, const std::string &imageName, const std::string &imageVersion)
 {
     container::UpdateContainerVersionRequest req;
