@@ -35,7 +35,7 @@ public slots:
 
 signals:
     void transfersNumChanged(int num);
-    void transferItemDeleted(QString name, QString version, ImageTransmissionStatus status);
+    void transferItemDeleted(QString name, QString version, ImageTransmissionStatus status, QString transferSessionId);
 
 private:
     QListWidget* m_listWidget;
