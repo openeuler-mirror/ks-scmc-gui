@@ -48,7 +48,7 @@ void TransmissionList::paintEvent(QPaintEvent *event)
     QWidget::paintEvent(event);
 }
 
-void TransmissionList::addItem(QString name, QString version, ImageTransmissionStatus status, int rate)
+void TransmissionList::addItem(QString name, QString version, ImageTransmissionStatus status, int rate, const QString &detail, const QString &transferSessionId)
 {
     QListWidgetItem *newItem = nullptr;
     TransmissionItem *customItem = nullptr;
