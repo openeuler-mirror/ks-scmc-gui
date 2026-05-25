@@ -648,13 +648,20 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
     }
     if (!r.first.ok())
     {
-        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING_FAILED, name, version, progress);
+        emit Common::getInstance().transferImageStatus(
+            IMAGE_TRANSMISSION_STATUS_DOWNLOADING_FAILED, name, version, progress, lastDetail, transferSessionId);
     }
     else
     {
         progress = 100;
         r.second = filePath;
-        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL, name, version, progress);
+        if (!exportUiCompleted)
+        {
+            emit Common::getInstance().transferImageStatus(
+                IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL, name, version, progress,
+                tr("Export completed"), transferSessionId);
+        }
+        Common::getInstance().stopTransfer(name, version, false, transferSessionId);
     }
     imgFile.close();
     if (!r.first.ok() && !QFile::remove(filePath))
