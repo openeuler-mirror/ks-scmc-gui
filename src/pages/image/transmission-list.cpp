@@ -77,17 +77,16 @@ void TransmissionList::addItem(QString name, QString version, ImageTransmissionS
     connect(customItem, &TransmissionItem::sigClose, this, &TransmissionList::deleteItem);
 }
 
-void TransmissionList::updateItem(QString name, QString version, ImageTransmissionStatus status, int rate)
+void TransmissionList::updateItem(QString name, QString version, ImageTransmissionStatus status, int rate, const QString &detail, const QString &transferSessionId)
 {
     if (!m_transfersItems.size())
         return;
 
-    QString itemMark = name + "-" + version;
     foreach (auto item, m_transfersItems)
     {
-        if (item->name() + "-" + item->version() == itemMark)
+        if (matchTransferItem(item, name, version, transferSessionId))
         {
-            item->setStatus(status);
+            item->setStatus(status, detail);
             item->setRate(rate);
             break;
         }
