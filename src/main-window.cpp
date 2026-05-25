@@ -800,21 +800,23 @@ void MainWindow::setWarningTipNums(int64_t nums)
     m_btnWarning->setTipMsg(nums);
 }
 
-void MainWindow::getTransferImageStatus(ImageTransmissionStatus status, QString name, QString version, int rate)
+void MainWindow::getTransferImageStatus(ImageTransmissionStatus status, QString name, QString version, int rate, QString detail, QString transferSessionId)
 {
-    QString transferImage = name + "-" + version;
+    const QString trackKey = Common::transferKey(name, version, transferSessionId);
 
     QMutexLocker locker(&m_mutex);
-    if (!m_transferImages.contains(transferImage, Qt::CaseInsensitive) &&
-        !Common::getInstance().isTransferStoped(name, version))
+    if (!m_transferImages.contains(trackKey, Qt::CaseInsensitive))
     {
-        m_transmissionList->addItem(name, version, status, rate);
-        m_transferImages.append(transferImage);
-        m_btnTransmission->setTipMsg(m_transferImages.size());
+        if (!Common::getInstance().isTransferStoped(name, version, transferSessionId))
+        {
+            m_transmissionList->addItem(name, version, status, rate, detail, transferSessionId);
+            m_transferImages.append(trackKey);
+            m_btnTransmission->setTipMsg(m_transferImages.size());
+        }
     }
     else
     {
-        m_transmissionList->updateItem(name, version, status, rate);
+        m_transmissionList->updateItem(name, version, status, rate, detail, transferSessionId);
         //        if (status != IMAGE_TRANSMISSION_STATUS_DOWNLOADING && status != IMAGE_TRANSMISSION_STATUS_UPLOADING)
         //        {
         //            auto num = m_btnTransmission->getTipMsgNum();
