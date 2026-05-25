@@ -151,6 +151,8 @@ message ExportBackupReply {
     int64  img_size    = 2;
     string img_name    = 3;
     string img_version = 4;
+    int32  progress    = 5;  // 导出进度 0-100
+    string msg         = 6;  // 进度提示信息
 }
 
 message InspectBackupRequest {
