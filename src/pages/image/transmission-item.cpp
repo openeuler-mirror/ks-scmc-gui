@@ -113,6 +113,11 @@ QString TransmissionItem::version()
     return ui->lab_version->toolTip();
 }
 
+QString TransmissionItem::transferSessionId() const
+{
+    return m_transferSessionId;
+}
+
 ImageTransmissionStatus TransmissionItem::status()
 {
     return m_status;
