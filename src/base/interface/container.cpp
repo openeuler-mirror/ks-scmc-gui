@@ -480,11 +480,48 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
 
     const auto name = QString::fromStdString(reply.img_name());
     const auto version = QString::fromStdString(reply.img_version());
-    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, 0);
+    QString transferSessionId = QUuid::createUuid().toString();
+    transferSessionId.remove(QLatin1Char('{'));
+    transferSessionId.remove(QLatin1Char('}'));
 
-    // 导出到镜像仓库，不处理data 流数据
+    // 导出到镜像仓库，读取流消息获取进度与描述
     if (!isDownload)
     {
+        Common::getInstance().stopTransfer(name, version, false, transferSessionId);
+
+        emit Common::getInstance().transferImageStatus(
+            IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, 3,
+            tr("Preparing export"), transferSessionId);
+
+        int progress = 3;
+        QString lastDetail = tr("Preparing export");
+        while (stream->Read(&reply))
+        {
+            if (Common::getInstance().isTransferStoped(name, version, transferSessionId))
+            {
+                context->TryCancel();
+                r.first = grpc::Status(grpc::StatusCode::CANCELLED,
+                                       QObject::tr("The transmission was cancelled.").toStdString());
+                emit Common::getInstance().transferImageStatus(
+                    IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, progress, lastDetail, transferSessionId);
+                TaskManager::instance().unregisterTask(rpcId);
+                return r;
+            }
+
+            int tmp = reply.progress();
+            QString detail = QString::fromStdString(reply.msg());
+            if (tmp <= 0 && detail.isEmpty())
+                continue;
+            if (tmp <= 0)
+                tmp = progress;
+            if (tmp != progress || detail != lastDetail)
+            {
+                progress = tmp;
+                lastDetail = detail;
+                emit Common::getInstance().transferImageStatus(
+                    IMAGE_TRANSMISSION_STATUS_UPLOADING, name, version, progress, detail, transferSessionId);
+            }
+        }
         r.first = stream->Finish();
         if (grpc::StatusCode(ErrUnauthenticated) == r.first.error_code())
             emit Common::getInstance().sessionExpire();
