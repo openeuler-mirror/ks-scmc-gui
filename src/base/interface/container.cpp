@@ -578,29 +578,64 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
         return r;
     }
 
-    int64_t trans(0); int progress(0);
+    int64_t trans(0);
+    int progress = 0;
+    QString lastDetail;
+    bool exportUiCompleted = false;
     while (stream->Read(&reply))
     {
-        if (Common::getInstance().isTransferStoped(name, version))
+        if (Common::getInstance().isTransferStoped(name, version, transferSessionId))
         {
+            context->TryCancel();
             imgFile.close();
             if (!QFile::remove(filePath))
                 KLOG_WARNING() << "Failed to remove incomplete export backup file: " << filePath;
-            r.first = grpc::Status(grpc::StatusCode::ABORTED, QObject::tr("Cancel").toStdString());
+            r.first = grpc::Status(grpc::StatusCode::CANCELLED,
+                                   QObject::tr("The transmission was cancelled.").toStdString());
+            emit Common::getInstance().transferImageStatus(
+                IMAGE_TRANSMISSION_STATUS_DOWNLOADING_FAILED, name, version, progress, lastDetail, transferSessionId);
             Container::getInstance().m_exportList.removeAll(exportName);
             TaskManager::instance().unregisterTask(rpcId);
             return r;
         }
 
-        imgFile.write(reply.data().data(), qint64(reply.data().size()));
-        trans += reply.data().size();
-        int tmp = 0;
-        if (size > 0)
-            tmp = int(floor(trans * 100.0 / size));
-        if (progress != tmp)
+        if (!reply.data().empty())
         {
-            progress = tmp > 100 ? 100 : tmp;
-            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, progress);
+            imgFile.write(reply.data().data(), qint64(reply.data().size()));
+            trans += reply.data().size();
+        }
+
+        QString detail = QString::fromStdString(reply.msg());
+        int bytePct = 0;
+        if (size > 0)
+            bytePct = int(floor(trans * 100.0 / size));
+        int tmp = reply.progress();
+        if (bytePct > tmp)
+            tmp = bytePct;
+        if (tmp > 100)
+            tmp = 100;
+        if (tmp > 72 && tmp < 100)
+            detail = tr("Saving to local");
+
+        if (tmp >= 100)
+        {
+            progress = 100;
+            lastDetail = tr("Export completed");
+            if (!exportUiCompleted)
+            {
+                exportUiCompleted = true;
+                emit Common::getInstance().transferImageStatus(
+                    IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL, name, version, progress, lastDetail, transferSessionId);
+            }
+            continue;
+        }
+
+        if (progress != tmp || detail != lastDetail)
+        {
+            progress = tmp;
+            lastDetail = detail;
+            emit Common::getInstance().transferImageStatus(
+                IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, progress, detail, transferSessionId);
         }
     }
     r.first = stream->Finish();
