@@ -180,7 +180,8 @@ void TransmissionList::deleteItem()
             auto num = --m_transfersNum;
             setTransfersNum(num);
             adjustSize();
-            emit transferItemDeleted(transmissionItem->name(), transmissionItem->version(), transmissionItem->status());
+            emit transferItemDeleted(transmissionItem->name(), transmissionItem->version(), transmissionItem->status(),
+                                    transmissionItem->transferSessionId());
 
             delete delItem;
             delItem = nullptr;
