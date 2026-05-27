@@ -738,9 +738,6 @@ void TablePage::updateCheckStatus(bool toggled)
                     if (item->checkState() == Qt::Checked)
                         haskRunningCtn = true;
                 }
-                if (infoMap.contains(CONTAINER_APP_IS_RUNNING) &&
-                    !infoMap.value(CONTAINER_APP_IS_RUNNING).toBool())
-                    hasOfflineApp = true;
             }
             else
             {
