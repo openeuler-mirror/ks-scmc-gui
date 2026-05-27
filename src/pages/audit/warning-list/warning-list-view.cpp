@@ -52,7 +52,7 @@ void WarningListView::initTable()
     tableHHeaderDate.append(QList<QString>() << tr("Current Node")
                                              << tr("Warning Status")
                                              << tr("Warning Content")
-                                             << tr("Upadate Times"));
+                                             << tr("Create Time"));
     setHeaderSections(tableHHeaderDate);
     //    setHeaderCheckable(false);
     setTableDefaultContent("-");
