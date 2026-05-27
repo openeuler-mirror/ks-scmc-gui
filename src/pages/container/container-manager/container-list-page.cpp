@@ -1407,15 +1407,16 @@ void ContainerListPage::initButtons()
             [this](bool hasRunningCtn)
             {
                 m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_DELETE]->setDisabled(hasRunningCtn);
-            });
-    connect(this, &ContainerListPage::sigDisableAppStartStopBtn,
-            [this](bool disable)
-            {
-                m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP]->setDisabled(disable);
+                if (QPushButton *btn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP))
+                    btn->setEnabled(true);
             });
 
     addSingleOperationButton(btnCreate);
-    addBatchOperationButtons(m_batchOpBtnMap.values());
+    QList<QPushButton *> batchBtns = m_batchOpBtnMap.values();
+    batchBtns.removeAll(btnAppBatch);
+    addBatchOperationButtons(batchBtns);
+    addSingleOperationWidget(btnAppBatch);
+    btnAppBatch->setEnabled(true);
     setOpBtnEnabled(OPERATOR_BUTTON_TYPE_SINGLE, false);
     setOpBtnEnabled(OPERATOR_BUTTON_TYPE_BATCH, false);
 }
