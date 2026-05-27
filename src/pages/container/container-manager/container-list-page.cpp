@@ -746,6 +746,8 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         return;
 
     setOpBtnEnabled(OPERATOR_BUTTON_TYPE_BATCH, false);
+    if (QPushButton *btn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP))
+        btn->setEnabled(true);
 
     if (!reply.first.ok())
     {
