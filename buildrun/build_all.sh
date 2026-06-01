@@ -34,7 +34,7 @@ if [[ "\${OS_VERSION:0:2}" == "3-" ]];then
     if [[ "\$TMP_VERSION" == "44"* ]];then
         OS_VERSION="3.4-4"
     elif [[ "\$TMP_VERSION" == "36"* ]];then
-	OS_VERSION="3.3-6"
+	    OS_VERSION="3.3-6"
     fi
 fi
 
