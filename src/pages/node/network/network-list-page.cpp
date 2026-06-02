@@ -194,14 +194,17 @@ void NetworkListPage::getListResult(const QString objId, const QPair<grpc::Statu
             auto ipMask = QString::fromStdString(ifs.ip_address() + "/" + std::to_string(ifs.ip_mask_len()));
             auto realName = QString::fromStdString(ifs.bind_real());
             auto gateway = QString::fromStdString(ifs.gateway());
+            const bool isNvicParent = ifs.is_nvic_parent();
 
             infoMap.insert(NAME, name);
             infoMap.insert(REAL_IFS, realName);
             infoMap.insert(IP_MASK, ipMask);
             infoMap.insert(GATEWAY, gateway);
+            infoMap.insert(HIDE_ACTIONS, isNvicParent);
 
             QStandardItem *checkItem = new QStandardItem();
-            checkItem->setCheckable(true);
+            if (!isNvicParent)
+                checkItem->setCheckable(true);
             QStandardItem *nameItem = new QStandardItem(name);
             nameItem->setData(QVariant::fromValue(infoMap));
             QStandardItem *ipMaskItem = new QStandardItem(ipMask);
