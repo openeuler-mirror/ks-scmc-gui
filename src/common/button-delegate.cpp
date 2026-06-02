@@ -75,6 +75,13 @@ void ButtonDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
 {
     painter->save();
 
+    if (rowActionsHidden(index.model(), index))
+    {
+        painter->restore();
+        QStyledItemDelegate::paint(painter, option, index);
+        return;
+    }
+
     int count = 0;
     QStyleOptionViewItem viewOption(option);
     initStyleOption(&viewOption, index);
