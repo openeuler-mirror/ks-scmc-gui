@@ -22,6 +22,19 @@
 #define TEXT_SPACE 8
 #define TEXT_TOP 22
 
+namespace {
+bool rowActionsHidden(const QAbstractItemModel *model, const QModelIndex &index)
+{
+    if (!model || index.row() < 0)
+        return false;
+    const QModelIndex nameIdx = model->index(index.row(), 1);
+    const QVariant rowData = nameIdx.data(Qt::UserRole + 1);
+    if (!rowData.canConvert<QVariantMap>())
+        return false;
+    return rowData.toMap().value(HIDE_ACTIONS).toBool();
+}
+}  // namespace
+
 #define MENU_CONTAINER_RUN QObject::tr("Run")
 #define MENU_CONTAINER_STOP QObject::tr("Stop")
 #define MENU_CONTAINER_RESTART QObject::tr("Restart")
