@@ -131,6 +131,9 @@ void ButtonDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
 
 bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index)
 {
+    if (rowActionsHidden(model, index))
+        return false;
+
     Q_UNUSED(model);
     Q_UNUSED(index);
     QMouseEvent *pEvent = static_cast<QMouseEvent *>(event);
