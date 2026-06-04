@@ -1347,6 +1347,96 @@ void ContainerListPage::hideEvent(QHideEvent *event)
     TablePage::hideEvent(event);
 }
 
+bool ContainerListPage::isContainerAppOnline(const QMap<QString, QVariant> &info)
+{
+    const qint64 nodeId = info.value(NODE_ID).toLongLong();
+    const QString containerId = info.value(CONTAINER_ID).toString();
+    return isListAppScriptGraphicRunning(nodeId, containerId);
+}
+
+bool ContainerListPage::findFirstAppOnlineContainer(const QList<QMap<QString, QVariant>> &rows, QString *nameOut)
+{
+    for (const auto &info : rows)
+    {
+        if (isContainerAppOnline(info))
+        {
+            if (nameOut)
+                *nameOut = info.value(CONTAINER_NAME).toString();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool ContainerListPage::findFirstAppOfflineContainer(const QList<QMap<QString, QVariant>> &rows, QString *nameOut)
+{
+    for (const auto &info : rows)
+    {
+        if (!isContainerAppOnline(info))
+        {
+            if (nameOut)
+                *nameOut = info.value(CONTAINER_NAME).toString();
+            return true;
+        }
+    }
+    return false;
+}
+
+void ContainerListPage::updateBatchOpButtonsFromSelection(bool hasRunningCtn)
+{
+    if (QPushButton *delBtn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_DELETE))
+        delBtn->setDisabled(hasRunningCtn);
+
+    const QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    if (rows.isEmpty())
+    {
+        if (QPushButton *btn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP))
+            btn->setEnabled(true);
+        if (m_actAppRun)
+            m_actAppRun->setEnabled(true);
+        if (m_actAppStop)
+            m_actAppStop->setEnabled(true);
+        if (m_actAppRestart)
+            m_actAppRestart->setEnabled(true);
+        return;
+    }
+
+    bool allRunning = true;
+    bool allOffline = true;
+    bool allAppOnline = true;
+    bool allAppOffline = true;
+    for (const auto &info : rows)
+    {
+        const bool isRunning = info.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_RUNNING);
+        const bool isAppOnline = isContainerAppOnline(info);
+        if (!isRunning)
+            allRunning = false;
+        if (isRunning)
+            allOffline = false;
+        if (!isAppOnline)
+            allAppOnline = false;
+        if (isAppOnline)
+            allAppOffline = false;
+    }
+
+    if (QPushButton *runBtn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_RUN))
+        runBtn->setEnabled(!allRunning);
+    if (QPushButton *stopBtn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_STOP))
+        stopBtn->setEnabled(!allOffline);
+    if (QPushButton *restartBtn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_RESTART))
+        restartBtn->setEnabled(!allOffline);
+
+    if (QPushButton *btn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP))
+        btn->setEnabled(!allOffline);
+
+    if (m_actAppRun)
+        m_actAppRun->setEnabled(!allAppOnline);
+    if (m_actAppStop)
+        m_actAppStop->setEnabled(!allAppOffline);
+    if (m_actAppRestart)
+        m_actAppRestart->setEnabled(!allAppOffline);
+}
+
 void ContainerListPage::getCheckedItemsId(QMap<int64_t, QStringList> &ids)
 {
     QList<QMap<QString, QVariant>> info = getCheckedItemInfo(1);
