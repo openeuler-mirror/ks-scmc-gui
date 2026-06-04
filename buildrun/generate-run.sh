@@ -66,7 +66,7 @@ EOF
 for KS_ARCH_NAME in ${KS_ALLOW_ARCH[@]}
 do
     echo "${KS_ARCH_NAME} 依赖包：" >> $readmefile
-    find $TMP_PATH/3.3-6/${KS_ARCH_NAME} -name *.rpm | while read line;do
+    find $TMP_PATH/${KS_ALLOW_OS[0]}/${KS_ARCH_NAME} -name *.rpm | while read line;do
         echo $(basename $line) >> $readmefile
     done
     echo "" >> $readmefile
