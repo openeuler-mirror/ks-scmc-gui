@@ -118,6 +118,9 @@ private:
     QMenu *m_moreMenu;
     QAction *m_createFromTemplateAct;
     QMap<int, QPushButton *> m_batchOpBtnMap;
+    QAction *m_actAppRun;
+    QAction *m_actAppStop;
+    QAction *m_actAppRestart;
     ContainerSetting *m_containerSetting;
     MonitorDialog *m_monitor;
     QTimer *m_timer;
