@@ -549,7 +549,14 @@ void ContainerListPage::onAppStop()
 
     if (killedCount > 0)
     {
-        KLOG_DEBUG() << "Stopped graphic session for " << killedCount << " container(s)."; 
+        KLOG_DEBUG() << "Stopped graphic session for " << killedCount << " container(s).";
+        bool hasRunningCtn = false;
+        for (const auto &info : rows)
+        {
+            if (info.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_RUNNING))
+                hasRunningCtn = true;
+        }
+        updateBatchOpButtonsFromSelection(hasRunningCtn);
     }
     else if (missingPidCount > 0 && manualCloseCount == 0)
     {
