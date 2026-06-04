@@ -1637,13 +1637,13 @@ void ContainerListPage::initButtons()
     QFont appMenuFont = appBatchMenu->font();
     appMenuFont.setPixelSize(12);
     appBatchMenu->setFont(appMenuFont);
-    QAction *actAppRun = appBatchMenu->addAction(tr("Run"));
-    QAction *actAppStop = appBatchMenu->addAction(tr("Stop"));
-    QAction *actAppRestart = appBatchMenu->addAction(tr("Restart"));
+    m_actAppRun = appBatchMenu->addAction(tr("Run"));
+    m_actAppStop = appBatchMenu->addAction(tr("Stop"));
+    m_actAppRestart = appBatchMenu->addAction(tr("Restart"));
     btnAppBatch->setMenu(appBatchMenu);
-    connect(actAppRun, &QAction::triggered, this, &ContainerListPage::onAppRun);
-    connect(actAppStop, &QAction::triggered, this, &ContainerListPage::onAppStop);
-    connect(actAppRestart, &QAction::triggered, this, &ContainerListPage::onAppRestart);
+    connect(m_actAppRun, &QAction::triggered, this, &ContainerListPage::onAppRun);
+    connect(m_actAppStop, &QAction::triggered, this, &ContainerListPage::onAppStop);
+    connect(m_actAppRestart, &QAction::triggered, this, &ContainerListPage::onAppRestart);
     m_batchOpBtnMap.insert(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP, btnAppBatch);
 
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_RUN], SIGNAL(clicked()), this, SLOT(onBtnRun()));
