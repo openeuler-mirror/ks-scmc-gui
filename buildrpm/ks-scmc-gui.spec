@@ -57,7 +57,7 @@ BuildRequires:  pkgconfig(klog-qt5)
 %if "%{kylin_version}" == "3.3"
 BuildRequires:  pkgconfig(kiranwidgets-qt5) >= 2.1.1
 %else
-BuildRequires:  kiranwidgets-qt5-devel == 2.1.1
+BuildRequires:  kiranwidgets-qt5-devel >= 2.1.1
 %endif
 
 %if 0%{?enable_set_palette}
