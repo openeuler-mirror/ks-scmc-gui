@@ -69,11 +69,42 @@ static QString withContainerTerminalTitle(const QString &cmd, const QString &nod
     return cmd;
 }
 
+bool findFirstRunningContainer(const QList<QMap<QString, QVariant>> &rows, QString *nameOut)
+{
+    for (const auto &info : rows)
+    {
+        if (info.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_RUNNING))
+        {
+            if (nameOut)
+                *nameOut = info.value(CONTAINER_NAME).toString();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool findFirstNonRunningContainer(const QList<QMap<QString, QVariant>> &rows, QString *nameOut)
+{
+    for (const auto &info : rows)
+    {
+        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
+        {
+            if (nameOut)
+                *nameOut = info.value(CONTAINER_NAME).toString();
+            return true;
+        }
+    }
+    return false;
+}
+
 }  // namespace
 
 ContainerListPage::ContainerListPage(QWidget *parent)
     : TablePage(parent),
       m_createFromTemplateAct(nullptr),
+      m_actAppRun(nullptr),
+      m_actAppStop(nullptr),
+      m_actAppRestart(nullptr),
       m_containerSetting(nullptr),
       m_monitor(nullptr),
       m_timer(nullptr)
