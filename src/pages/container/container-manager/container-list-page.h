@@ -7,6 +7,7 @@
 #ifndef CONTAINERLISTPAGE_H
 #define CONTAINERLISTPAGE_H
 
+#include <QAction>
 #include <QMap>
 #include <QMenu>
 #include <QStandardItemModel>
