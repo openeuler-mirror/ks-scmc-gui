@@ -1070,6 +1070,36 @@ Please wait until maintenance is completed, or deselect those containers and try
         <translation>容器“%1”处于维护中，无法运行。</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp"/>
+        <source>Container &quot;%1&quot; is already online.</source>
+        <translation>%1容器已是在线</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp"/>
+        <source>Container &quot;%1&quot; is already offline.</source>
+        <translation>%1容器已是离线状态</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp"/>
+        <source>Run graphic session failed!</source>
+        <translation>运行容器应用失败！</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp"/>
+        <source>Stop graphic session failed!</source>
+        <translation>停止容器应用失败！</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp"/>
+        <source>Restart graphic session failed!</source>
+        <translation>重启容器应用失败！</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp"/>
+        <source>Container application &quot;%1&quot; is already online.</source>
+        <translation>%1容器应用已是在线</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="468"/>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="489"/>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="510"/>
