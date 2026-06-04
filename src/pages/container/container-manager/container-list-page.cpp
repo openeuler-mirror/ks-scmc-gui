@@ -581,6 +581,17 @@ void ContainerListPage::onAppRestart()
         return;
     }
 
+    QString appOfflineName;
+    if (findFirstAppOfflineContainer(rows, &appOfflineName))
+    {
+        MessageDialog::message(tr("Restart Graphic Session"),
+                               tr("Restart graphic session failed!"),
+                               tr("Container \"%1\" is already offline.").arg(appOfflineName),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     const QString appScript = QStringLiteral("/app.sh");
     int restartedCount = 0;
     int startFailedCount = 0;
