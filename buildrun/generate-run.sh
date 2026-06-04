@@ -1,8 +1,16 @@
 #!/bin/bash
 export KS_PROJECK_NAME=$1
 export KS_PROJECK_VERSION=$2
-export KS_ALLOW_ARCH=("x86_64")
-export KS_ALLOW_OS=("3.3-6" "3.4-4")
+current_arch=$(uname -m)
+[[ "$current_arch" == "x86_64" || "$current_arch" == "amd64" ]] && current_arch="x86_64"
+[[ "$current_arch" == "aarch64" || "$current_arch" == "arm64" ]] && current_arch="aarch64"
+export KS_ALLOW_ARCH=($current_arch)
+# x86_64 支持 3.3 和 3.4，其他架构（aarch64）只支持 3.4
+if [[ "$current_arch" == "x86_64" ]]; then
+    export KS_ALLOW_OS=("3.3-6" "3.4-4")
+else
+    export KS_ALLOW_OS=("3.4-4")
+fi
 
 CURR_PATH=$(cd $(dirname $0); pwd -P)
 
