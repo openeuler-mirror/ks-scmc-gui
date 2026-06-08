@@ -16,6 +16,8 @@ RPM_URLS=(
 	# ks-license
 	"ks-license-client-2.7.9-8.ky3_3.x86_64.rpm"
 	"ks-license-gui-client-2.7.9-8.ky3_3.x86_64.rpm"
+	# container terminal (mate-terminal -e sshpass ...)
+	"sshpass-1.06-1.ky3.kb2.x86_64.rpm"
 )
 
 # shellcheck source=gui-deps-x86_64-rpm-common.sh
