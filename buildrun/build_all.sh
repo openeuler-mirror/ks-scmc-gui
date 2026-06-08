@@ -84,9 +84,14 @@ cd \$RPM_PATH
 
 # Skip RPMs whose NEVRA is already installed.
 filter_installed_rpms() {
-    local out="" pkg nevra
+    local out="" pkg nevra pkg_name
     for pkg in "\$@"; do
         [[ -f "\$pkg" ]] || continue
+        pkg_name=\$(rpm -qp --queryformat '%{NAME}\n' "\$pkg" 2>/dev/null | head -1)
+        if [[ "\$pkg_name" == "sshpass" ]] && rpm -q sshpass >/dev/null 2>&1; then
+            echo "软件包 sshpass 已安装 (\$(rpm -q sshpass))，跳过 bundled 安装。" >&2
+            continue
+        fi
         nevra=\$(rpm -qp --queryformat '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' "\$pkg" 2>/dev/null | head -1)
         if [[ -n "\$nevra" ]] && rpm -q "\$nevra" >/dev/null 2>&1; then
             echo "软件包 \$nevra 已安装，跳过安装。" >&2
