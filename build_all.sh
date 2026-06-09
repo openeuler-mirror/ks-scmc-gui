@@ -13,7 +13,7 @@ current_arch=$(uname -m)
 declare -a supported_arch=($current_arch)
 # x86_64 适配 3.3 和 3.4，其他架构（aarch64）只适配 3.4
 if [[ "$current_arch" == "x86_64" ]]; then
-    declare -a supported_os=(3.3-6 3.4-4)
+    declare -a supported_os=(3.3-6)
 else
     declare -a supported_os=(3.4-4)
 fi
