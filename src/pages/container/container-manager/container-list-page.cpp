@@ -716,6 +716,7 @@ void ContainerListPage::onBtnDelete()
 
 void ContainerListPage::onActCreate()
 {
+    getImageInfo();
     operateContainer(CONTAINER_SETTING_TYPE_CONTAINER_CREATE);
 }
 
