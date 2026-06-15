@@ -8,6 +8,7 @@
 #include <kiran-log/qt5-log-i.h>
 #include <QRadioButton>
 #include <QToolButton>
+#include <QSet>
 #include <QVBoxLayout>
 #include "common/security-widgets/security-list-item.h"
 SecurityListTab::SecurityListTab(ProtectionType type, QWidget *parent) : QWidget(parent),
