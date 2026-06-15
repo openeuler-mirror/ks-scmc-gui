@@ -53,8 +53,12 @@ void SecurityListTab::setSecurityListInfo(container::SecurityConfig *securityCfg
     case PROTECT_FILE_LIST:
     {
         if (!securityCfg->has_file_protection())
+        {
+            resetListWidget();
             return;
+        }
 
+        resetListWidget();
         auto fileProtect = securityCfg->file_protection();
         if (fileProtect.is_on())
             m_btnOpen->setChecked(true);
