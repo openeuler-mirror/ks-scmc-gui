@@ -186,6 +186,7 @@ bool SecurityListTab::getSecurityListInfo(container::SecurityConfig *securityCfg
         auto processProtect = securityCfg->mutable_proc_protection();
         processProtect->set_protection_type(security::EXEC_WHITELIST);
         processProtect->set_is_on(m_isEnable);
+        processProtect->clear_exe_list();
         for (int i = 0; i < m_listWidget->count(); ++i)
         {
             auto listItem = m_listWidget->item(i);
