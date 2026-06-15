@@ -33,6 +33,16 @@ SecurityListTab::~SecurityListTab()
     }
 }
 
+void SecurityListTab::resetListWidget()
+{
+    while (m_listWidget->count() > 0)
+    {
+        QListWidgetItem *delItem = m_listWidget->takeItem(0);
+        delete delItem;
+    }
+    createItem(0);
+}
+
 void SecurityListTab::setSecurityListInfo(container::SecurityConfig *securityCfg)
 {
     if (!securityCfg)
