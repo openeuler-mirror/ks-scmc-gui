@@ -269,6 +269,7 @@ void TablePage::setTips(QString text)
 void TablePage::clearText()
 {
     ui->label_tips->clear();
+    ui->label_tips->setStyleSheet("");
     ui->lineEdit_search->clear();
 }
 
