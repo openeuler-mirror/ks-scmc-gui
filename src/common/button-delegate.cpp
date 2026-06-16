@@ -23,6 +23,9 @@
 #define TEXT_TOP 22
 
 namespace {
+const QColor kActionBtnEnabledColor(46, 179, 255);
+const QColor kActionBtnDisabledColor(145, 145, 145);
+
 bool rowActionsHidden(const QAbstractItemModel *model, const QModelIndex &index)
 {
     if (!model || index.row() < 0)
