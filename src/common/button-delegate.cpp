@@ -277,6 +277,7 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
                 if (m_menu)
                 {
                     m_index = index;
+                    updateContainerMenuActions(model, index.row());
                     QPoint point(QCursor::pos().x() + 10, QCursor::pos().y());
                     m_menu->popup(point);
                 }
