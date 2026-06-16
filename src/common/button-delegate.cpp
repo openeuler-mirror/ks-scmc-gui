@@ -306,6 +306,28 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
     return QStyledItemDelegate::editorEvent(event, model, option, index);
 }
 
+void ButtonDelegate::updateContainerMenuActions(const QAbstractItemModel *model, int row)
+{
+    if (!m_actRun || !m_actStop || !m_actRestart)
+        return;
+
+    bool isRunning = false;
+    if (model && row >= 0)
+    {
+        const QModelIndex nameIdx = model->index(row, 1);
+        const QVariant rowData = nameIdx.data(Qt::UserRole + 1);
+        if (rowData.canConvert<QMap<QString, QVariant>>())
+        {
+            const QMap<QString, QVariant> infoMap = rowData.value<QMap<QString, QVariant>>();
+            isRunning = infoMap.value(CONTAINER_STATUS).toString() == QLatin1String("running");
+        }
+    }
+
+    m_actRun->setEnabled(!isRunning);
+    m_actStop->setEnabled(isRunning);
+    m_actRestart->setEnabled(isRunning);
+}
+
 void ButtonDelegate::onActTriggered(QAction *act)
 {
     if (act->text() == MENU_CONTAINER_RUN)
