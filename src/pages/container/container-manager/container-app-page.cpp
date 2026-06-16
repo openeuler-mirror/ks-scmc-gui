@@ -284,10 +284,20 @@ void ContainerAppPage::onStop(int row)
             }
             return;
         }
+
+        MessageDialog::showInformation(tr("The app(%1) is not running!").arg(appName),
+                                       QString(),
+                                       QStringLiteral(":/images/warning.svg"));
     }
     else
     {
-        // 非图形app直接运行
+        if (!appInfo.value(CONTAINER_APP_IS_RUNNING).toBool())
+        {
+            MessageDialog::showInformation(tr("The app(%1) is not running!").arg(appName),
+                                           QString(),
+                                           QStringLiteral(":/images/warning.svg"));
+            return;
+        }
         Container::getInstance().killAppEntry(m_objId, m_nodeId, m_containerId, appID);
     }
 }
