@@ -952,6 +952,10 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
     {
         emit sigUpdateAPproveTipSums();
         setTableDefaultContent("-");
+        if (!getSearchKey().isEmpty())
+        {
+            search();
+        }
         return;
     }
 
