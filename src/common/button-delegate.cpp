@@ -141,18 +141,10 @@ void ButtonDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
         QFont font;
         font.setPixelSize(14);
         painter->setFont(font);
-        if (i.value().second == tr("Pass") ||
-            i.value().second == tr("Resume") ||
-            i.value().second == tr("Update") ||
-            i.value().second == tr("Remove") ||
-            i.value().second == tr("Readed") ||
-            i.value().second == tr("Export") ||
-            i.value().second == tr("Run") ||
-            i.value().second == tr("Stop") ||
-            i.value().second == tr("Edit") ||
-            i.value().second == tr("Delete"))
+        if (isTextActionButton(i.value().second))
         {
-            painter->setPen(QColor(46, 179, 255));
+            const bool disabled = isAppRunStopActionDisabled(i.key(), isRunning);
+            painter->setPen(disabled ? kActionBtnDisabledColor : kActionBtnEnabledColor);
             QApplication::style()->drawItemText(painter, btnTextRect, Qt::AlignHCenter | Qt::AlignVCenter, viewOption.palette, true, i.value().first);
         }
         else if (i.value().second == tr("Refuse") ||
