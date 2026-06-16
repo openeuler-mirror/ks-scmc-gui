@@ -107,6 +107,8 @@ private:
     void deleteItem(QString itemText, int row);
     void updateRemovableItem(QString itemText);
     void setNodeNetworkList(int nodeId);
+    bool shouldRefreshImageOnNodeChange() const;
+    void refreshImageListForCurrentNode();
 
     /** 创建/从模板创建/编辑容器时校验静态 IPv4 与 ARP 冲突 */
     bool validateNetworkStaticIpAndArp();
