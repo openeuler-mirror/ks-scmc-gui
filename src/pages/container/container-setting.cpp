@@ -187,9 +187,14 @@ void ContainerSetting::getTemplateInspect(int templateID)
 
 bool ContainerSetting::eventFilter(QObject *obj, QEvent *ev)
 {
-    QMouseEvent *mouseEvent = static_cast<QMouseEvent *>(ev);
-    if (obj == ui->btn_tab_add && mouseEvent->type() == QEvent::MouseButtonPress)
+    if (obj == ui->cb_image && ev->type() == QEvent::MouseButtonPress)
     {
+        refreshImageListForCurrentNode();
+    }
+
+    if (obj == ui->btn_tab_add && ev->type() == QEvent::MouseButtonPress)
+    {
+        auto mouseEvent = static_cast<QMouseEvent *>(ev);
         int x = ui->btn_tab_add->width() / 2 - m_addMenu->sizeHint().width() / 2;
         int y = ui->btn_tab_add->height() + 2;
         QPoint menuPos(x, y);
