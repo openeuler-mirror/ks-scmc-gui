@@ -372,6 +372,14 @@ void TablePage::setSeachPageNone()
         m_headerView->setCheckable(false);
 }
 
+void TablePage::setSearchPageSuccess()
+{
+    ui->label_tips->setStyleSheet("");
+    ui->label_tips->setText(tr("Search successful"));
+    if (m_isHeadCheckable)
+        m_headerView->setCheckable(true);
+}
+
 void TablePage::hideSearchLine()
 {
     ui->lineEdit_search->setVisible(false);
