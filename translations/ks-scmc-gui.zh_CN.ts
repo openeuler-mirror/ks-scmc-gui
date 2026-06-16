@@ -5239,6 +5239,11 @@ Instruction</source>
         <source>No search results were found!</source>
         <translation>未搜索到结果！</translation>
     </message>
+    <message>
+        <location filename="../src/pages/table-page.cpp" line="379"/>
+        <source>Search successful</source>
+        <translation>搜索成功</translation>
+    </message>
 </context>
 <context>
     <name>TemplateImportDialog</name>
