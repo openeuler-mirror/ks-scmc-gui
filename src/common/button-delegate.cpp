@@ -130,6 +130,7 @@ void ButtonDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
     QStyleOptionViewItem viewOption(option);
     initStyleOption(&viewOption, index);
 
+    const bool isRunning = rowContainerAppRunning(index.model(), index.row());
     QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>::const_iterator i = m_btnInfo.constBegin();
     while (i != m_btnInfo.constEnd())
     {
