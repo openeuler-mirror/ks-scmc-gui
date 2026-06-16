@@ -132,7 +132,7 @@ private slots:
     void onAddItem(QAction *action);
     void onDelItem();
     void onConfirm();
-    void onNodeSelectedChanged(const QString &newStr);
+    void onNodeSelectedChanged(int index);
     void onTempSelectedChanged(QString newStr);
     void updateSecurityPages(int level);
 
