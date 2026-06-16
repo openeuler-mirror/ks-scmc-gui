@@ -36,6 +36,44 @@ bool rowActionsHidden(const QAbstractItemModel *model, const QModelIndex &index)
         return false;
     return rowData.toMap().value(HIDE_ACTIONS).toBool();
 }
+
+bool rowContainerAppRunning(const QAbstractItemModel *model, int row)
+{
+    if (!model || row < 0)
+        return false;
+    const QModelIndex nameIdx = model->index(row, 1);
+    const QVariant rowData = nameIdx.data(Qt::UserRole + 1);
+    if (!rowData.canConvert<QVariantMap>())
+        return false;
+    return rowData.toMap().value(CONTAINER_APP_IS_RUNNING).toBool();
+}
+
+bool isAppRunStopActionDisabled(ACTION_BUTTON_TYPE type, bool isRunning)
+{
+    switch (type)
+    {
+    case ACTION_BUTTON_TYPE_APP_RUN:
+        return isRunning;
+    case ACTION_BUTTON_TYPE_APP_STOP:
+        return !isRunning;
+    default:
+        return false;
+    }
+}
+
+bool isTextActionButton(const QString &actionKey)
+{
+    return actionKey == QObject::tr("Pass") ||
+           actionKey == QObject::tr("Resume") ||
+           actionKey == QObject::tr("Update") ||
+           actionKey == QObject::tr("Remove") ||
+           actionKey == QObject::tr("Readed") ||
+           actionKey == QObject::tr("Export") ||
+           actionKey == QObject::tr("Run") ||
+           actionKey == QObject::tr("Stop") ||
+           actionKey == QObject::tr("Edit") ||
+           actionKey == QObject::tr("Delete");
+}
 }  // namespace
 
 #define MENU_CONTAINER_RUN QObject::tr("Run")
