@@ -315,8 +315,10 @@ void ContainerSetting::initUI()
     connect(ui->listWidget_security_config, &QListWidget::itemClicked, this, &ContainerSetting::onItemClicked);
     connect(ui->btn_confirm, &QToolButton::clicked, this, &ContainerSetting::onConfirm);
     connect(ui->btn_cancel, &QToolButton::clicked, this, &ContainerSetting::close);
-    connect(ui->cb_node, &QComboBox::currentTextChanged, this, &ContainerSetting::onNodeSelectedChanged);
+    connect(ui->cb_node, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &ContainerSetting::onNodeSelectedChanged);
     connect(ui->cb_template, QOverload<const QString &>::of(&QComboBox::activated), this, &ContainerSetting::onTempSelectedChanged);
+    ui->cb_image->installEventFilter(this);
 }
 
 void ContainerSetting::initSummaryUI()
