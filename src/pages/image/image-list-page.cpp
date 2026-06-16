@@ -938,6 +938,10 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
         {
             setTips(tr("Response timeout!"));
         }
+        if (!getSearchKey().isEmpty())
+        {
+            search();
+        }
         return;
     }
 
