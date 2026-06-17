@@ -43,6 +43,10 @@ dobuild() {
 					pushd "$deps_dir"
 					bash $SHELL_FOLDER/buildrun/gui-deps344-x86_64-rpm.sh
 					popd
+				elif [[ "$os" == "3.4-4" && "$arch" == "aarch64" ]]; then
+					pushd "$deps_dir"
+					bash $SHELL_FOLDER/buildrun/gui-deps344-aarch64-rpm.sh
+					popd
 				fi
 			fi
 		done
