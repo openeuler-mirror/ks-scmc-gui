@@ -69,6 +69,22 @@ QList<NetworkAccessList::NetworkAccessInfo> NetworkAccessList::getNeteworkInfos(
     return infos;
 }
 
+bool NetworkAccessList::hasEmptyOrInvalidAccessIp() const
+{
+    int row = 0;
+    while (row < m_listWidget->count())
+    {
+        auto listItem = m_listWidget->item(row);
+        auto item = qobject_cast<NetworkAccessItem*>(m_listWidget->itemWidget(listItem));
+        if (item && item->hasEmptyOrInvalidMask())
+        {
+            return true;
+        }
+        row++;
+    }
+    return false;
+}
+
 void NetworkAccessList::clearItems()
 {
     int count = m_listWidget->count();
