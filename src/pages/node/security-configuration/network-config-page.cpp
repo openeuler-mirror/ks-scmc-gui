@@ -278,6 +278,16 @@ void NetworkConfigPage::getDefaultPorts()
 
 void NetworkConfigPage::saveNetworkRules()
 {
+    if (m_accessCtrlEnabled && m_accessList->hasEmptyOrInvalidAccessIp())
+    {
+        MessageDialog::message(tr("Update Node Network Rules"),
+                               tr("Input error"),
+                               tr("Invalid address exists in the network address of network access control."),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     // 保存网络访问控制信息
     node::UpdateNetworkRuleRequest req;
     req.set_node_id(m_nodeID);
