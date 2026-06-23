@@ -81,7 +81,8 @@ void LogListView::initTable()
             tr("Object"),
             tr("Operation"),
             tr("Operation User"),
-            tr("Operation Result")};
+            tr("Operation Result"),
+            tr("Operation Details")};
     }
 
     setHeaderSections(tableHHeaderDate);
