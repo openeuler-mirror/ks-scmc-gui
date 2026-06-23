@@ -33,6 +33,7 @@ public:
 
     void clearItems();
     void setItemsEnable(bool enable);
+    bool hasEmptyOrInvalidAccessIp() const;
 
 private:
     void initUI();
