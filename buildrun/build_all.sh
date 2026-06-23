@@ -115,19 +115,37 @@ install_preflight_rpms() {
         else
             rpm -Uvh \$rpms
         fi
+        if [[ \$? -ne 0 ]]; then
+            echo "[ERROR] 预装 RPM 失败: \$rpms" >&2
+            return 1
+        fi
     fi
     rm -rf "\$@"
+    return 0
 }
 
-install_preflight_rpms 0 kiran-log*
-install_preflight_rpms 1 ks-license*
+if [[ "\${OS_DIR}" == "3.4-4" && "\${ARCH_TYPE}" == "aarch64" ]]; then
+    # ARM344：系统常带 kiran 2.1（libklog.so.1），须先强制升级 kiran-log 2.4（libklog.so.2）
+    install_preflight_rpms 1 kiran-log* || exit 1
+    if ! rpm -q kiran-log-gtk3 kiran-log-qt5 >/dev/null 2>&1; then
+        echo "[ERROR] kiran-log-gtk3 / kiran-log-qt5 未就绪，无法升级 kiran 2.4 组件" >&2
+        exit 1
+    fi
+else
+    install_preflight_rpms 0 kiran-log* || exit 1
+fi
+install_preflight_rpms 1 ks-license* || exit 1
 
 deppgs=\$(ls | grep -v '^$g_software_name')
 kspkgs=\$(ls | grep -E "^$g_software_name")
 if [[ ! \$deppgs == "" ]];then
     deppgs=\$(filter_installed_rpms \$deppgs)
     if [[ -n "\$deppgs" ]]; then
-        yum localinstall \$deppgs -y --nogpgcheck --disablerepo=*
+        if [[ "\${OS_DIR}" == "3.4-4" && "\${ARCH_TYPE}" == "aarch64" ]]; then
+            yum localinstall \$deppgs -y --nogpgcheck --disablerepo=* --allowerasing
+        else
+            yum localinstall \$deppgs -y --nogpgcheck --disablerepo=*
+        fi
         if [[ \$? -ne 0 ]];then
             echo "please make sure the repo is valid or remove all invalid repo"
             exit 1
