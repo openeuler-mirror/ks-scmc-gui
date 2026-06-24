@@ -144,9 +144,10 @@ void ContainerSetting::setNodeInfos(QMap<int, NodeInfo *> nodeInfoMap)
     }
     ui->cb_node->blockSignals(false);
 
-    if (shouldRefreshImageOnNodeChange())
+    // 首次打开时 currentIndexChanged 不会触发，需主动初始化 CPU/内存/网络/IPC
+    if (ui->cb_node->count() > 0)
     {
-        refreshImageListForCurrentNode();
+        onNodeSelectedChanged(ui->cb_node->currentIndex());
     }
 }
 
