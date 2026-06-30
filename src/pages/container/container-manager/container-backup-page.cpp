@@ -443,12 +443,13 @@ void ContainerBackupPage::initTable()
         QString(tr("Backup size")),
         QString(tr("Description")),
         QString(tr("Quick Actions"))};
-    setHeaderSections(tableHHeaderDate);
+    // 4 个文本快捷操作（恢复/更新/导出/移除），末列需宽于默认 200px
+    setHeaderSections(tableHHeaderDate, 150, 280, 16);
 
-    setTableActions(tableHHeaderDate.size() - 1, QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>{{ACTION_BUTTON_TYPE_BACKUP_RESUME, QPair<QString, QString>{tr("Resume"), tr("Resume")}},
-                                                                                                   {ACTION_BUTTON_TYPE_BACKUP_UPDATE, QPair<QString, QString>{tr("Update"), tr("Update")}},
-                                                                                                   {ACTION_BUTTON_TYPE_BACKUP_EXPORT, QPair<QString, QString>{tr("Export"), tr("Export")}},
-                                                                                                   {ACTION_BUTTON_TYPE_BACKUP_REMOVE, QPair<QString, QString>{tr("Remove"), tr("Remove")}}});
+    setTableActions(tableHHeaderDate.size() - 1, QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>{{ACTION_BUTTON_TYPE_BACKUP_RESUME, QPair<QString, QString>{tr("Resume"), QStringLiteral("Resume")}},
+                                                                                                   {ACTION_BUTTON_TYPE_BACKUP_UPDATE, QPair<QString, QString>{tr("Update"), QStringLiteral("Update")}},
+                                                                                                   {ACTION_BUTTON_TYPE_BACKUP_EXPORT, QPair<QString, QString>{tr("Export"), QStringLiteral("Export")}},
+                                                                                                   {ACTION_BUTTON_TYPE_BACKUP_REMOVE, QPair<QString, QString>{tr("Remove"), QStringLiteral("Remove")}}});
 
     setTableDefaultContent("-");
     setHeaderCheckable(false);
