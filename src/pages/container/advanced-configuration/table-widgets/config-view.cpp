@@ -234,12 +234,31 @@ void ConfigDelegate::sendSaveSlot(ConfigOperateWidget *pCurWidget)
         return;
     }
 
+    if (QTableView *tableView = tableViewFromWidget(pCurWidget))
+    {
+        if (QAbstractItemModel *model = tableView->model())
+        {
+            if (m_pEditFirst.size() > row)
+                model->setData(model->index(row, FIRST_COLUMN_HEADER), m_pEditFirst[row]->text(), Qt::EditRole);
+            if (m_pEditSecond.size() > row)
+                model->setData(model->index(row, SECOND_COLUMN_HEADER), m_pEditSecond[row]->text(), Qt::EditRole);
+            if (m_pComboBoxMode.size() > row)
+                model->setData(model->index(row, THIRD_COLUMN_HEADER), m_pComboBoxMode[row]->currentIndex(), Qt::EditRole);
+        }
+    }
+
     pCurWidget->setPage(1);
     if (m_pEditFirst.size() > row)
+    {
+        syncLineEditToolTip(m_pEditFirst[row].data());
         m_pEditFirst[row]->setDisabled(true);
+    }
     if (m_pEditSecond.size() > row)
+    {
+        syncLineEditToolTip(m_pEditSecond[row].data());
         m_pEditSecond[row]->setDisabled(true);
-    if (m_pEditSecond.size() > row)
+    }
+    if (m_pComboBoxMode.size() > row)
         m_pComboBoxMode[row]->setDisabled(true);
 
     if (m_listPage.size() <= row)
