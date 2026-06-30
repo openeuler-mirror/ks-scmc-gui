@@ -61,18 +61,41 @@ bool isAppRunStopActionDisabled(ACTION_BUTTON_TYPE type, bool isRunning)
     }
 }
 
-bool isTextActionButton(const QString &actionKey)
+bool isIconActionPath(const QString &actionKey)
 {
-    return actionKey == QObject::tr("Pass") ||
-           actionKey == QObject::tr("Resume") ||
-           actionKey == QObject::tr("Update") ||
-           actionKey == QObject::tr("Remove") ||
-           actionKey == QObject::tr("Readed") ||
-           actionKey == QObject::tr("Export") ||
-           actionKey == QObject::tr("Run") ||
-           actionKey == QObject::tr("Stop") ||
-           actionKey == QObject::tr("Edit") ||
-           actionKey == QObject::tr("Delete");
+    return actionKey.startsWith(QLatin1String(":/"));
+}
+
+bool isTextActionButton(ACTION_BUTTON_TYPE type, const QString &actionKey)
+{
+    if (isIconActionPath(actionKey))
+        return false;
+
+    switch (type)
+    {
+    case ACTION_BUTTON_TYPE_IMAGE_PASS:
+    case ACTION_BUTTON_TYPE_IMAGE_REFUSE:
+    case ACTION_BUTTON_TYPE_BACKUP_RESUME:
+    case ACTION_BUTTON_TYPE_BACKUP_UPDATE:
+    case ACTION_BUTTON_TYPE_BACKUP_EXPORT:
+    case ACTION_BUTTON_TYPE_BACKUP_REMOVE:
+    case ACTION_BUTTON_TYPE_WARN_READ:
+    case ACTION_BUTTON_TYPE_WARN_IGNORE:
+    case ACTION_BUTTON_TYPE_APP_RUN:
+    case ACTION_BUTTON_TYPE_APP_STOP:
+    case ACTION_BUTTON_TYPE_EDIT:
+    case ACTION_BUTTON_TYPE_DELETE:
+    case ACTION_BUTTON_TYPE_USER_EDIT:
+    case ACTION_BUTTON_TYPE_USER_DELETE:
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool isDangerTextActionButton(ACTION_BUTTON_TYPE type)
+{
+    return type == ACTION_BUTTON_TYPE_IMAGE_REFUSE || type == ACTION_BUTTON_TYPE_WARN_IGNORE;
 }
 }  // namespace
 
