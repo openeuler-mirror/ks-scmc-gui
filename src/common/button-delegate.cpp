@@ -164,16 +164,11 @@ void ButtonDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
         QFont font;
         font.setPixelSize(14);
         painter->setFont(font);
-        if (isTextActionButton(i.value().second))
+        if (isTextActionButton(i.key(), i.value().second))
         {
             const bool disabled = isAppRunStopActionDisabled(i.key(), isRunning);
-            painter->setPen(disabled ? kActionBtnDisabledColor : kActionBtnEnabledColor);
-            QApplication::style()->drawItemText(painter, btnTextRect, Qt::AlignHCenter | Qt::AlignVCenter, viewOption.palette, true, i.value().first);
-        }
-        else if (i.value().second == tr("Refuse") ||
-                 i.value().second == tr("Ignore"))
-        {
-            painter->setPen(QColor(211, 0, 0));
+            painter->setPen(disabled ? kActionBtnDisabledColor
+                                     : (isDangerTextActionButton(i.key()) ? QColor(211, 0, 0) : kActionBtnEnabledColor));
             QApplication::style()->drawItemText(painter, btnTextRect, Qt::AlignHCenter | Qt::AlignVCenter, viewOption.palette, true, i.value().first);
         }
         else
