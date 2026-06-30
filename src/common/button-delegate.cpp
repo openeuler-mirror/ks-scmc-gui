@@ -17,7 +17,7 @@
 #define BUTTON_SPACE 12
 #define BUTTON_TOP 22
 
-#define TEXT_WIDTH 28
+#define TEXT_WIDTH 32
 #define TEXT_HEIGHT 16
 #define TEXT_SPACE 8
 #define TEXT_TOP 22
