@@ -37,11 +37,14 @@ public:
 protected:
     void paintEvent(QPaintEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void initUI();
     void initActivation();
     bool inspectLoginParam();
+    void saveRecentUsername(const QString &username);
+    void loadRecentUsernames();
 
 private slots:
     void onMenuTrigger(QAction *act);
