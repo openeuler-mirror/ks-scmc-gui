@@ -1411,11 +1411,6 @@ The first characters must be letter or digit</source>
         <translation>该操作不可恢复，确定要继续操作？</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="1118"/>
-        <source>Invalid address exists in the network address of network access control.</source>
-        <translation>网络访问控制访问状态开启且存在无效的网络地址。</translation>
-    </message>
-    <message>
         <location filename="../src/pages/container/container-setting.cpp" line="1179"/>
         <source>Create container failed!</source>
         <translation>创建容器失败！</translation>
@@ -3235,6 +3230,11 @@ Instruction</source>
         <location filename="../src/pages/node/security-configuration/network-config-page.cpp" line="295"/>
         <source>Failed to update node network rules</source>
         <translation>更新节点网络访问控制失败</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/node/security-configuration/network-config-page.cpp" line="291"/> 
+        <source>Please input a valid network address</source>
+        <translation>请填写有效的ip地址</translation>
     </message>
     <message>
         <location filename="../src/pages/node/security-configuration/network-config-page.cpp" line="78"/>

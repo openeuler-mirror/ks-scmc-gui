@@ -26,7 +26,6 @@ public:
 
     void enforceNetworkAccessOpen(bool mustOpen);
     void closeNetworkAccess(bool isClose);
-    bool checkAccessIpValid() const;
 
 private slots:
     NetworkAccessItem *createItem(int index = -1);

@@ -530,7 +530,6 @@ message BlockStat {
 message DiskStat {
     double used  = 1;
     double limit = 2;
-    double total = 3;
 }
 
 message NetworkStats {
