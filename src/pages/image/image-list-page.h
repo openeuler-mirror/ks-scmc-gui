@@ -89,6 +89,7 @@ private:
     QTimer *m_timer;
     bool m_listRequestInFlight = false;
     bool m_preserveCheckStateOnNextResult = false;
+    bool m_showAuditOperationColumn = true;
 };
 
 #endif  // IMAGELISTPAGE_H
