@@ -231,12 +231,19 @@ void NetworkListPage::getRemoveResult(const QString objId, const QPair<grpc::Sta
 
     if (reply.first.ok())
     {
-        NotificationManager::sendNotify(tr("Remove virt interface successful!"), "");
         updateInfo();
+        MessageDialog::message(tr("Delete virt interface"),
+                               tr("Operation succeeded!"),
+                               tr("Remove virt interface successful!"),
+                               ":/images/success.svg",
+                               MessageDialog::StandardButton::Ok);
     }
     else
-        NotificationManager::sendNotify(tr("Remove virt interface failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::message(tr("Delete virt interface"),
+                               tr("Remove virt interface failed!"),
+                               reply.first.error_message().data(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
 }
 
 void NetworkListPage::getUpdateResult(const QString objId, const QPair<grpc::Status, network::UpdateNicReply> &reply)
