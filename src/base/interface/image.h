@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file          src/base/interface/image.h
  * @brief
  * @author        yuanxing <yuanxing@kylinsec.com>
