@@ -49,14 +49,14 @@ void Image::listDBImage(const QString objId)
     RPC_ASYNC(image::ListDBReply, _listDBImage, listDBImageFinished, objId, req);
 }
 
-void Image::uploadImage(const QString objId, image::UploadRequest &req, const QString &imageFile, const QString &signFile)
+void Image::uploadImage(const QString objId, image::UploadRequest &req, const QString &imageFile)
 {
-    RPC_ASYNC(image::UploadReply, _uploadImage, uploadFinished, objId, req, imageFile, signFile);
+    RPC_ASYNC(image::UploadReply, _uploadImage, uploadFinished, objId, req, imageFile);
 }
 
-void Image::updateImage(const QString objId, image::UpdateRequest &req, const QString &imageFile, const QString &signFile)
+void Image::updateImage(const QString objId, image::UpdateRequest &req, const QString &imageFile)
 {
-    RPC_ASYNC(image::UpdateReply, _updateImage, updateFinished, objId, req, imageFile, signFile);
+    RPC_ASYNC(image::UpdateReply, _updateImage, updateFinished, objId, req, imageFile);
 }
 
 void Image::downloadImage(const QString objId, const int64_t &image_id, const QString &name, const QString &version, const QString &savePath)
