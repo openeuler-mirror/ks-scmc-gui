@@ -3429,8 +3429,8 @@ Instruction</source>
     </message>
     <message>
         <location filename="../src/pages/node/network/network-list-page.cpp" line="304"/>
-        <source>Please input 1 to 50 characters</source>
-        <translation>请输入1 - 50个字符</translation>
+        <source>Please input 1-4 alphanumeric characters</source>
+        <translation>请输入1-4个字母或数字字符</translation>
     </message>
     <message>
         <location filename="../src/pages/node/network/network-list-page.cpp" line="311"/>
