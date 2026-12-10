@@ -253,12 +253,19 @@ void NetworkListPage::getUpdateResult(const QString objId, const QPair<grpc::Sta
 
     if (reply.first.ok())
     {
-        NotificationManager::sendNotify(tr("Update virt interface successful!"), "");
         updateInfo();
+        MessageDialog::message(tr("Edit virt interface"),
+                               tr("Operation succeeded!"),
+                               tr("Update virt interface successful!"),
+                               ":/images/success.svg",
+                               MessageDialog::StandardButton::Ok);
     }
     else
-        NotificationManager::sendNotify(tr("Update virt interface failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::message(tr("Edit virt interface"),
+                               tr("Update virt interface failed!"),
+                               reply.first.error_message().data(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
 }
 
 void NetworkListPage::initButtons()
