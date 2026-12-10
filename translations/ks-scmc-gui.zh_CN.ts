@@ -1411,6 +1411,11 @@ The first characters must be letter or digit</source>
         <translation>该操作不可恢复，确定要继续操作？</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1118"/>
+        <source>Invalid address exists in the network address of network access control.</source>
+        <translation>网络访问控制访问状态开启且存在无效的网络地址。</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-setting.cpp" line="1179"/>
         <source>Create container failed!</source>
         <translation>创建容器失败！</translation>
