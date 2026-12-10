@@ -761,6 +761,8 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
 
 void ContainerSetting::createContainer()
 {
+    ui->btn_confirm->setEnabled(false);
+
     container::CreateRequest request;
     request.set_node_id(ui->cb_node->currentData().toInt());
     auto cntrCfg = request.mutable_configs();
