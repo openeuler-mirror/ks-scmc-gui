@@ -181,7 +181,7 @@ void LoginDialog::initUI()
     m_comboUsername->lineEdit()->setPlaceholderText(tr("Please input user name"));
     m_comboUsername->lineEdit()->setTextMargins(32, 0, 24, 0);
     m_comboUsername->lineEdit()->setStyleSheet(
-        "color:#ffffff; background-color:transparent; font-size:12px;");
+        "color:#ffffff; border:none; background-color:transparent; font-size:12px;");
     m_comboUsername->lineEdit()->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);    
     m_comboUsername->view()->setStyleSheet(
         "QAbstractItemView { background:#222222; color:#ffffff; border:1px solid #393939; border-radius:4px; padding:0; }"
