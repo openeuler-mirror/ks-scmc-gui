@@ -883,7 +883,7 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
     for (const auto* imagePtr : imageList)
     {
         const auto& image = *imagePtr;
-        if (image.approval_status() == 0)
+        if (image.approval_status() == 0 && (!is_init_audit_btn || image.verify_status() == 2))
             count++;
         QMap<QString, QVariant> infoMap;
         qint64 imageId = image.id();
