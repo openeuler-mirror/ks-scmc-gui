@@ -1391,6 +1391,11 @@ The first characters must be letter or digit</source>
         <translation>CPU数据</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="829"/>
+        <source>Disk Data</source>
+        <translation>磁盘数据</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-setting.cpp" line="1054"/>
         <source>Delete Network card</source>
         <translation>删除网卡</translation>
