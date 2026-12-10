@@ -190,7 +190,12 @@ void LogListView::getLogList(LogListPageType type, int page_on)
         std::string query = m_searchKey.toStdString();
         request.mutable_filter()->set_query(query);
 
-        std::string property = "target";
+        // 用户日志：后端字段为 username；其他日志：后端字段为 target
+        std::string property;
+        if (m_type == USERS_LOGS)
+            property = "username";
+        else
+            property = "target";
         request.mutable_filter()->set_property(property);
     }
 
