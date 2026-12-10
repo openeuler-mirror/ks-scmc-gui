@@ -92,16 +92,17 @@ bool EnvsConfTab::getEnvInfo(container::UpdateRequest *req, QString &errMsg)
 {
     if (req)
     {
-        //auto env = req->mutable_envs();
         auto envs = req->mutable_envs();
         envs->Clear();
         auto itemList = m_configTable->getAllData();
-        for (auto item : itemList)
+
+        // 先构建环境变量映射表，用于展开变量引用
+        QMap<QString, QString> envMap;
+        for (int i = 0; i < itemList.size(); ++i)
         {
+            auto item = itemList[i];
             auto key = item->m_firstColVal;
             auto value = item->m_secondColVal;
-            KLOG_DEBUG() << "Env key:" << key
-                         << "Env value:" << value;
 
             if (key.isEmpty())
             {
