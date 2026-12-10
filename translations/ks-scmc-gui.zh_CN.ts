@@ -3232,6 +3232,11 @@ Instruction</source>
         <translation>更新节点网络访问控制失败</translation>
     </message>
     <message>
+        <location filename="../src/pages/node/security-configuration/network-config-page.cpp" line="291"/> 
+        <source>Please input a valid network address</source>
+        <translation>请填写有效的ip地址</translation>
+    </message>
+    <message>
         <location filename="../src/pages/node/security-configuration/network-config-page.cpp" line="78"/>
         <source>Failed to get node network rules</source>
         <translation>获取节点网络访问控制失败</translation>
