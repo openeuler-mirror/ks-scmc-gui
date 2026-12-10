@@ -71,6 +71,8 @@ private:
     QMutex m_sessionMutex;
     bool m_isLogin;
     bool m_isSessionExpired;
+    QComboBox *m_comboUsername;
+    QLabel *m_userIcon;
 };
 
 #endif  // LOGIN_DIALOG_H
