@@ -42,8 +42,8 @@ public:
     void listImage(const QString objId, const int64_t);
     void listImage(const QString objId);
     void listDBImage(const QString objId);
-    void uploadImage(const QString objId, image::UploadRequest &req, const QString &imageFile, const QString &signFile);
-    void updateImage(const QString objId, image::UpdateRequest &req, const QString &imageFile, const QString &signFile);
+    void uploadImage(const QString objId, image::UploadRequest &req, const QString &imageFile);
+    void updateImage(const QString objId, image::UpdateRequest &req, const QString &imageFile);
     void downloadImage(const QString objId, const int64_t &image_id, const QString &name, const QString &version, const QString &savePath);
     void checkImage(const QString objId, const int64_t image_id, const bool approve, const std::string &reject_reason);
     void removeImage(const QString objId, const std::vector<int64_t> &image_ids);
