@@ -114,10 +114,36 @@ bool EnvsConfTab::getEnvInfo(container::UpdateRequest *req, QString &errMsg)
                 else
                     continue;
             }
-  
+
+            // 展开环境变量值
+            QString expandedValue = value;
+            QRegExp envVarRegex("\\$([a-zA-Z_][a-zA-Z0-9_]*)");
+            int pos = 0;
+            while ((pos = envVarRegex.indexIn(expandedValue, pos)) != -1)
+            {
+                QString varName = envVarRegex.cap(1);
+                if (envMap.contains(varName))
+                {
+                    QString varValue = envMap[varName];
+                    expandedValue.replace(pos, envVarRegex.matchedLength(), varValue);
+                    pos += varValue.length();
+                }
+                else
+                {
+                    pos += envVarRegex.matchedLength();
+                }
+            }
+
+            // 将展开后的值添加到映射表中
+            envMap[key] = expandedValue;
+
+            KLOG_DEBUG() << "Env key:" << key
+                         << "Env value:" << value
+                         << "Expanded value:" << expandedValue;
+
             auto *envVar = envs->Add();
             envVar->set_key(key.toStdString());
-            envVar->set_value(value.toStdString());
+            envVar->set_value(expandedValue.toStdString());
         }
         return true;
     }
