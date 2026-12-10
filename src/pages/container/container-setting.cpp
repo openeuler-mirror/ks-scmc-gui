@@ -1598,6 +1598,12 @@ void ContainerSetting::getUpdateTemplateFinishedResult(QString objId, const QPai
     {
         emit sigUpdateTemplate();
         close();
+
+        MessageDialog::message(tr("Update template"),
+                               tr("Operation succeeded!"),
+                               tr("Update template succeeded!"),
+                               ":/images/success.svg",
+                               MessageDialog::StandardButton::Ok);
     }
     else
     {
