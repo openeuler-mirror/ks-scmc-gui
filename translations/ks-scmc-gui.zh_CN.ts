@@ -1416,9 +1416,26 @@ The first characters must be letter or digit</source>
         <translation>错误: </translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1196"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1402"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1603"/>
+        <source>Operation succeeded!</source>
+        <translation>操作成功！</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-setting.cpp" line="1197"/>
-        <source>Get container infomation failed!</source>
-        <translation>获取容器信息失败！</translation>
+        <source>Update container success!</source>
+        <translation>编辑容器成功！</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1403"/>
+        <source>Create container succeeded!</source>
+        <translation>创建容器成功！</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1604"/>
+        <source>Update template succeeded!</source>
+        <translation>更新模板成功！</translation>
     </message>
     <message>
         <location filename="../src/pages/container/container-setting.cpp" line="1222"/>
