@@ -52,13 +52,7 @@ void WarningListView::initTable()
     tableHHeaderDate.append(QList<QString>() << tr("Current Node")
                                              << tr("Warning Status")
                                              << tr("Warning Content")
-                                             << tr("Upadate Times")
-                                             << tr("Operation"));
-
-    setTableActions(tableHHeaderDate.size() - 1, QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>{{
-                                                     ACTION_BUTTON_TYPE_WARN_READ, QPair<QString, QString>{tr("Readed"), tr("Readed")} /*},
-                                                                                                   {ACTION_BUTTON_TYPE_WARN_IGNORE, QPair<QString, QString>{tr("Ignore"), tr("Ignore")}*/
-                                                 }});
+                                             << tr("Upadate Times"));
     setHeaderSections(tableHHeaderDate);
     //    setHeaderCheckable(false);
     setTableDefaultContent("-");
