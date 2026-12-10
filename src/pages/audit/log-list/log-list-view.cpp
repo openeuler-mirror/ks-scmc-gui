@@ -60,14 +60,29 @@ void LogListView::updateInfo(QString keyword)
 
 void LogListView::initTable()
 {
-    QList<QString> tableHHeaderDate = {
-        "",
-        tr("Operation Time"),
-        tr("Object"),
-        tr("Operation"),
-        tr("Operation User"),
-        tr("Operation Result"),
-        tr("Operation Details")};
+    QList<QString> tableHHeaderDate;
+    if (m_type == USERS_LOGS)
+    {
+        // 用户日志：显示用户名列（合并对象 + 操作者的展示逻辑）
+        tableHHeaderDate = {
+            "",
+            tr("Operation Time"),
+            tr("Username"),
+            tr("Operation"),
+            tr("Operation Result")};
+    }
+    else
+    {
+        // 容器日志/系统日志：保持对象 + 操作者
+        tableHHeaderDate = {
+            "",
+            tr("Operation Time"),
+            tr("Object"),
+            tr("Operation"),
+            tr("Operation User"),
+            tr("Operation Result")};
+    }
+
     setHeaderSections(tableHHeaderDate);
     setHeaderCheckable(false);
     //    setSearchableCol(2);  //设置"对象"列可供搜索
