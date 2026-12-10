@@ -49,35 +49,9 @@ bool EnvsConfTab::getEnvInfo(container::ContainerConfigs *cntrCfg, QString &errM
                     continue;
             }
 
-            // 展开环境变量值
-            QString expandedValue = value;
-            QRegExp envVarRegex("\\$([a-zA-Z_][a-zA-Z0-9_]*)");
-            int pos = 0;
-            while ((pos = envVarRegex.indexIn(expandedValue, pos)) != -1)
-            {
-                QString varName = envVarRegex.cap(1);
-                if (envMap.contains(varName))
-                {
-                    QString varValue = envMap[varName];
-                    expandedValue.replace(pos, envVarRegex.matchedLength(), varValue);
-                    pos += varValue.length();
-                }
-                else
-                {
-                    pos += envVarRegex.matchedLength();
-                }
-            }
-
-            // 将展开后的值添加到映射表中
-            envMap[key] = expandedValue;
-
-            KLOG_DEBUG() << "Env key:" << key
-                         << "Env value:" << value
-                         << "Expanded value:" << expandedValue;
-
             auto *envVar = envs->Add();
             envVar->set_key(key.toStdString());
-            envVar->set_value(expandedValue.toStdString());
+            envVar->set_value(value.toStdString());
         }
         return true;
     }
@@ -92,17 +66,16 @@ bool EnvsConfTab::getEnvInfo(container::UpdateRequest *req, QString &errMsg)
 {
     if (req)
     {
+        //auto env = req->mutable_envs();
         auto envs = req->mutable_envs();
         envs->Clear();
         auto itemList = m_configTable->getAllData();
-
-        // 先构建环境变量映射表，用于展开变量引用
-        QMap<QString, QString> envMap;
-        for (int i = 0; i < itemList.size(); ++i)
+        for (auto item : itemList)
         {
-            auto item = itemList[i];
             auto key = item->m_firstColVal;
             auto value = item->m_secondColVal;
+            KLOG_DEBUG() << "Env key:" << key
+                         << "Env value:" << value;
 
             if (key.isEmpty())
             {
@@ -114,36 +87,10 @@ bool EnvsConfTab::getEnvInfo(container::UpdateRequest *req, QString &errMsg)
                 else
                     continue;
             }
-
-            // 展开环境变量值
-            QString expandedValue = value;
-            QRegExp envVarRegex("\\$([a-zA-Z_][a-zA-Z0-9_]*)");
-            int pos = 0;
-            while ((pos = envVarRegex.indexIn(expandedValue, pos)) != -1)
-            {
-                QString varName = envVarRegex.cap(1);
-                if (envMap.contains(varName))
-                {
-                    QString varValue = envMap[varName];
-                    expandedValue.replace(pos, envVarRegex.matchedLength(), varValue);
-                    pos += varValue.length();
-                }
-                else
-                {
-                    pos += envVarRegex.matchedLength();
-                }
-            }
-
-            // 将展开后的值添加到映射表中
-            envMap[key] = expandedValue;
-
-            KLOG_DEBUG() << "Env key:" << key
-                         << "Env value:" << value
-                         << "Expanded value:" << expandedValue;
-
+  
             auto *envVar = envs->Add();
             envVar->set_key(key.toStdString());
-            envVar->set_value(expandedValue.toStdString());
+            envVar->set_value(value.toStdString());
         }
         return true;
     }
