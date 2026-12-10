@@ -682,6 +682,16 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
 
     // disk
     auto diskPage = qobject_cast<DiskConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_DISK));
+    // 获取磁盘大小限制
+    if (!diskPage->getDiskLimit(limit, errMsg))
+    {
+        MessageDialog::message(tr("Disk Data"),
+                               tr("Input error"),
+                               errMsg,
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return false;
+    }
     diskPage->getSpeed(limit);
 
     // memory
