@@ -246,38 +246,6 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
             return r;
         }
 
-        if (!signFile.isEmpty())
-        {
-            QFile sigFile(signFile);
-            if (!sigFile.open(QIODevice::ReadOnly) || sigFile.size() > 8192 || sigFile.size() == 0)
-            {
-                KLOG_WARNING() << "Failed to open " << signFile;
-                r.first = grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
-                                       QObject::tr("Invalid Argument").toStdString());
-                emit Common::getInstance().transferImageFinished(name, version);
-                imgFile.close();
-                TaskManager::instance().unregisterTask(rpcId);
-                return r;
-            }
-
-            auto signContent = sigFile.readAll();
-            if (signContent.size() == 0)
-            {
-                // 读取签名文件错误
-                KLOG_WARNING() << "Read sign file " << signFile << "faild.";
-                r.first = grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
-                                       QObject::tr("Invalid Argument").toStdString());
-                emit Common::getInstance().transferImageFinished(name, version);
-                imgFile.close();
-                sigFile.close();
-                TaskManager::instance().unregisterTask(rpcId);
-                return r;
-            }
-
-            req.mutable_sign()->set_chunk_data(signContent.data(), signContent.size());
-            sigFile.close();
-        }
-
         const auto imgFileSize = imgFile.size();
         int64_t trans(0), progress(0);
         size_t n;
