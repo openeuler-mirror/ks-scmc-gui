@@ -126,18 +126,12 @@ void ImageOperateDialog::UploadParamDeal()
         ui->label_tip_image->setText(tr("Can't open image file!"));
         return;
     }
-    if (m_securityOpen && !checkFileOpenable(signFile))
-    {
-        ui->label_tip_sign->setText(tr("Can't open signature file!"));
-        return;
-    }
 
     QMap<QString, QString> uploadInfo;
     uploadInfo.insert("Image Name", name);
     uploadInfo.insert("Image Version", version);
     uploadInfo.insert("Image Description", desc);
     uploadInfo.insert("Image File", imageFile);
-    uploadInfo.insert("Sign File", signFile);
     emit sigUploadSave(uploadInfo);
     close();
 }
