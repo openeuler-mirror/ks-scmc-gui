@@ -87,8 +87,54 @@ QVariant ConfigModel::data(const QModelIndex &index, int role) const
             return QVariant();
         }
     }
+    else if (role == Qt::DisplayRole && nCol == SECOND_COLUMN_HEADER)
+    {
+        // 显示时展开环境变量值
+        QString originalValue = m_listData[nRow]->m_secondColVal;
+        return expandEnvValue(originalValue, nRow);
+    }
 
     return QVariant();
+}
+
+QString ConfigModel::expandEnvValue(const QString &value, int currentRow) const
+{
+    QString expandedValue = value;
+
+    // 正则表达式匹配 $变量名 的模式
+    QRegExp envVarRegex("\\$([a-zA-Z_][a-zA-Z0-9_]*)");
+
+    int pos = 0;
+    while ((pos = envVarRegex.indexIn(expandedValue, pos)) != -1)
+    {
+        QString varName = envVarRegex.cap(1);
+        QString varValue;
+
+        // 查找当前行之前定义的环境变量
+        for (int i = 0; i < currentRow; ++i)
+        {
+            if (m_listData[i]->m_firstColVal == varName)
+            {
+                // 递归展开变量值
+                varValue = expandEnvValue(m_listData[i]->m_secondColVal, i);
+                break;
+            }
+        }
+
+        if (!varValue.isEmpty())
+        {
+            // 替换变量引用为实际值
+            expandedValue.replace(pos, envVarRegex.matchedLength(), varValue);
+            pos += varValue.length();
+        }
+        else
+        {
+            // 如果变量未找到，保持原样
+            pos += envVarRegex.matchedLength();
+        }
+    }
+
+    return expandedValue;
 }
 
 bool ConfigModel::setData(const QModelIndex &index, const QVariant &value, int role)
