@@ -175,6 +175,10 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Fri Mar 20 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-18.ky3
+- Fix kiran-log not installed on 3.3-6. (b:105411)
+- Fix issue with mirror list item sorting change. (b:128773)
+
 * Wed Mar 18 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-17.ky3
 - Fix sorting issue for duplicate image names in list. (b:128416)
 - Limit virtual network interface name to at most 4 characters (b:126989)
