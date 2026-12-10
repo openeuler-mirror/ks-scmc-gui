@@ -37,7 +37,7 @@ void ImageApprovalPage::createSubPage(ImageApprovalType type)
     }
     case APPROVE_PASSED:
     {
-        m_imagelist_passed = new ImageListPage(this, true, false);
+        m_imagelist_passed = new ImageListPage(this, true);
         m_imagelist_passed->setCheckBox(false);
         m_imagelist_passed->setDelRow(tr("Wait for Approve"), tr("Rejected"));
         m_imagelist_passed->setOperateAreaVisible(false);
@@ -46,7 +46,7 @@ void ImageApprovalPage::createSubPage(ImageApprovalType type)
     }
     case APPROVE_REFUSED:
     {
-        m_imagelist_rejected = new ImageListPage(this, true, false);
+        m_imagelist_rejected = new ImageListPage(this, true);
         m_imagelist_rejected->setCheckBox(false);
         m_imagelist_rejected->setDelRow(tr("Wait for Approve"), tr("Passed"));
         m_imagelist_rejected->setOperateAreaVisible(false);

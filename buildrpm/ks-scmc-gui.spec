@@ -1,6 +1,6 @@
 %global pkg_name ks-scmc-gui
 %global pkg_ver 1.2.1
-%global pkg_rel 16
+%global pkg_rel 15
 
 %global _is_grpc_plugins 1
 %global _is_generate_to_run 0
@@ -175,13 +175,7 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
-* Fri Mar 6 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-16.ky3
-- Support environment variable nesting settings (b:120263)
-- Unified floating window style. (b:120663)
-- Fix subnet mask unsaved change reset leading to deployment failure. (b.121296)
-- Fix issue where image name and tag are missing during image export. (b.120897)
-
-* Mon Feb 9 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-15.ky3
+* Thu Feb 9 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-15.ky3
 - Implement username display via dropdown. (b:116463)
 - Optimize Security Container operation prompts. (b:116427)
 - Fix loading status not refreshing in real-time when uploading container images. (b:116429)
