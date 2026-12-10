@@ -2,8 +2,9 @@
 
 set -x
 
-use_git_code=1
-use_mock_build=1
+use_git_code=0
+build_type="container" # local, mock, container
+container_build_image="scmc-compiler:"
 pkgname=ks-scmc-gui
 
 SHELL_FOLDER=$(cd "$(dirname "$0")";pwd)
