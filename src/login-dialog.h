@@ -9,6 +9,7 @@
 
 #include <kiranwidgets-qt5/kiran-titlebar-window.h>
 #include <ks-license/license-i.h>
+#include <QComboBox>
 #include <QLabel>
 #include <QSharedPointer>
 #include <QWidget>
