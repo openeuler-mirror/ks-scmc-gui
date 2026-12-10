@@ -771,8 +771,7 @@ void ContainerSetting::createContainer()
     QString contName = ui->lineEdit_name->text().trimmed();
     cntrCfg->set_name(contName.toStdString());
 
-    QString hostName = ui->lineEdit_host_name->text().trimmed();
-    cntrCfg->set_hostname(hostName.toStdString());
+    cntrCfg->set_hostname("");
 
     // cntrCfg->set_name(ui->lineEdit_name->text().toStdString());
     // cntrCfg->set_status("");
