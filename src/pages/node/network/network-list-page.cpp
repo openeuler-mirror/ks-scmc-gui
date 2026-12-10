@@ -377,23 +377,12 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
             [=]
             {
                 auto ipMask = lineEditIpMask->getIpMask();
-                QString nameText = lineEditName->text().trimmed();
-                if (nameText.isEmpty() || ipMask.isEmpty())
+                if (lineEditName->text().isEmpty() || ipMask.isEmpty())
                 {
                     labTip->setText(tr("Please input complete infomation!"));
                     labTip->show();
                     return;
                 }
-
-                // 虚拟网卡名称：1-4 个字母或数字，不能包含特殊字符和中文
-                QRegularExpression nameRegex("^[a-zA-Z0-9]{1,4}$");
-                if (!nameRegex.match(nameText).hasMatch())
-                {
-                    labTip->setText(tr("Please input 1-4 alphanumeric characters"));
-                    labTip->show();
-                    return;
-                }
-
                 else if (!lineEditIpMask->isValidIpMask(ipMask))
                 {
                     KLOG_INFO() << "The input ip mask:" << ipMask << "is invalid.";
@@ -408,7 +397,7 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
                 {
                     network::CreateNicRequest req;
                     req.set_node_id(m_nodeId);
-                    req.set_name(nameText.toStdString());
+                    req.set_name(lineEditName->text().toStdString());
                     if (QString(tr("None(bridge)")) != cbBindRealIfs->currentText())
                     {
                         KLOG_DEBUG() << "Bind type: macvlan net";
@@ -421,7 +410,7 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
                 {
                     network::UpdateNicRequest req;
                     req.set_node_id(m_nodeId);
-                    req.set_name(nameText.toStdString());
+                    req.set_name(lineEditName->text().toStdString());
                     if (QString(tr("None(bridge)")) != cbBindRealIfs->currentText())
                     {
                         KLOG_DEBUG() << "Bind type: macvlan net";
