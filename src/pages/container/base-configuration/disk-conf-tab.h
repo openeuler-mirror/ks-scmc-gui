@@ -27,6 +27,8 @@ public:
     void setSpeed(container::ResourceLimit* cfg);
     void getSpeed(container::ResourceLimit* cfg);
 
+    void setDiskLimit(container::ResourceLimit* cfg);
+    bool getDiskLimit(container::ResourceLimit* cfg, QString& errMsg);
 private:
     Ui::DiskConfTab* ui;
 };
