@@ -10,6 +10,7 @@ sca:
     - "Clementine"
     - "ks-ssr"
     - "ks-scmc-gui"
+    - "qtbase"
 
 # SonarQube配置
 sonarqube:
