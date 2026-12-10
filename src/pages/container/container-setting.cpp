@@ -816,6 +816,16 @@ void ContainerSetting::updateContainer()
 
     // disk
     auto diskPage = qobject_cast<DiskConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_DISK));
+    // 获取磁盘大小限制（验证由后台API处理）
+    if (!diskPage->getDiskLimit(rsrcCfg, errMsg))
+    {
+        MessageDialog::message(tr("Disk Data"),
+                               tr("Input error"),
+                               errMsg,
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
     diskPage->getSpeed(rsrcCfg);
 
     auto policy = request.mutable_restart_policy();
