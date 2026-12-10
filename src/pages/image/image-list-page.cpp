@@ -940,6 +940,11 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
             break;
         case 1:
         {
+            if (image.verify_status() == 1)
+            {
+                itemApprovalStatus->setText("/");
+                break;
+            }
             QFont font = itemApprovalStatus->font();
             font.setUnderline(true);
             itemApprovalStatus->setFont(font);
