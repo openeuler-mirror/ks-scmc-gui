@@ -123,7 +123,7 @@ void LoadConfiguration::getTerminalCmd()
         if (0 == QProcess::execute("which konsole"))
         {
             m_cmd = "konsole --hide-tabbar --nofork -e";
-            m_totalCmd = m_cmd + " \"" + sshCmd + "\"";
+            m_totalCmd = m_cmd + " " + sshCmd;
         }
     }
 
