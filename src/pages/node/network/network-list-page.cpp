@@ -210,10 +210,18 @@ void NetworkListPage::getCreateResult(const QString objId, const QPair<grpc::Sta
     {
         NotificationManager::sendNotify(tr("Create virt interface successful!"), "");
         updateInfo();
+        MessageDialog::message(tr("Add virt interface"),
+                               tr("Operation succeeded!"),
+                               tr("Create virt interface successful!"),
+                               ":/images/success.svg",
+                               MessageDialog::StandardButton::Ok);
     }
     else
-        NotificationManager::sendNotify(tr("Create virt interface failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::message(tr("Add virt interface"),
+                               tr("Create virt interface failed!"),
+                               reply.first.error_message().data(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
 }
 
 void NetworkListPage::getRemoveResult(const QString objId, const QPair<grpc::Status, network::RemoveNicReply> &reply)
