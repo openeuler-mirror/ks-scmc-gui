@@ -75,7 +75,7 @@ void SecuritySwitchPage::initUI()
     layout->setMargin(0);
     layout->setSpacing(10);
     QLabel *label = new QLabel(this);
-    label->setText(tr("Enable image approval,and verity signature files"));
+    label->setText(tr("Enable image approval"));
 
     m_checkbox = new KiranSwitchButton(this);
     m_checkbox->setObjectName("cb_global_security");
