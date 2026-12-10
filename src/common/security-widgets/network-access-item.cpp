@@ -39,6 +39,24 @@ bool NetworkAccessItem::isDefaultPort()
     return m_defaultPort;
 }
 
+bool NetworkAccessItem::hasEmptyOrInvalidMask() const
+{
+    QString inputIpMask = m_ipEditor->getIpMask();
+    if (inputIpMask.isEmpty())
+    {
+        return true;
+    }
+
+    if (inputIpMask.endsWith("/"))
+    {
+        QString ipPart = inputIpMask;
+        ipPart.remove("/");
+        return !m_ipEditor->isValidIp(ipPart);
+    }
+
+    return !m_ipEditor->isValidIpMask(inputIpMask);
+}
+
 void NetworkAccessItem::getInfo(QStringList &protocols, QString &addr, int &port)
 {
     ui->btn_tcp->isChecked() ? protocols.append("tcp") : protocols.append("");
