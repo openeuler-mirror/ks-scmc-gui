@@ -2146,7 +2146,7 @@ The first characters must be letter or digit</source>
     <message>
         <location filename="../src/pages/image/image-list-page.cpp" line="817"/>
         <source>Abnormal</source>
-        <translation>不正确</translation>
+        <translation>未通过</translation>
     </message>
     <message>
         <location filename="../src/pages/image/image-list-page.cpp" line="821"/>
