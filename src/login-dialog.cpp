@@ -284,7 +284,7 @@ void LoginDialog::initActivation()
 
 bool LoginDialog::inspectLoginParam()
 {
-    if (ui->lineEdit_username->text().isEmpty())
+    if (m_comboUsername->currentText().trimmed().isEmpty())
     {
         ui->lab_tips->setText(tr("Please input user name!"));
         ui->lab_tips->show();
