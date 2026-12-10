@@ -192,7 +192,7 @@ finish:
     return r;
 }
 
-QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest &req, const QString &imageFile, const QString &signFile)
+QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest &req, const QString &imageFile)
 {
     /*注册任务*/
     const QString rpcId = __func__ + QUuid::createUuid().toString();
