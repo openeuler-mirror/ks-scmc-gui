@@ -1349,6 +1349,8 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
     // disk
     auto diskPage = qobject_cast<DiskConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_DISK));
     diskPage->setSpeed(&limit);
+    // 设置磁盘大小限制
+    diskPage->setDiskLimit(&limit);
 
     // security
     auto securityCfg = info.security_config();
