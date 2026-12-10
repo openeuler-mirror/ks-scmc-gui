@@ -1191,6 +1191,12 @@ void ContainerSetting::getCreateContainerResult(QString objId, const QPair<grpc:
     {
         emit sigUpdateContainer();
         close();
+
+        MessageDialog::message(tr("Create Container"),
+                               tr("Operation succeeded!"),
+                               tr("Create container succeeded!"),
+                               ":/images/success.svg",
+                               MessageDialog::StandardButton::Ok);
     }
     else
     {
