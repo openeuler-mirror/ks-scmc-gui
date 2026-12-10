@@ -697,18 +697,9 @@ void ImageListPage::uploadSaveSlot(QMap<QString, QString> Info)
     pInfo->set_description(Info["Image Description"].toStdString());
     pInfo->set_size(fileSize);
 
-    if (!signFile.isEmpty())
-    {
-        auto pSignInfo = request.mutable_sign();
-        QFileInfo fileInfo = QFileInfo(signFile);
-        KLOG_DEBUG() << "Get sign file info:" << signFile << fileInfo.fileName() << "file size: " << fileInfo.size();
-        pSignInfo->set_size(fileInfo.size());
-        pSignInfo->mutable_chunk_data();
-    }
-
     Common::getInstance().stopTransfer(Info["Image Name"], Info["Image Version"], false);
     m_uploadingImages[m_objId] = QPair<QString, QString>(Info["Image Name"], Info["Image Version"]);
-    Image::getInstance().uploadImage(m_objId, request, imageFile, signFile);
+    Image::getInstance().uploadImage(m_objId, request, imageFile);
 }
 
 void ImageListPage::updateSaveSlot(QMap<QString, QString> Info)
