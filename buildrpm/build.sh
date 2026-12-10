@@ -177,15 +177,32 @@ clean() {
 init() {
 	os=$1
 	if [[ -z "$os" ]]; then
-		os=`cat /etc/.kyinfo | grep milestone | awk -F= '{print $2}' | tr -d ' ' | cut -c1-6`
-		[[ ${os: -1} =~ [0-9] ]] || os=${os:0:-1}
+		if [[ -f /etc/.kyinfo ]]; then
+			os=$(cat /etc/.kyinfo | grep milestone | awk -F= '{print $2}' | tr -d ' ' | cut -c1-6)
+			if [[ "${os:0:2}" == "3-" ]]; then
+				TMP_VERSION=$(cat /etc/.kyinfo | sed 's/ //g' | grep dist_id | tr '-' '\n' | tail -n 2 | head -n 1)
+				if [[ "$TMP_VERSION" == "44"* ]]; then
+					os="3.4-4"
+				elif [[ "$TMP_VERSION" == "36"* ]]; then
+					os="3.3-6"
+				fi
+			else
+				[[ ${os: -1} =~ [0-9] ]] || os=${os:0:-1}
+			fi
+		elif [[ "$build_type" == "docker" ]]; then
+			echo "When using build_type=docker on non-Kylin host, please specify Kylin version: $0 --build-type=docker <pkgversion> <3.3-6|3.4-4>"
+			exit 1
+		fi
 	fi
 
-	if [[ ! ${allow_os[@]} =~ ${os} ]];then
-		echo "not support ${os}, support list: ${allow_os[@]}"
+	if [[ -z "$os" || ! " ${allow_os[@]} " =~ " ${os} " ]]; then
+		echo "Not support os: '${os}', support list: ${allow_os[@]}"
 		exit 1
 	fi
 	ky_version="ky${os:0:3}"
+
+	container_build_image=${container_build_image}${ky_version}-v1
+	echo "container_build_image: $container_build_image"
 
 	echo "mkdir -p $builddir $resultdir"
 	mkdir -p $builddir $resultdir
