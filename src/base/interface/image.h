@@ -55,8 +55,8 @@ private:
     // image management
     static QPair<grpc::Status, image::ListReply> _listImage(const image::ListRequest &);
     static QPair<grpc::Status, image::ListDBReply> _listDBImage(const image::ListDBRequest &);
-    static QPair<grpc::Status, image::UploadReply> _uploadImage(image::UploadRequest &req, const QString &imageFile, const QString &signFile);
-    static QPair<grpc::Status, image::UpdateReply> _updateImage(image::UpdateRequest &req, const QString &imageFile, const QString &signFile);
+    static QPair<grpc::Status, image::UploadReply> _uploadImage(image::UploadRequest &req, const QString &imageFile);
+    static QPair<grpc::Status, image::UpdateReply> _updateImage(image::UpdateRequest &req, const QString &imageFile);
     static QPair<grpc::Status, downloadImageInfo> _downloadImage(image::DownloadRequest &req, const int64_t &image_id, const QString &name, const QString &version, const QString &savePath);
     static QPair<grpc::Status, image::ApproveReply> _checkImage(const image::ApproveRequest &);
     static QPair<grpc::Status, image::RemoveReply> _removeImage(const image::RemoveRequest &);
