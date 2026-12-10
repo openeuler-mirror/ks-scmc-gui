@@ -171,38 +171,39 @@ void LoginDialog::initUI()
     btnMenu->setMenu(menu);
     connect(menu, &QMenu::triggered, this, &LoginDialog::onMenuTrigger);
 
-    // 添加输入框布局，设置图标
-    QHBoxLayout *userLayout = new QHBoxLayout(ui->lineEdit_username);
-    userLayout->setContentsMargins(10, 0, 10, 0);
-    userLayout->setSpacing(10);
-    QLabel *userIcon = new QLabel(ui->lineEdit_username);
-    userIcon->setPixmap(QPixmap(":/images/user_icon.svg"));
+    m_comboUsername = new QComboBox(ui->usernameContainer);
+    m_comboUsername->setObjectName("lineEdit_username");
+    m_comboUsername->setEditable(true);
+    m_comboUsername->setInsertPolicy(QComboBox::NoInsert);
+    m_comboUsername->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    m_comboUsername->setMinimumHeight(36);
+    m_comboUsername->setMaxVisibleItems(MAX_RECENT_USERNAMES);
+    m_comboUsername->lineEdit()->setPlaceholderText(tr("Please input user name"));
+    m_comboUsername->lineEdit()->setTextMargins(32, 0, 24, 0);
+    m_comboUsername->lineEdit()->setStyleSheet(
+        "color:#ffffff; background-color:transparent; font-size:12px;");
+    m_comboUsername->lineEdit()->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);    
+    m_comboUsername->view()->setStyleSheet(
+        "QAbstractItemView { background:#222222; color:#ffffff; border:1px solid #393939; border-radius:4px; padding:0; }"
+        "QAbstractItemView::item { height:30px; padding-left:8px; color:#ffffff; }"
+        "QAbstractItemView::item:selected { background-color:#2D2D2D; color:#ffffff; }");
+    loadRecentUsernames();
 
-    QPushButton *closeBtn = new QPushButton(ui->lineEdit_username);
-    closeBtn->setCursor(QCursor(Qt::PointingHandCursor));
-    closeBtn->setFixedSize(16, 16);
-    closeBtn->setIcon(QIcon(":/images/clear_icon.svg"));
-    closeBtn->hide();
-    closeBtn->setStyleSheet("border:none;outline:none;");
-    connect(closeBtn, &QPushButton::clicked,
-            [this]
-            {
-                ui->lineEdit_username->clear();
-            });
+    m_userIcon = new QLabel(m_comboUsername);
+    m_userIcon->setPixmap(QPixmap(":/images/user_icon.svg"));
+    QSize iconSize = m_userIcon->pixmap()->size();
+    m_userIcon->setFixedSize(iconSize);
+    m_userIcon->setScaledContents(false);
+    int iconY = (36 - iconSize.height()) / 2;
+    m_userIcon->setGeometry(10, iconY, iconSize.width(), iconSize.height());
+    m_comboUsername->lineEdit()->raise();
+    m_comboUsername->installEventFilter(this);
 
-    userLayout->addWidget(userIcon);
-    userLayout->addStretch();
-    userLayout->addWidget(closeBtn);
-    ui->lineEdit_username->setPlaceholderText(tr("Please input user name"));
-    ui->lineEdit_username->setTextMargins(30, 0, 30, 0);
-    connect(ui->lineEdit_username, &QLineEdit::textEdited,
-            [=](QString str)
-            {
-                if (str.isEmpty())
-                    closeBtn->hide();
-                else
-                    closeBtn->show();
-            });
+    ui->usernameContainer->setObjectName("usernameInputBox");
+    QHBoxLayout *userLayout = new QHBoxLayout(ui->usernameContainer);
+    userLayout->setContentsMargins(0, 0, 0, 0);
+    userLayout->setSpacing(0);
+    userLayout->addWidget(m_comboUsername, 1);
 
     QHBoxLayout *pwLayout = new QHBoxLayout(ui->lineEdit_passwd);
     pwLayout->setContentsMargins(10, 0, 10, 0);
