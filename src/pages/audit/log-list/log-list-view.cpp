@@ -261,8 +261,6 @@ void LogListView::getListRuntime(const QString objId, const QPair<grpc::Status, 
 
         QStandardItem *itemUpdateTime = new QStandardItem(created);
 
-        QStandardItem *itemObj = new QStandardItem(logging.target().data());
-
         QStandardItem *itemOpt = new QStandardItem();
         switch (logging.event_type())
         {
