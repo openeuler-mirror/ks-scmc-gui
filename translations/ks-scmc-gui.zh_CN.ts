@@ -4631,8 +4631,8 @@ Instruction</source>
     </message>
     <message>
         <location filename="../src/pages/image/security-switch-page.cpp" line="75"/>
-        <source>Enable image approval,and verity signature files</source>
-        <translation>开启镜像审核、签名文件校验</translation>
+        <source>Enable image approval</source>
+        <translation>开启镜像审核</translation>
     </message>
 </context>
 <context>
