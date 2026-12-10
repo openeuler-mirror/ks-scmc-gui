@@ -675,8 +675,7 @@ void TablePage::onItemEntered(const QModelIndex &index)
         if (isTextItem)
         {
             QPoint point = QCursor::pos();
-            QRect rect = QRect(point.x(), point.y(), 30, 10);
-            QToolTip::showText(point, tooptipWordWrap(itemText), ui->tableView, rect);
+            QToolTip::showText(point, tooptipWordWrap(itemText));
         }
         else
             QToolTip::hideText();
