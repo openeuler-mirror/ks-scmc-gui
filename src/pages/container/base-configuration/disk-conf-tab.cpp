@@ -8,6 +8,7 @@
 #include "disk-conf-tab.h"
 #include <kiran-log/qt5-log-i.h>
 #include <QIntValidator>
+#include <QDoubleValidator>
 #include "ui_disk-conf-tab.h"
 
 DiskConfTab::DiskConfTab(QWidget* parent) : QWidget(parent),
