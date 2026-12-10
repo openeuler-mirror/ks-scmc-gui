@@ -53,7 +53,7 @@
       <number>16</number>
      </property>
      <item>
-      <widget class="QLineEdit" name="lineEdit_username">
+      <widget class="QLineEdit" name="usernameContainer">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
          <horstretch>0</horstretch>
