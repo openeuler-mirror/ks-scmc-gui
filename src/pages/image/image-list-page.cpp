@@ -709,7 +709,6 @@ void ImageListPage::updateSaveSlot(QMap<QString, QString> Info)
                  << "Description" << Info["Image Description"] << "File" << Info["Image File"];
 
     const QString imageFile = Info["Image File"];
-    const QString signFile = Info["Sign File"];
     const QString desc = Info["Image Description"];
     QString strSha256 = "";
     qint64 fileSize = 0;
