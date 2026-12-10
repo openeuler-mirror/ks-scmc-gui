@@ -426,10 +426,6 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
     if (Common::getInstance().getAuthKey().size() > 0)
         context->AddMetadata("authorization", Common::getInstance().getAuthKey());
 
-    const auto name = QString::fromStdString(reply.img_name());
-    const auto version = QString::fromStdString(reply.img_version());
-    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, 0);
-
     auto stream = container::Container::NewStub(chan)->ExportBackup(context.data(), req);
     // Read流数据会耗时一会
     bool ret = stream->Read(&reply);
