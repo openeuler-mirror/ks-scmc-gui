@@ -219,9 +219,9 @@ QPair<grpc::Status, image::UpdateReply> Image::_updateImage(image::UpdateRequest
     if (Common::getInstance().getAuthKey().size() > 0)
         context->AddMetadata("authorization", Common::getInstance().getAuthKey());
 
-    // 检测镜像文件
+    // 检测镜像文件（签名已内置于镜像，后端按配置验签）
     auto stream = image::Image::NewStub(chan)->Update(context.data(), &r.second);
-    if (imageFile.isEmpty() && signFile.isEmpty())  // 只修改描述信息
+    if (imageFile.isEmpty())  // 只修改描述信息
     {
         if (!stream->Write(req))
         {
