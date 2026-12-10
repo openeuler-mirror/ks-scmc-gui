@@ -58,14 +58,14 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QLabel" name="label_7">
+      <widget class="QLabel" name="label_mount_point">
        <property name="text">
-        <string>Disk Write Speed</string>
+        <string>Mount Point:</string>
        </property>
       </widget>
      </item>
      <item row="1" column="1">
-      <widget class="QLineEdit" name="lineEdit_write_speed">
+      <widget class="QLineEdit" name="lineEdit_mount_point">
        <property name="minimumSize">
         <size>
          <width>200</width>
