@@ -42,6 +42,12 @@
 #define TIMEOUT 5000
 using namespace grpc;
 
+namespace
+{
+/** 列表页「默认 /app.sh」图形会话在 detached_pids 中的虚拟 appId，避免与容器内已配置应用 ID 冲突 */
+constexpr qint64 kListPageAppScriptVirtualAppId = -10001;
+}
+
 ContainerListPage::ContainerListPage(QWidget *parent)
     : TablePage(parent),
       m_createFromTemplateAct(nullptr),
