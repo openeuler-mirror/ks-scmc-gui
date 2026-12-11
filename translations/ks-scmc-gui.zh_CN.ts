@@ -1599,6 +1599,18 @@ The first characters must be letter or digit</source>
         <source>Update template failed!</source>
         <translation>更新模板失败！</translation>
     </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1238"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1289"/>
+        <source>Operation not allowed</source>
+        <translation>不允许操作</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1239"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1290"/>
+        <source>Creating or modifying disks requires the container to be offline.</source>
+        <translation>新增或修改磁盘需要容器处于离线状态。</translation>
+    </message>
 </context>
 <context>
     <name>ContainerUpdateImage</name>
