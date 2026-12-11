@@ -1230,6 +1230,58 @@ void ContainerSetting::onAddItem(QAction *action)
         networkConfPage->initVirtNetworkInfo(m_networksMap.values(nodeId));
         break;
     }
+    case TAB_CONFIG_GUIDE_ITEM_TYPE_DISK:
+    {
+        if (m_type == CONTAINER_SETTING_TYPE_CONTAINER_EDIT && !isOfflineContainerStatus(m_containerStatus))
+        {
+            MessageDialog::message(windowTitle(),
+                                   tr("Operation not allowed"),
+                                   tr("Creating or modifying disks requires the container to be offline."),
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            break;
+        }
+
+        int insertRow = firstBaseItemIndex(NETWORK_CARD);
+        if (insertRow < 0)
+            insertRow = ui->listwidget_base_config->count();
+
+        GuideItem *item = createGuideItemAt(ui->listwidget_base_config,
+                                            insertRow,
+                                            DISK,
+                                            GUIDE_ITEM_TYPE_NORMAL,
+                                            ":/images/container-disk.svg");
+        m_baseItems.insert(insertRow, item);
+        updateRemovableItem(DISK);
+        DiskConfTab *diskPage = new DiskConfTab(this, true);
+
+        // 新增磁盘默认值：磁盘 N，挂载点 /dataN，容量默认 5GB
+        const int diskNo = m_diskCount; // createGuideItemAt 内已 ++m_diskCount
+        diskPage->setExtraDiskDefaults(QString("%1%2").arg(DISK).arg(diskNo),
+                                       QString("/data%1").arg(diskNo),
+                                       5.0);
+
+        m_diskPages.append(diskPage);
+        m_baseConfStack->insertWidget(insertRow, diskPage);
+
+        // 新增后自动选中该磁盘页（像网卡一样的体验）
+        if (insertRow >= 0 && insertRow < ui->listwidget_base_config->count())
+        {
+            ui->listwidget_base_config->setCurrentRow(insertRow);
+            auto lwItem = ui->listwidget_base_config->item(insertRow);
+            if (lwItem)
+            {
+                // 注意：不要直接调用 onItemClicked（其依赖 sender()），否则 sender() 为空会导致崩溃
+                m_baseConfStack->setCurrentIndex(insertRow);
+                auto gi = qobject_cast<GuideItem *>(ui->listwidget_base_config->itemWidget(lwItem));
+                foreach (GuideItem *baseItem, m_baseItems)
+                {
+                    baseItem->setSelected(baseItem == gi);
+                }
+            }
+        }
+        break;
+    }
     default:
         break;
     }
