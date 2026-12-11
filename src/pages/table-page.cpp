@@ -611,6 +611,7 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
         return;
 
     bool hasRunningCtn = false;
+    bool hasOfflineApp = false;
     for (int i = 0; i < m_model->rowCount(); i++)
     {
         // 针对容器列表：获取列表中是否有正在运行的容器
@@ -619,9 +620,13 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
         if (nameItem)
         {
             auto infoMap = nameItem->data().value<QMap<QString, QVariant>>();
-            if ((infoMap.value(CONTAINER_STATUS).toString() == "running" && item->checkState() == Qt::CheckState::Checked))
+            if (item->checkState() == Qt::CheckState::Checked)
             {
-                hasRunningCtn = true;
+                if (infoMap.value(CONTAINER_STATUS).toString() == "running")
+                    hasRunningCtn = true;
+                if (infoMap.contains(CONTAINER_APP_SCRIPT_PRESENT) &&
+                    infoMap.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
+                    hasOfflineApp = true;
             }
         }
         // 若为单选，将其他选中复选框置为未选中
@@ -643,6 +648,7 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
     {
         setOpBtnEnabled(OPERATOR_BUTTON_TYPE_BATCH, true);
         emit sigDisableDelBtn(hasRunningCtn);
+        emit sigDisableAppStartStopBtn(hasOfflineApp);
 
         if (num == m_model->rowCount())
             m_headerView->setCheckState(true);
@@ -688,6 +694,7 @@ void TablePage::updateCheckStatus(bool toggled)
     int rowCounts = m_model->rowCount();
     int checkableNum = 0;
     bool haskRunningCtn = false;
+    bool hasOfflineApp = false;
 
     // 批量操作
     m_isBatchUpdating = true;
@@ -707,6 +714,9 @@ void TablePage::updateCheckStatus(bool toggled)
                     if (item->checkState() == Qt::Checked)
                         haskRunningCtn = true;
                 }
+                if (infoMap.contains(CONTAINER_APP_SCRIPT_PRESENT) &&
+                    infoMap.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
+                    hasOfflineApp = true;
             }
             else
             {
@@ -723,6 +733,7 @@ void TablePage::updateCheckStatus(bool toggled)
 
     // 使能批量操作按钮后设置删除按钮状态
     emit sigDisableDelBtn(toggled == false ? true : haskRunningCtn);
+    emit sigDisableAppStartStopBtn(toggled ? hasOfflineApp : false);
 }
 
 void TablePage::lastBtnClick()
