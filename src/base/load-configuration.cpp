@@ -164,9 +164,12 @@ void LoadConfiguration::getTerminalCmd()
             m_cmd = "konsole --hide-tabbar --nofork -e";
             m_totalCmd = m_cmd + " " + sshCmd;
         }
-    }
+    }    
 
-    KLOG_INFO() << "Terminal command constructed:" << m_totalCmd;
+    // 日志打印去掉密码信息
+    QString logCmd = m_totalCmd;
+    logCmd.replace(QRegExp("sshpass -p \\S+"), "sshpass -p ******");
+    KLOG_INFO() << "Terminal command constructed:" << logCmd;
 }
 
 QString LoadConfiguration::_getTerminalConfig()
