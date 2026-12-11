@@ -46,6 +46,27 @@ namespace
 {
 /** 列表页「默认 /app.sh」图形会话在 detached_pids 中的虚拟 appId，避免与容器内已配置应用 ID 冲突 */
 constexpr qint64 kListPageAppScriptVirtualAppId = -10001;
+
+static QString shellSingleQuoted(const QString &s)
+{
+    QString escaped = s;
+    escaped.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
+    return QLatin1Char('\'') + escaped + QLatin1Char('\'');
+}
+
+/** 与 LoadConfiguration 中 mate-terminal / konsole 模板一致，仅设置窗口标题 */
+static QString withContainerTerminalTitle(const QString &cmd, const QString &nodeAddr, const QString &containerName)
+{
+    const QString trimmed = cmd.trimmed();
+    const QString titleArg = shellSingleQuoted(QStringLiteral("ks-scmc-%1-%2").arg(nodeAddr, containerName));
+    static const QString mate = QStringLiteral("mate-terminal");
+    static const QString konsole = QStringLiteral("konsole");
+    if (trimmed.startsWith(mate))
+        return mate + QStringLiteral(" --title=") + titleArg + QLatin1Char(' ') + trimmed.mid(mate.size()).trimmed();
+    if (trimmed.startsWith(konsole))
+        return konsole + QStringLiteral(" -p tabtitle=") + titleArg + QLatin1Char(' ') + trimmed.mid(konsole.size()).trimmed();
+    return cmd;
+}
 }
 
 ContainerListPage::ContainerListPage(QWidget *parent)
