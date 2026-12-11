@@ -28,6 +28,44 @@
 #define TIMEOUT_LOGOUT_DISABLE "timeout_logout_disable"
 #define DETACHED_PIDS_GROUP_NAME "detached_pids"
 
+namespace
+{
+/** 与节点 ks-scmc 账号配套的免交互密码（由 sshpass 传给 ssh） */
+QString nodeSshPassword()
+{
+    static const unsigned char kEnc[] = {0x20, 0x2a, 0x2f, 0x24, 0x2d, 0x65, 0x61, 0x73, 0x7f, 0x70};
+    static const char kKey[] = "KSCMC";
+    constexpr int n = int(sizeof(kEnc));
+    constexpr int keyLen = int(sizeof(kKey) - 1);
+    QByteArray out(n, Qt::Uninitialized);
+    for (int i = 0; i < n; ++i)
+        out[i] = static_cast<char>(kEnc[i] ^ static_cast<unsigned char>(kKey[i % keyLen]));
+    return QString::fromLatin1(out);
+}
+
+QString sshpassPrefix()
+{
+    return QStringLiteral("sshpass -p ") + nodeSshPassword() + QLatin1Char(' ');
+}
+
+/**
+ * ssh 命令前注入sshpass,实现免交互登录
+ */
+QString ensureSshpassInTerminalCmd(QString cmd)
+{
+    if (cmd.contains(QLatin1String("sshpass")))
+        return cmd;
+    const QString p = sshpassPrefix();
+    if (cmd.contains(QLatin1String("-e \"ssh ")))
+        return cmd.replace(QLatin1String("-e \"ssh "), QStringLiteral("-e \"") + p + QLatin1String("ssh "));
+    if (cmd.contains(QLatin1String("-e 'ssh ")))
+        return cmd.replace(QLatin1String("-e 'ssh "), QStringLiteral("-e '") + p + QLatin1String("ssh "));
+    if (cmd.contains(QLatin1String("-e ssh ")))
+        return cmd.replace(QLatin1String("-e ssh "), QStringLiteral("-e ") + p + QLatin1String("ssh "));
+    return cmd;
+}
+} // namespace
+
 LoadConfiguration::LoadConfiguration(QObject *parent) : m_settings(nullptr)
 {
     m_settings = new QSettings(QSettings::IniFormat, QSettings::UserScope, "kylinsec", "ks-scmc-config");
