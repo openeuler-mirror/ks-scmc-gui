@@ -577,7 +577,10 @@ void ContainerListPage::onApp(int row)
         appDialog->move(screenGeometry.x() + (screenGeometry.width() - appDialog->width()) / 2,
                         screenGeometry.y() + (screenGeometry.height() - appDialog->height()) / 2);
     }
-    appDialog->show();
+    // 最小化后再次点击：需 showNormal 解除最小化，并 raise/activate 才能回到前台
+    appDialog->showNormal();
+    appDialog->raise();
+    appDialog->activateWindow();
 }
 
 void ContainerListPage::onMonitor(int row)
