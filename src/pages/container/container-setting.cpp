@@ -632,6 +632,20 @@ void ContainerSetting::deleteItem(QString itemText, int row)
         delete delItem;
         delItem = nullptr;
     }
+    else if (itemText == DISK)
+    {
+        QListWidgetItem *delItem = ui->listwidget_base_config->takeItem(row);
+        m_baseItems.removeAt(row);
+        auto page = m_baseConfStack->widget(row);
+        m_baseConfStack->removeWidget(page);
+        m_diskPages.removeOne(qobject_cast<DiskConfTab *>(page));
+        --m_diskCount;
+
+        delete page;
+        page = nullptr;
+        delete delItem;
+        delItem = nullptr;
+    }
 }
 
 void ContainerSetting::updateRemovableItem(QString itemText)
