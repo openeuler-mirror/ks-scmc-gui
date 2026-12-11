@@ -699,11 +699,42 @@ void ContainerListPage::onTerminal(int row)
     auto infoMap = getItem(row, 1)->data().value<QMap<QString, QVariant>>();
     auto nodeAddr = infoMap.value(NODE_ADDRESS).toString();
     auto containerName = infoMap.value(CONTAINER_NAME).toString();
+    qint64 nodeId = infoMap.value(NODE_ID).toLongLong();
     //    auto cmd = QString("%1 \"ssh -Xt root@%2 CONTAINER_NAME=%3 bash --rcfile %4\"")
     //                   .arg(TERMINAL_CMD, nodeAddr, containerName, BASHRC_FILE);
+    int sshPort = loadCachedNodeSshPort(nodeId);
+    if (sshPort > 0 && !isTcpPortReachable(nodeAddr, sshPort))
+    {
+        KLOG_INFO() << "Cached SSH port is unreachable, fallback to server query";
+        sshPort = 0;
+    }
+    if (sshPort <= 0)
+    {
+        auto reply = Node::getInstance().getNodeDefaultPort(nodeId);
+        if (!reply.first.ok())
+        {
+            KLOG_WARNING() << "Fetch SSH port from server failed:" << QString::fromStdString(reply.first.error_message());
+            NotificationManager::sendNotify(tr("Open terminal failed"), tr("Failed to fetch SSH port from server."));
+            return;
+        }
 
-    auto cmd = withContainerTerminalTitle(LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName), nodeAddr,
-                                          containerName);
+        sshPort = reply.second.sshd_port();
+        if (sshPort > 0)
+        {
+            if (!isTcpPortReachable(nodeAddr, sshPort))
+            {
+                KLOG_WARNING() << "Fetched SSH port is unreachable:" << sshPort;
+                NotificationManager::sendNotify(tr("Open terminal failed"), tr("Fetched SSH port is unreachable."));
+                return;
+            }
+            saveCachedNodeSshPort(nodeId, sshPort);
+            KLOG_INFO() << "Updated cached SSH port:" << sshPort;
+        }
+    }
+
+    auto cmd = withContainerTerminalTitle(
+        LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName, QString(), sshPort),
+        nodeAddr, containerName);
     KLOG_DEBUG() << "Terminal command:" << cmd;
     qint64 pid = 0;
     if (!QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid))
