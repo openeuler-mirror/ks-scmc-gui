@@ -358,6 +358,7 @@ message UpdateRequest {
     string                 cmd             = 9;
     string                 ipcname         = 10;  // IPC 基准名称
     ContainerMiscConfig    misc_config     = 11;  // app 高可用
+    repeated ContainerDisk disks           = 12;  // 额外挂载磁盘（离线操作）
 }
 
 message UpdateReply {}
