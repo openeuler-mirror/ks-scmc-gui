@@ -149,6 +149,304 @@ void ContainerListPage::onBtnRestart()
     }
 }
 
+void ContainerListPage::onAppRun()
+{
+    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    if (rows.isEmpty())
+    {
+        MessageDialog::message(tr("Run Graphic Session"),
+                               tr("Please select at least one container."),
+                               QString(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
+    const QString appScript = QStringLiteral("/app.sh");
+    int okCount = 0;
+    int alreadyRunningCount = 0;
+    for (const auto &info : rows)
+    {
+        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
+        {
+            KLOG_WARNING() << "Skip graphic /app.sh run, container not running:" << info.value(CONTAINER_NAME).toString();
+            continue;
+        }
+        if (info.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
+        {
+            KLOG_WARNING() << "Skip graphic /app.sh run, script not present:" << info.value(CONTAINER_NAME).toString();
+            continue;
+        }
+        const qint64 nodeId = info.value(NODE_ID).toLongLong();
+        const QString containerId = info.value(CONTAINER_ID).toString();
+        QString nodeAddr = info.value(NODE_ADDRESS).toString();
+        QString containerName = info.value(CONTAINER_NAME).toString();
+
+        if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
+        {
+            ++alreadyRunningCount;
+            continue;
+        }
+
+        qint64 pid = 0;
+        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid))
+        {
+            saveAppScriptDetachedPid(nodeId, containerId, pid);
+            ++okCount;
+        }
+        else
+            KLOG_ERROR() << "Failed to start graphic session for container:" << containerName;
+    }
+
+    if (okCount > 0)
+    {
+        KLOG_DEBUG() << "Started graphic session for " << okCount << " container(s).";
+    }
+    else if (alreadyRunningCount > 0)
+    {
+        MessageDialog::message(tr("Run Graphic Session"),
+                               tr("%1 container(s) already have an active graphic session.").arg(alreadyRunningCount),
+                               QString(),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+    }                     
+    else {
+        MessageDialog::message(tr("Run Graphic Session"),
+                               tr("No session started."),
+                               tr("Choose running containers that have the application script (/app.sh)."),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+    }
+}
+
+void ContainerListPage::hydrateAppScriptDetachedFromConfig(qint64 nodeId, const QString &containerId)
+{
+    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
+    if (m_listAppScriptDetachedPids.contains(key))
+        return;
+    qint64 pid = 0;
+    if (LoadConfiguration::Instance().tryGetDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId, &pid))
+        m_listAppScriptDetachedPids[key] = pid;
+}
+
+bool ContainerListPage::trySkipIfAppScriptGraphicRunning(qint64 nodeId, const QString &containerId, const QString &containerName)
+{
+    hydrateAppScriptDetachedFromConfig(nodeId, containerId);
+    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
+    if (!m_listAppScriptDetachedPids.contains(key))
+        return false;
+
+    qint64 pid = m_listAppScriptDetachedPids[key];
+    if (pid > 0)
+    {
+        QProcess checkProcess;
+        checkProcess.start(QStringLiteral("kill"), QStringList() << QStringLiteral("-0") << QString::number(pid));
+        checkProcess.waitForFinished();
+        if (checkProcess.exitCode() == 0)
+        {
+            return true;
+        }
+        removeAppScriptDetachedPid(nodeId, containerId);
+        return false;
+    }
+
+    
+    return true;
+}
+
+void ContainerListPage::saveAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 pid)
+{
+    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
+    m_listAppScriptDetachedPids[key] = pid;
+    LoadConfiguration::Instance().saveDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId, pid);
+}
+
+void ContainerListPage::removeAppScriptDetachedPid(qint64 nodeId, const QString &containerId)
+{
+    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
+    m_listAppScriptDetachedPids.remove(key);
+    LoadConfiguration::Instance().removeDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId);
+}
+
+bool ContainerListPage::lookupAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 *pidOut)
+{
+    const QString key = detachedPidMemoryCacheKey(nodeId, containerId);
+    if (m_listAppScriptDetachedPids.contains(key))
+    {
+        if (pidOut)
+            *pidOut = m_listAppScriptDetachedPids.value(key);
+        return true;
+    }
+    qint64 pid = 0;
+    if (LoadConfiguration::Instance().tryGetDetachedPid(nodeId, containerId.toStdString(), kListPageAppScriptVirtualAppId, &pid))
+    {
+        if (pidOut)
+            *pidOut = pid;
+        return true;
+    }
+    return false;
+}
+
+void ContainerListPage::stopOneAppScriptGraphicSession(qint64 nodeId, const QString &containerId, const QString &containerName,
+                                                       int *killedCount, int *manualCloseCount, int *missingPidCount)
+{
+    qint64 pid = 0;
+    if (!lookupAppScriptDetachedPid(nodeId, containerId, &pid))
+    {
+        if (missingPidCount)
+            ++*missingPidCount;
+        KLOG_WARNING() << "No cached or stored graphic session PID for container:" << containerName;
+        return;
+    }
+
+    if (pid > 0)
+    {
+        QProcess killProcess;
+        killProcess.start(QStringLiteral("kill"), QStringList() << QString::number(pid));
+        killProcess.waitForFinished();
+        removeAppScriptDetachedPid(nodeId, containerId);
+        if (killedCount)
+            ++*killedCount;
+        KLOG_DEBUG() << "Stopped graphic session PID" << pid << "for container:" << containerName;
+    }
+    else
+    {
+        removeAppScriptDetachedPid(nodeId, containerId);
+        if (manualCloseCount)
+            ++*manualCloseCount;
+        NotificationManager::sendNotify(
+            tr("Cannot stop graphic session for container(%1) automatically. Please close the terminal window manually.")
+                .arg(containerName),
+            "");
+    }
+}
+
+void ContainerListPage::onAppStop()
+{
+    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    if (rows.isEmpty())
+    {
+        MessageDialog::message(tr("Stop Graphic Session"),
+                               tr("Please select at least one container."),
+                               QString(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
+    int killedCount = 0;
+    int manualCloseCount = 0;
+    int missingPidCount = 0;
+
+    for (const auto &info : rows)
+    {
+        const qint64 nodeId = info.value(NODE_ID).toLongLong();
+        const QString containerId = info.value(CONTAINER_ID).toString();
+        const QString containerName = info.value(CONTAINER_NAME).toString();
+        stopOneAppScriptGraphicSession(nodeId, containerId, containerName, &killedCount, &manualCloseCount, &missingPidCount);
+    }
+
+    if (killedCount > 0)
+    {
+        KLOG_DEBUG() << "Stopped graphic session for " << killedCount << " container(s)."; 
+    }
+    else if (missingPidCount > 0 && manualCloseCount == 0)
+    {
+        MessageDialog::message(tr("Stop Graphic Session"),
+                               tr("No graphic session PID found for selected container(s). Nothing to stop."),
+                               QString(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+    }
+}
+
+void ContainerListPage::onAppRestart()
+{
+    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    if (rows.isEmpty())
+    {
+        MessageDialog::message(tr("Restart Graphic Session"),
+                               tr("Please select at least one container."),
+                               QString(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
+    const QString appScript = QStringLiteral("/app.sh");
+    int restartedCount = 0;
+    int startFailedCount = 0;
+    int skipNotRunningCount = 0;
+    int skipNoScriptCount = 0;
+
+    for (const auto &info : rows)
+    {
+        const qint64 nodeId = info.value(NODE_ID).toLongLong();
+        const QString containerId = info.value(CONTAINER_ID).toString();
+        const QString containerName = info.value(CONTAINER_NAME).toString();
+        const QString nodeAddr = info.value(NODE_ADDRESS).toString();
+
+        stopOneAppScriptGraphicSession(nodeId, containerId, containerName, nullptr, nullptr, nullptr);
+
+        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
+        {
+            ++skipNotRunningCount;
+            KLOG_WARNING() << "Skip graphic /app.sh restart, container not running:" << containerName;
+            continue;
+        }
+        if (info.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
+        {
+            ++skipNoScriptCount;
+            KLOG_WARNING() << "Skip graphic /app.sh restart, script not present:" << containerName;
+            continue;
+        }
+
+        if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
+            continue;
+
+        qint64 pid = 0;
+        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid))
+        {
+            saveAppScriptDetachedPid(nodeId, containerId, pid);
+            ++restartedCount;
+        }
+        else
+        {
+            ++startFailedCount;
+            KLOG_ERROR() << "Failed to restart graphic session for container:" << containerName;
+        }
+    }
+
+    if (restartedCount > 0)
+    {
+        KLOG_DEBUG() << "StartedRestarted graphic session for " << restartedCount << "container(s).";
+    }
+    else if (startFailedCount > 0)
+    {
+        MessageDialog::message(tr("Restart Graphic Session"),
+                               tr("Failed to restart graphic session for some container(s)."),
+                               QString(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+    }
+    else if (skipNotRunningCount > 0 || skipNoScriptCount > 0)
+    {
+        MessageDialog::message(tr("Restart Graphic Session"),
+                               tr("No graphic session restarted."),
+                               tr("Select running containers with the application script (/app.sh)."),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+    }
+    else
+    {
+        MessageDialog::message(tr("Restart Graphic Session"),
+                               tr("No graphic session restarted."),
+                               QString(),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+    }
+}
+
 void ContainerListPage::onBtnRestart(QModelIndex index)
 {
     QMap<int64_t, QStringList> ids;
