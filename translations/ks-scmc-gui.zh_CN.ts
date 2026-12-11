@@ -1388,8 +1388,8 @@ The first characters must be letter or digit</source>
         <translation>生成容器模板</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="629"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="749"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1013"/>
         <source>Virtual network card is bound repeatedly, please reselect</source>
         <translation>虚拟网卡重复绑定，请重新选择</translation>
     </message>
