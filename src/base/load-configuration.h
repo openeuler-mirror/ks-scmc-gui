@@ -26,6 +26,8 @@ public:
     LoadConfiguration(QObject *parent = nullptr);
     ~LoadConfiguration();
     QString getTerminalConfig(QString nodeAddr, QString containerName, QString appexec = "");
+    /** 与容器应用页一致：本机起终端 + SSH，在容器内图形环境执行 appexec（如 /app.sh） */
+    bool startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut = nullptr);
     void getSslConfig(bool &enable, QString &ca, QString &cert, QString &key);
     bool getTimeoutLogoutDisable();
 
