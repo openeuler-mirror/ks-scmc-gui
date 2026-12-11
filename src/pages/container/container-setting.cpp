@@ -1635,6 +1635,7 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
         m_baseItems.insert(insertRow, item);
         DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config, true);
         diskConfTab->setExtraDiskInfo(&d);
+        // offline 仅控制名称/挂载/容量；读写限速运行中仍可编辑（见 DiskConfTab::setExtraDiskEditable）
         diskConfTab->setExtraDiskEditable(offline);
         m_diskPages.append(diskConfTab);
         m_baseConfStack->insertWidget(insertRow, diskConfTab);
