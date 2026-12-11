@@ -544,7 +544,6 @@ void MonitorContent::getMonitorHistoryResult(const QString objID, const QPair<gr
                 minVal = qMin(minVal, value);
             }
 
-            // 根据最大值、最小值统一确定单位
             handleYValue(minVal, maxVal, unit);
 
             if (maxVal == 0)
