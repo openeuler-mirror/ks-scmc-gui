@@ -95,6 +95,8 @@ private:
     void initConnection();
     void loadSettings();
     GuideItem *createGuideItem(QListWidget *parent, QString text, int type = GUIDE_ITEM_TYPE_NORMAL, QString icon = "");
+    GuideItem *createGuideItemAt(QListWidget *parent, int row, QString text, int type = GUIDE_ITEM_TYPE_NORMAL, QString icon = "");
+    int firstBaseItemIndex(QString itemText) const;
     void initBaseConfPages();
     void initAdvancedConfPages();
     void initSecurityConfPages();
