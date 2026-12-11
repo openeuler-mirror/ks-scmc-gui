@@ -154,11 +154,14 @@ private:
     int m_nodeID;
     QString m_containerID;
     int m_netWorkCount;
+    int m_diskCount;
+    QString m_containerStatus;
 
     ContainerSettingType m_type;
     QMap<int, double> m_nodeTotalCPU;     // node total cpu
     QMap<int, double> m_nodeTotalMemory;  // node total memory
     QList<NetworkConfTab *> m_netWorkPages;
+    QList<DiskConfTab *> m_diskPages; // 第一个为根盘页，后续为额外磁盘页
     QMultiMap<int, QString> m_networksMap;
     QMultiMap<int, QPair<int, QString>> m_templateMap;
     QMap<int, NodeInfo *> m_nodeInfoMap;
