@@ -7,6 +7,7 @@
 #include "load-configuration.h"
 #include <kiran-log/qt5-log-i.h>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QProcess>
 #include <QSettings>
 #include <QString>
