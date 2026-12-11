@@ -1124,12 +1124,6 @@ The first characters must be letter or digit</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="878"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="884"/>
-        <source>App Start Stop</source>
-        <translation>应用启停</translation>
-    </message>
-    <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="934"/>
         <source>Container Name</source>
         <translation>容器名</translation>
@@ -1203,95 +1197,6 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="952"/>
         <source>More</source>
         <translation>更多</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="157"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="202"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="208"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="214"/>
-        <source>Run Graphic Session</source>
-        <translation>运行图形会话</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="158"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="332"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="371"/>
-        <source>Please select at least one container.</source>
-        <translation>请至少选择一个容器。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="203"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="353"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="424"/>
-        <source>Operation succeeded!</source>
-        <translation>操作成功！</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="204"/>
-        <source>Started graphic session for %1 container(s).</source>
-        <translation>已为 %1 个容器启动应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="209"/>
-        <source>%1 container(s) already have an active graphic session.</source>
-        <translation>%1 个容器的应用程序已在运行。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="215"/>
-        <source>No session started.</source>
-        <translation>未启动容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="216"/>
-        <source>Choose running containers that have the application script (/app.sh).</source>
-        <translation>请选择运行中且具备应用程序脚本（/app.sh）的容器。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="331"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="352"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="358"/>
-        <source>Stop Graphic Session</source>
-        <translation>停止容器的应用程序</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="354"/>
-        <source>Stopped graphic session for %1 container(s).</source>
-        <translation>已停止 %1 个容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="359"/>
-        <source>No graphic session PID found for selected container(s). Nothing to stop.</source>
-        <translation>所选容器未找到容器的应用程序，无法停止。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="370"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="423"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="429"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="435"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="441"/>
-        <source>Restart Graphic Session</source>
-        <translation>重启容器的应用程序</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="425"/>
-        <source>Restarted graphic session for %1 container(s).</source>
-        <translation>已重启 %1 个容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="430"/>
-        <source>Failed to restart graphic session for some container(s).</source>
-        <translation>部分容器的应用程序重启失败。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="436"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="442"/>
-        <source>No graphic session restarted.</source>
-        <translation>未重启容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="437"/>
-        <source>Select running containers with the application script (/app.sh).</source>
-        <translation>请选择运行中且具备应用程序脚本（/app.sh）的容器。</translation>
     </message>
 </context>
 <context>
@@ -2674,11 +2579,6 @@ The first characters must be letter or digit</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="70"/>
-        <source>Username</source>
-        <translation>用户名</translation>
-    </message>
-    <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="67"/>
         <source>Object</source>
         <translation>对象</translation>
@@ -2697,6 +2597,11 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="70"/>
         <source>Operation Result</source>
         <translation>操作结果</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="71"/>
+        <source>Operation Details</source>
+        <translation>操作详情</translation>
     </message>
     <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="119"/>

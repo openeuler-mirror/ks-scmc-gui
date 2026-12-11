@@ -7,16 +7,7 @@
 #ifndef LOADCONFIGURATION_H
 #define LOADCONFIGURATION_H
 
-#include <QMap>
 #include <QSettings>
-#include <QString>
-#include <string>
-
-/** 列表页等共用的 detached PID 进程内缓存键：nodeId|containerId */
-inline QString detachedPidMemoryCacheKey(qint64 nodeId, const QString &containerId)
-{
-    return QString::number(nodeId) + QLatin1Char('|') + containerId;
-}
 
 class LoadConfiguration : public QObject
 {
@@ -25,8 +16,6 @@ public:
     static LoadConfiguration &Instance();
     LoadConfiguration(QObject *parent = nullptr);
     ~LoadConfiguration();
-    /** 与容器应用页一致：本机起终端 + SSH，在容器内图形环境执行 appexec（如 /app.sh） */
-    bool startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut = nullptr);
     QString getTerminalConfig(QString nodeAddr, QString containerName, QString appexec = "", int nodeSshPort = 0);
     void getSslConfig(bool &enable, QString &ca, QString &cert, QString &key);
     bool getTimeoutLogoutDisable();
@@ -36,10 +25,6 @@ public:
     void removeDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID);
     qint64 loadDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID);
     QMap<qint64, qint64> loadAllDetachedPids(int64_t nodeId, const std::string &containerId);
-    /** 读取单条 detached PID（含 pid==0），不存在则返回 false */
-    bool tryGetDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID, qint64 *pidOut);
-    /** 加载并校验：pid>0 时 kill -0，失效项会从配置中删除 */
-    QMap<qint64, qint64> loadValidatedDetachedPids(int64_t nodeId, const std::string &containerId);
 
 private:
     void initConfig();
