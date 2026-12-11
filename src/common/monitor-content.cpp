@@ -360,6 +360,15 @@ void MonitorContent::processNetworkUsage(const container::MonitorHistoryReply &r
     }
 }
 
+QString MonitorContent::timeParticleTitleForInterval(int intervalMinutes) const
+{
+    // 避免 interval 为 0 时出现「时间粒子密度（0分钟/0小时）」
+    int safeInterval = qMax(intervalMinutes, 1);
+    if (safeInterval >= 60 && safeInterval % 60 == 0)
+        return tr("Time particle density(%1 hour)").arg(safeInterval / 60);
+    return tr("Time particle density(%1 minute)").arg(safeInterval);
+}
+
 void MonitorContent::onCycleChanged(int index)
 {
     ui->widget_date_selete->hide();
@@ -382,7 +391,7 @@ void MonitorContent::onCycleChanged(int index)
             m_xStart = startDate;
             m_xEnd = currDate;
             m_xInterval = 1;
-            m_xTitle = tr("Time particle density(%1 minute)").arg(m_xInterval);
+            m_xTitle = timeParticleTitleForInterval(m_xInterval);
             break;
         case CHART_CYCLE_ONE_HOUR:
             startDate = currDate.addSecs(-(60 * 60));
@@ -390,7 +399,7 @@ void MonitorContent::onCycleChanged(int index)
             m_xStart = startDate;
             m_xEnd = currDate;
             m_xInterval = 1;
-            m_xTitle = tr("Time particle density(%1 minute)").arg(m_xInterval);
+            m_xTitle = timeParticleTitleForInterval(m_xInterval);
             break;
         case CHART_CYCLE_ONE_DAY:
             startDate = currDate.addDays(-1);
@@ -398,7 +407,7 @@ void MonitorContent::onCycleChanged(int index)
             m_xStart = startDate;
             m_xEnd = currDate;
             m_xInterval = 1 * 30;
-            m_xTitle = tr("Time particle density(%1 hour)").arg(m_xInterval / 60);
+            m_xTitle = timeParticleTitleForInterval(m_xInterval);
             break;
         case CHART_CYCLE_ONE_WEEK:
             startDate = currDate.addDays(-7);
@@ -406,12 +415,12 @@ void MonitorContent::onCycleChanged(int index)
             m_xStart = startDate;
             m_xEnd = currDate;
             m_xInterval = 1 * 60;
-            m_xTitle = tr("Time particle density(%1 hour)").arg(m_xInterval / 60);
+            m_xTitle = timeParticleTitleForInterval(m_xInterval);
             break;
         default:
             break;
         }
-        Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), m_xInterval, m_containerId);
+        Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), qMax(m_xInterval, 1), m_containerId);
     }
 }
 
@@ -437,8 +446,8 @@ void MonitorContent::applyDatePicker()
     m_xStart = m_datePicker->getStartDate();
     m_xEnd = m_datePicker->getEndDate();
     m_xInterval = 1 * 60;
-    m_xTitle = tr("Time particle density(%1 hour)").arg(m_xInterval / 60);
-    Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), m_xInterval, m_containerId);
+    m_xTitle = timeParticleTitleForInterval(m_xInterval);
+    Container::getInstance().monitorHistory(m_objId, m_nodeId, m_xStart.toSecsSinceEpoch(), m_xEnd.toSecsSinceEpoch(), qMax(m_xInterval, 1), m_containerId);
 }
 
 void MonitorContent::getMonitorHistoryResult(const QString objID, const QPair<grpc::Status, container::MonitorHistoryReply> &reply)

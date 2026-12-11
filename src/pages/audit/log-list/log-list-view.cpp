@@ -22,7 +22,6 @@ LogListView::LogListView(QWidget *parent, bool is_open_paging) : TablePage(paren
     is_openPaging = is_open_paging;
     m_objId = Logging::generateId(this);
     initButtons();
-    initTable();
     initLogListConnect();
 
     connect(this, &TablePage::sigPagingSearch, this, &LogListView::searchClicked);
@@ -61,14 +60,29 @@ void LogListView::updateInfo(QString keyword)
 
 void LogListView::initTable()
 {
-    QList<QString> tableHHeaderDate = {
-        "",
-        tr("Operation Time"),
-        tr("Object"),
-        tr("Operation"),
-        tr("Operation User"),
-        tr("Operation Result"),
-        tr("Operation Details")};
+    QList<QString> tableHHeaderDate;
+    if (m_type == USERS_LOGS)
+    {
+        // 用户日志：显示用户名列（合并对象 + 操作者的展示逻辑）
+        tableHHeaderDate = {
+            "",
+            tr("Operation Time"),
+            tr("Username"),
+            tr("Operation"),
+            tr("Operation Result")};
+    }
+    else
+    {
+        // 容器日志/系统日志：保持对象 + 操作者
+        tableHHeaderDate = {
+            "",
+            tr("Operation Time"),
+            tr("Object"),
+            tr("Operation"),
+            tr("Operation User"),
+            tr("Operation Result")};
+    }
+
     setHeaderSections(tableHHeaderDate);
     setHeaderCheckable(false);
     //    setSearchableCol(2);  //设置"对象"列可供搜索
@@ -176,7 +190,12 @@ void LogListView::getLogList(LogListPageType type, int page_on)
         std::string query = m_searchKey.toStdString();
         request.mutable_filter()->set_query(query);
 
-        std::string property = "target";
+        // 用户日志：后端字段为 username；其他日志：后端字段为 target
+        std::string property;
+        if (m_type == USERS_LOGS)
+            property = "username";
+        else
+            property = "target";
         request.mutable_filter()->set_property(property);
     }
 
@@ -241,8 +260,6 @@ void LogListView::getListRuntime(const QString objId, const QPair<grpc::Status, 
         QString created = time.toString("yyyy/MM/dd hh:mm:ss");
 
         QStandardItem *itemUpdateTime = new QStandardItem(created);
-
-        QStandardItem *itemObj = new QStandardItem(logging.target().data());
 
         QStandardItem *itemOpt = new QStandardItem();
         switch (logging.event_type())
@@ -320,18 +337,33 @@ void LogListView::getListRuntime(const QString objId, const QPair<grpc::Status, 
             break;
         }
 
-        QStandardItem *itemUser = new QStandardItem(logging.username().data());
         QStandardItem *itemRes = new QStandardItem();
         if (!QString::fromStdString(logging.error().data()).isEmpty())
             itemRes->setText(tr("failed"));
         else
             itemRes->setText(tr("success"));
-        QStandardItem *itemDetail = new QStandardItem(logging.detail().data());
 
         QStandardItem *itemCheck = new QStandardItem();
         itemCheck->setCheckable(false);
 
-        setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemObj << itemOpt << itemUser << itemRes << itemDetail);
+        if (m_type == USERS_LOGS)
+        {
+            // 用户名优先取 target；若为空/占位符则退回 username
+            QString userName = QString::fromStdString(logging.target());
+            if (userName.isEmpty() || userName == "-")
+                userName = QString::fromStdString(logging.username());
+
+            QStandardItem *itemUsername = new QStandardItem(userName);
+            setTableItems(row, 0,
+                          QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemUsername << itemOpt << itemRes);
+        }
+        else
+        {
+            QStandardItem *itemObj = new QStandardItem(QString::fromStdString(logging.target()));
+            QStandardItem *itemUser = new QStandardItem(QString::fromStdString(logging.username()));
+            setTableItems(row, 0,
+                          QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemObj << itemOpt << itemUser << itemRes);
+        }
         row++;
     }
     if (getRowCount() == 0)
@@ -382,6 +414,7 @@ void LogListView::searchClicked(QString key)
 void LogListView::setLogListPageType(LogListPageType type)
 {
     m_type = type;
+    initTable();
 }
 
 void LogListView::showEvent(QShowEvent *event)
