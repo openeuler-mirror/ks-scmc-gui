@@ -283,6 +283,11 @@ bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errM
         errMsg = tr("Disk name is required");
         return false;
     }
+    if (!isValidExtraDiskNameString(name))
+    {
+        errMsg = tr("Invalid disk name: only digits, letters and Chinese characters are allowed; special characters are not allowed.");
+        return false;
+    }
     if (name.length() > 20)
     {
         errMsg = tr("Disk name must be at most 20 characters");
