@@ -94,6 +94,9 @@ QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString container
     {
         result = cmd.replace("${nodeAddr}", nodeAddr).replace("${containerName}", containerName).replace("${appexec}", appexec);
     }
+
+    injectSshPort(result, nodeSshPort);
+
     return ensureSshpassInTerminalCmd(result);
 }
 
