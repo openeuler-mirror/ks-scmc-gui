@@ -7,9 +7,54 @@
 
 #include "disk-conf-tab.h"
 #include <kiran-log/qt5-log-i.h>
+#include <QChar>
 #include <QIntValidator>
 #include <QDoubleValidator>
 #include "ui_disk-conf-tab.h"
+
+namespace
+{
+bool isAllowedExtraDiskNameCodepoint(uint ucs4)
+{
+    if (ucs4 >= static_cast<uint>('0') && ucs4 <= static_cast<uint>('9'))
+        return true;
+    if (ucs4 >= static_cast<uint>('a') && ucs4 <= static_cast<uint>('z'))
+        return true;
+    if (ucs4 >= static_cast<uint>('A') && ucs4 <= static_cast<uint>('Z'))
+        return true;
+    return QChar::script(ucs4) == QChar::Script_Han;
+}
+
+bool isValidExtraDiskNameString(const QString &name)
+{
+    int i = 0;
+    const int n = name.size();
+    while (i < n)
+    {
+        const QChar hi = name.at(i);
+        uint ucs4 = 0;
+        if (hi.isHighSurrogate())
+        {
+            if (i + 1 >= n || !name.at(i + 1).isLowSurrogate())
+                return false;
+            ucs4 = QChar::surrogateToUcs4(hi, name.at(i + 1));
+            i += 2;
+        }
+        else if (hi.isLowSurrogate())
+        {
+            return false;
+        }
+        else
+        {
+            ucs4 = hi.unicode();
+            ++i;
+        }
+        if (!isAllowedExtraDiskNameCodepoint(ucs4))
+            return false;
+    }
+    return true;
+}
+}  // namespace
 
 DiskConfTab::DiskConfTab(QWidget* parent, bool allowEditNameAndMountPoint) : QWidget(parent),
                                             ui(new Ui::DiskConfTab),
