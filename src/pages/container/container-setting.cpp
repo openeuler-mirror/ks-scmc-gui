@@ -1481,6 +1481,8 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
 
     // init ui
     auto info = reply.second.configs();
+    m_containerStatus = QString::fromStdString(info.status());
+    bool offline = isOfflineContainerStatus(m_containerStatus);
 
     // 名字
     showLongText(ui->lineEdit_name, info.name().data());
