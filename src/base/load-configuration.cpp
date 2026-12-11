@@ -57,6 +57,17 @@ QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString container
     return result;
 }
 
+bool LoadConfiguration::startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut)
+{
+    QString cmd = getTerminalConfig(nodeAddr, containerName, appexec);
+    KLOG_DEBUG() << "Detached graphic container command:" << cmd;
+    qint64 pid = 0;
+    bool ok = QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid);
+    if (pidOut)
+        *pidOut = pid;
+    return ok;
+}
+
 void LoadConfiguration::getSslConfig(bool &enable, QString &ca, QString &cert, QString &key)
 {
     enable = m_enable;
