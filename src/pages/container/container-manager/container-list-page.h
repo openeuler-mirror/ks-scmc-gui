@@ -7,8 +7,10 @@
 #ifndef CONTAINERLISTPAGE_H
 #define CONTAINERLISTPAGE_H
 
+#include <QMap>
 #include <QMenu>
 #include <QStandardItemModel>
+#include <QString>
 #include <QWidget>
 #include "base/interface/container.h"
 #include "base/interface/image.h"
