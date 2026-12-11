@@ -441,6 +441,17 @@ GuideItem *ContainerSetting::createGuideItem(QListWidget *parent, QString text, 
         }
         connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
     }
+    else if (text == DISK)
+    {
+        customItem->setDeleteBtn();
+        ++m_diskCount;
+        if (m_diskCount == 1)
+        {
+            customItem->setName(QString("%1%2").arg(text).arg("1"));
+            customItem->setDeleteBtnVisible(false);
+        }
+        connect(customItem, &GuideItem::sigDeleteItem, this, &ContainerSetting::onDelItem);
+    }
     customItem->setTipLinePosition(TIP_LINE_POSITION_RIGHT);
     parent->addItem(newItem);
     parent->setItemWidget(newItem, customItem);
