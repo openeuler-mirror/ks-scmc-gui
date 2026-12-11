@@ -534,9 +534,6 @@ void MonitorContent::getMonitorHistoryResult(const QString objID, const QPair<gr
         }
         else
         {
-            // 以net_tx()数据范围作为图表的y轴和数据单位
-            // 先遍历一次获取最大值、最小值
-            // net_tx()单位为MB
             double maxVal = 0.0;
             double minVal = 0.0;
 
