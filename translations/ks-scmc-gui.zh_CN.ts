@@ -1119,12 +1119,6 @@ The first characters must be letter or digit</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="878"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="884"/>
-        <source>App Start Stop</source>
-        <translation>应用启停</translation>
-    </message>
-    <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="934"/>
         <source>Container Name</source>
         <translation>容器名</translation>
@@ -1198,95 +1192,6 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="952"/>
         <source>More</source>
         <translation>更多</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="157"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="202"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="208"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="214"/>
-        <source>Run Graphic Session</source>
-        <translation>运行图形会话</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="158"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="332"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="371"/>
-        <source>Please select at least one container.</source>
-        <translation>请至少选择一个容器。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="203"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="353"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="424"/>
-        <source>Operation succeeded!</source>
-        <translation>操作成功！</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="204"/>
-        <source>Started graphic session for %1 container(s).</source>
-        <translation>已为 %1 个容器启动应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="209"/>
-        <source>%1 container(s) already have an active graphic session.</source>
-        <translation>%1 个容器的应用程序已在运行。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="215"/>
-        <source>No session started.</source>
-        <translation>未启动容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="216"/>
-        <source>Choose running containers that have the application script (/app.sh).</source>
-        <translation>请选择运行中且具备应用程序脚本（/app.sh）的容器。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="331"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="352"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="358"/>
-        <source>Stop Graphic Session</source>
-        <translation>停止容器的应用程序</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="354"/>
-        <source>Stopped graphic session for %1 container(s).</source>
-        <translation>已停止 %1 个容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="359"/>
-        <source>No graphic session PID found for selected container(s). Nothing to stop.</source>
-        <translation>所选容器未找到容器的应用程序，无法停止。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="370"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="423"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="429"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="435"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="441"/>
-        <source>Restart Graphic Session</source>
-        <translation>重启容器的应用程序</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="425"/>
-        <source>Restarted graphic session for %1 container(s).</source>
-        <translation>已重启 %1 个容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="430"/>
-        <source>Failed to restart graphic session for some container(s).</source>
-        <translation>部分容器的应用程序重启失败。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="436"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="442"/>
-        <source>No graphic session restarted.</source>
-        <translation>未重启容器的应用程序。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="437"/>
-        <source>Select running containers with the application script (/app.sh).</source>
-        <translation>请选择运行中且具备应用程序脚本（/app.sh）的容器。</translation>
     </message>
 </context>
 <context>
@@ -1405,12 +1310,21 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-setting.cpp" line="723"/>
         <location filename="../src/pages/container/container-setting.cpp" line="784"/>
         <location filename="../src/pages/container/container-setting.cpp" line="795"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="824"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="805"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="806"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="826"/>
         <location filename="../src/pages/container/container-setting.cpp" line="841"/>
         <location filename="../src/pages/container/container-setting.cpp" line="852"/>
         <location filename="../src/pages/container/container-setting.cpp" line="863"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="748"/>
         <location filename="../src/pages/container/container-setting.cpp" line="889"/>
         <location filename="../src/pages/container/container-setting.cpp" line="905"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="965"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="966"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="985"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="986"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1012"/>
         <source>Input error</source>
         <translation>输入错误</translation>
     </message>
@@ -1474,8 +1388,8 @@ The first characters must be letter or digit</source>
         <translation>生成容器模板</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="629"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="749"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1013"/>
         <source>Virtual network card is bound repeatedly, please reselect</source>
         <translation>虚拟网卡重复绑定，请重新选择</translation>
     </message>
@@ -1486,7 +1400,10 @@ The first characters must be letter or digit</source>
         <translation>CPU数据</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-setting.cpp" line="829"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="804"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="965"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="985"/>
         <source>Disk Data</source>
         <translation>磁盘数据</translation>
     </message>
@@ -1599,6 +1516,18 @@ The first characters must be letter or digit</source>
         <source>Update template failed!</source>
         <translation>更新模板失败！</translation>
     </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1238"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1289"/>
+        <source>Operation not allowed</source>
+        <translation>不允许操作</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="1239"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1290"/>
+        <source>Creating or modifying disks requires the container to be offline.</source>
+        <translation>新增或修改磁盘需要容器处于离线状态。</translation>
+    </message>
 </context>
 <context>
     <name>ContainerUpdateImage</name>
@@ -1698,30 +1627,96 @@ The first characters must be letter or digit</source>
         <translation>磁盘读速度</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="21"/>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="22"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="71"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="72"/>
         <source>0-4096, default 0</source>
         <translation>0-4096, 默认 0</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="27"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="73"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="217"/>
         <source>Disk size limit in GB, default 5</source>
         <translation>磁盘容量大小限制默认5GB</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="35"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="80"/>
         <source>Root Disk</source>
         <translation>根磁盘</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="124"/>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="172"/>
         <source>Disk size limit must be a positive number</source>
         <translation>磁盘容量大小限制必须为正数</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="179"/>
+        <source>Disk size limit cannot exceed 1000 GB</source>
+        <translation>磁盘容量大小限制不能超过 1000 GB</translation>
     </message>
     <message>
         <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="135"/>
         <source>Disk size limit (%1 GB) cannot be less than used disk space (%2 GB)</source>
         <translation>磁盘容量大小限制（%1 GB）不能小于已使用空间（%2 GB）</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="203"/>
+        <source>Disk name, e.g. disk1</source>
+        <translation>磁盘名称，例如 disk1</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="204"/>
+        <source>Mount point, e.g. /data</source>
+        <translation>挂载点，例如 /data</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="207"/>
+        <source>Extra disk size in GB, 0.01 to 500</source>
+        <translation>额外磁盘容量（GB），范围 0.01～500</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="282"/>
+        <source>Disk name must be at most 20 characters</source>
+        <translation>磁盘名不能超过 20 个字符</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="299"/>
+        <source>Extra disk size must be a number</source>
+        <translation>额外磁盘容量必须为数字</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="304"/>
+        <source>Extra disk size cannot be less than 0.01 GB</source>
+        <translation>额外磁盘容量不能小于 0.01 GB</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="309"/>
+        <source>Extra disk size cannot exceed 500 GB</source>
+        <translation>额外磁盘容量不能超过 500 GB</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="331"/>
+        <source>Extra disk read speed must be an integer from 0 to 4096 (MB/s)</source>
+        <translation>额外磁盘读速度须为 0～4096 之间的整数（MB/s）</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="341"/>
+        <source>Extra disk write speed must be an integer from 0 to 4096 (MB/s)</source>
+        <translation>额外磁盘写速度须为 0～4096 之间的整数（MB/s）</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="272"/>
+        <source>Disk name is required</source>
+        <translation>请填写磁盘名</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="277"/>
+        <source>Invalid disk name: only digits, letters and Chinese characters are allowed; special characters are not allowed.</source>
+        <translation>磁盘名不合法：仅支持数字、英文字母与中文，不支持特殊字符（如空格、符号等）。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/base-configuration/disk-conf-tab.cpp" line="287"/>
+        <source>Mount point must be an absolute path</source>
+        <translation>挂载点必须为绝对路径</translation>
     </message>
 </context>
 <context>
@@ -2579,11 +2574,6 @@ The first characters must be letter or digit</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="70"/>
-        <source>Username</source>
-        <translation>用户名</translation>
-    </message>
-    <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="67"/>
         <source>Object</source>
         <translation>对象</translation>
@@ -2602,6 +2592,11 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="70"/>
         <source>Operation Result</source>
         <translation>操作结果</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="71"/>
+        <source>Operation Details</source>
+        <translation>操作详情</translation>
     </message>
     <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="119"/>

@@ -7,10 +7,8 @@
 #ifndef CONTAINERLISTPAGE_H
 #define CONTAINERLISTPAGE_H
 
-#include <QMap>
 #include <QMenu>
 #include <QStandardItemModel>
-#include <QString>
 #include <QWidget>
 #include "base/interface/container.h"
 #include "base/interface/image.h"
@@ -71,10 +69,6 @@ private slots:
 
     void updateContainerVersionFinished(const QString objId, const QPair<grpc::Status, container::UpdateContainerVersionReply> &);
 
-    void onAppRun();
-    void onAppStop();
-    void onAppRestart();
-
 signals:
     void sigContainerNameClicked(QMap<QString, QVariant> infoMap);
 
@@ -93,17 +87,6 @@ private:
     void refresh(const QString keyword = "", bool clear = false);
     int popupAuthDialog();
 
-    /** 列表批量 /app.sh 图形会话的 PID 缓存（与 ContainerAppPage detached 逻辑一致，使用虚拟 appId 写入配置） */
-    void hydrateAppScriptDetachedFromConfig(qint64 nodeId, const QString &containerId);
-    bool trySkipIfAppScriptGraphicRunning(qint64 nodeId, const QString &containerId, const QString &containerName);
-    void saveAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 pid);
-    void removeAppScriptDetachedPid(qint64 nodeId, const QString &containerId);
-    /** 先内存后配置查找列表页 /app.sh 图形会话 PID，找到返回 true 并写入 pid（可为 0） */
-    bool lookupAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 *pidOut);
-    /** 停止单个容器的列表 /app.sh 图形会话（同 onAppStop 单行）；计数指针可为 nullptr */
-    void stopOneAppScriptGraphicSession(qint64 nodeId, const QString &containerId, const QString &containerName,
-                                        int *killedCount, int *manualCloseCount, int *missingPidCount);
-
 private:
     QString m_objId;
     int m_nodeId;
@@ -119,8 +102,6 @@ private:
     QMultiMap<int, QString> m_networksMap;
     QMap<int, NodeInfo *> m_nodeInfoMap;
     QStringList m_imageInfos;
-    /** key: nodeId|containerId */
-    QMap<QString, qint64> m_listAppScriptDetachedPids;
 };
 
 #endif  // CONTAINERLISTPAGE_H
