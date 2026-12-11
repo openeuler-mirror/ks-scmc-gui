@@ -28,6 +28,7 @@
 #include "container-list-page.h"
 #include "container-update-image.h"
 #include "load-configuration.h"
+#include "notification-manager.h"
 
 #define CONTAINER_STATUS_RUNNING "running"
 #define CONTAINRT_STATUS_CREATED "created"
