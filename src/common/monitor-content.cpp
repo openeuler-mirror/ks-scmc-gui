@@ -485,20 +485,26 @@ void MonitorContent::getMonitorHistoryResult(const QString objID, const QPair<gr
     {
         hasNetRx = true;
 
-        // 优先以net_rx()数据范围作为图表的y轴和数据单位
         double maxVal = 0.0;
         double minVal = 0.0;
 
-        // 先遍历一次获取最大值、最小值
-        // net_rx()单位为MB
         for (auto i : reply.second.net_rx())
         {
             double value = i.value();
             maxVal = qMax(maxVal, value);
             minVal = qMin(minVal, value);
         }
+        // 两路同图：仅用 RX 定轴会导致 TX 峰值更大时越界
+        if (reply.second.net_tx_size() > 0)
+        {
+            for (auto i : reply.second.net_tx())
+            {
+                double value = i.value();
+                maxVal = qMax(maxVal, value);
+                minVal = qMin(minVal, value);
+            }
+        }
 
-        // 根据最大值、最小值统一确定单位
         handleYValue(minVal, maxVal, unit);
 
         if (maxVal == 0)
