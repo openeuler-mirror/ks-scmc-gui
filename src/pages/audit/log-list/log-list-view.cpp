@@ -337,18 +337,33 @@ void LogListView::getListRuntime(const QString objId, const QPair<grpc::Status, 
             break;
         }
 
-        QStandardItem *itemUser = new QStandardItem(logging.username().data());
         QStandardItem *itemRes = new QStandardItem();
         if (!QString::fromStdString(logging.error().data()).isEmpty())
             itemRes->setText(tr("failed"));
         else
             itemRes->setText(tr("success"));
-        QStandardItem *itemDetail = new QStandardItem(logging.detail().data());
 
         QStandardItem *itemCheck = new QStandardItem();
         itemCheck->setCheckable(false);
 
-        setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemObj << itemOpt << itemUser << itemRes << itemDetail);
+        if (m_type == USERS_LOGS)
+        {
+            // 用户名优先取 target；若为空/占位符则退回 username
+            QString userName = QString::fromStdString(logging.target());
+            if (userName.isEmpty() || userName == "-")
+                userName = QString::fromStdString(logging.username());
+
+            QStandardItem *itemUsername = new QStandardItem(userName);
+            setTableItems(row, 0,
+                          QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemUsername << itemOpt << itemRes);
+        }
+        else
+        {
+            QStandardItem *itemObj = new QStandardItem(QString::fromStdString(logging.target()));
+            QStandardItem *itemUser = new QStandardItem(QString::fromStdString(logging.username()));
+            setTableItems(row, 0,
+                          QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemObj << itemOpt << itemUser << itemRes);
+        }
         row++;
     }
     if (getRowCount() == 0)
