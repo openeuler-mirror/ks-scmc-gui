@@ -675,6 +675,35 @@ void ContainerSetting::updateRemovableItem(QString itemText)
             }
         }
     }
+
+    if (itemText == DISK)
+    {
+        count = 1;
+        if (m_diskCount > 1)
+        {
+            for (int i = 0; i < m_baseItems.count(); i++)
+            {
+                GuideItem *item = m_baseItems.at(i);
+                if (item->getItemText() == itemText)
+                {
+                    item->setDeleteBtnVisible(true);
+                    item->setName(QString("%1%2").arg(itemText).arg(count++));
+                }
+            }
+        }
+        else if (m_diskCount == 1)
+        {
+            for (int i = 0; i < m_baseItems.count(); i++)
+            {
+                GuideItem *item = m_baseItems.at(i);
+                if (item->getItemText() == itemText)
+                {
+                    item->setDeleteBtnVisible(false);
+                    item->setName(QString("%1%2").arg(itemText).arg(count++));
+                }
+            }
+        }
+    }
 }
 
 void ContainerSetting::setNodeNetworkList(int nodeId)
