@@ -16,7 +16,7 @@ public:
     static LoadConfiguration &Instance();
     LoadConfiguration(QObject *parent = nullptr);
     ~LoadConfiguration();
-    QString getTerminalConfig(QString nodeAddr, QString containerName, QString appexec = "");
+    QString getTerminalConfig(QString nodeAddr, QString containerName, QString appexec = "", int nodeSshPort = 0);
     void getSslConfig(bool &enable, QString &ca, QString &cert, QString &key);
     bool getTimeoutLogoutDisable();
 
