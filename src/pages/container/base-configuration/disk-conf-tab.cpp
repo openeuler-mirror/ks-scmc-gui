@@ -268,6 +268,8 @@ void DiskConfTab::setExtraDiskDefaults(const QString &diskName, const QString &m
     if (sizeGB <= 0)
         sizeGB = 5.0;
     ui->lineEdit_disk_size->setText(QString::number(sizeGB, 'f', 2));
+    ui->lineEdit_read_speed->setText(QStringLiteral("0"));
+    ui->lineEdit_write_speed->setText(QStringLiteral("0"));
 }
 
 bool DiskConfTab::getExtraDiskInfo(container::ContainerDisk* disk, QString& errMsg) const
