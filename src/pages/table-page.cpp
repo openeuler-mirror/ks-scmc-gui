@@ -620,9 +620,13 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
         if (nameItem)
         {
             auto infoMap = nameItem->data().value<QMap<QString, QVariant>>();
-            if ((infoMap.value(CONTAINER_STATUS).toString() == "running" && item->checkState() == Qt::CheckState::Checked))
+            if (item->checkState() == Qt::CheckState::Checked)
             {
-                hasRunningCtn = true;
+                if (infoMap.value(CONTAINER_STATUS).toString() == "running")
+                    hasRunningCtn = true;
+                if (infoMap.contains(CONTAINER_APP_SCRIPT_PRESENT) &&
+                    infoMap.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
+                    hasOfflineApp = true;
             }
         }
         // 若为单选，将其他选中复选框置为未选中
