@@ -15,7 +15,7 @@ add_definitions(-std=gnu++11)
 
 qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
 
-find_package(Qt5 COMPONENTS Widgets DBus Gui Core Network)
+find_package(Qt5 COMPONENTS Widgets DBus Gui Core)
 
 set(include_dir_list
     ${INCLUDE_DIRS}
@@ -39,7 +39,6 @@ set(link_lib_list
     Qt5::Widgets
     Qt5::Charts
     Qt5::DBus
-    Qt5::Network
     ${KIRAN_WIDGETS_QT5_LIBRARIES}
     ${KLOG_QT5_LIBRARIES}
     ${GRPCXX_LIBRARIES}
