@@ -648,6 +648,7 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
     {
         setOpBtnEnabled(OPERATOR_BUTTON_TYPE_BATCH, true);
         emit sigDisableDelBtn(hasRunningCtn);
+        emit sigDisableAppStartStopBtn(hasOfflineApp);
 
         if (num == m_model->rowCount())
             m_headerView->setCheckState(true);
