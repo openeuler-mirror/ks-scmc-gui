@@ -627,10 +627,6 @@ message ContainerDisk {
     string mount_point = 2;
     // 磁盘容量限制，单位 MB
     double size_mb = 3;
-    // 该数据盘读速率上限，单位 MB/s，0 表示不单独限制（与根分区 ResourceLimit 无关）
-    int64 disk_rbw = 4;
-    // 该数据盘写速率上限，单位 MB/s，0 表示不单独限制
-    int64 disk_wbw = 5;
 }
 
 message ContainerMiscConfig {

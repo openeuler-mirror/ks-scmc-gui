@@ -822,11 +822,6 @@ bool ContainerSetting::writeContainerConfig(container::ContainerConfigs *cntrCfg
         auto d = cntrCfg->add_disks();
         if (!page->getExtraDiskInfo(d, diskErr))
         {
-            MessageDialog::message(tr("Disk Data"),
-                                   tr("Input error"),
-                                   diskErr,
-                                   ":/images/error.svg",
-                                   MessageDialog::StandardButton::Ok);
             errMsg = diskErr;
             return false;
         }
@@ -921,10 +916,6 @@ void ContainerSetting::createContainer()
 	KLOG_INFO() << "createRequest:" << request.DebugString().data();
         Container::getInstance().createContainer(m_objId, request);
     }
-    else
-    {
-        ui->btn_confirm->setEnabled(true);
-    }
 }
 
 void ContainerSetting::updateContainer()
@@ -971,7 +962,7 @@ void ContainerSetting::updateContainer()
     }
     diskPage->getSpeed(rsrcCfg);
 
-    // extra disks（新增/删盘/改容量须离线；读写限速可运行中修改）
+    // extra disks（后端要求离线状态校验）
     request.clear_disks();
     for (int i = 1; i < m_diskPages.size(); ++i)
     {
@@ -1635,7 +1626,6 @@ void ContainerSetting::getContainerInspectResult(QString objId, const QPair<grpc
         m_baseItems.insert(insertRow, item);
         DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config, true);
         diskConfTab->setExtraDiskInfo(&d);
-        // offline 仅控制名称/挂载/容量；读写限速运行中仍可编辑（见 DiskConfTab::setExtraDiskEditable）
         diskConfTab->setExtraDiskEditable(offline);
         m_diskPages.append(diskConfTab);
         m_baseConfStack->insertWidget(insertRow, diskConfTab);
