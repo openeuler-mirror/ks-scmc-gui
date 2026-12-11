@@ -1405,12 +1405,21 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-setting.cpp" line="723"/>
         <location filename="../src/pages/container/container-setting.cpp" line="784"/>
         <location filename="../src/pages/container/container-setting.cpp" line="795"/>
-        <location filename="../src/pages/container/container-setting.cpp" line="824"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="805"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="806"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="825"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="826"/>
         <location filename="../src/pages/container/container-setting.cpp" line="841"/>
         <location filename="../src/pages/container/container-setting.cpp" line="852"/>
         <location filename="../src/pages/container/container-setting.cpp" line="863"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="748"/>
         <location filename="../src/pages/container/container-setting.cpp" line="889"/>
         <location filename="../src/pages/container/container-setting.cpp" line="905"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="965"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="966"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="985"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="986"/>
+        <location filename="../src/pages/container/container-setting.cpp" line="1012"/>
         <source>Input error</source>
         <translation>输入错误</translation>
     </message>
