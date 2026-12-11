@@ -520,6 +520,7 @@ void ContainerSetting::initBaseConfPages()
 
     DiskConfTab *diskConfTab = new DiskConfTab(ui->tab_base_config);
     m_baseConfStack->addWidget(diskConfTab);
+    m_diskPages.append(diskConfTab);
 
     NetworkConfTab *networkConfTab = new NetworkConfTab(ui->tab_base_config);
     m_baseConfStack->addWidget(networkConfTab);
