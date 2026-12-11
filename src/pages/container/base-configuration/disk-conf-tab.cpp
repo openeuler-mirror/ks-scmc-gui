@@ -256,6 +256,8 @@ void DiskConfTab::setExtraDiskInfo(const container::ContainerDisk* disk)
         double gb = disk->size_mb() / 1024.0;
         ui->lineEdit_disk_size->setText(QString::number(gb, 'f', 2));
     }
+    ui->lineEdit_read_speed->setText(QString::number(disk->disk_rbw()));
+    ui->lineEdit_write_speed->setText(QString::number(disk->disk_wbw()));
 }
 
 void DiskConfTab::setExtraDiskDefaults(const QString &diskName, const QString &mountPoint, double sizeGB)
