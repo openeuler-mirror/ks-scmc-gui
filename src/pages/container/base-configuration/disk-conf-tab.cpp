@@ -223,14 +223,21 @@ void DiskConfTab::setExtraDiskEditable(bool editable)
     if (!m_extraDiskMode)
         return;
 
+    // 名称/挂载点/容量：与后端一致，仅离线可改
     ui->lineEdit_disk_name->setReadOnly(!editable);
     ui->lineEdit_mount_point->setReadOnly(!editable);
     ui->lineEdit_disk_size->setReadOnly(!editable);
 
-    const QString style = editable ? QString("") : QString("QLineEdit{background-color:#e8e8e8;color:#606060;}");
-    ui->lineEdit_disk_name->setStyleSheet(style);
-    ui->lineEdit_mount_point->setStyleSheet(style);
-    ui->lineEdit_disk_size->setStyleSheet(style);
+    const QString greyStyle = QString("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+    ui->lineEdit_disk_name->setStyleSheet(editable ? QString("") : greyStyle);
+    ui->lineEdit_mount_point->setStyleSheet(editable ? QString("") : greyStyle);
+    ui->lineEdit_disk_size->setStyleSheet(editable ? QString("") : greyStyle);
+
+    // 读写限速：与根分区一致，运行中可修改（由 Agent Update + blkio 合并生效）
+    ui->lineEdit_read_speed->setReadOnly(false);
+    ui->lineEdit_write_speed->setReadOnly(false);
+    ui->lineEdit_read_speed->setStyleSheet(QString(""));
+    ui->lineEdit_write_speed->setStyleSheet(QString(""));
 }
 
 void DiskConfTab::setExtraDiskInfo(const container::ContainerDisk* disk)
