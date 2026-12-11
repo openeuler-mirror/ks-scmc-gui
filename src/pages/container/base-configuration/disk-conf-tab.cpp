@@ -99,6 +99,14 @@ void DiskConfTab::setDiskLimit(container::ResourceLimit* cfg)
                 << "disk limit:" << diskLimitMB << "MB";
 }
 
+void DiskConfTab::setDiskLimitEditable(bool editable)
+{
+    // 根磁盘的容量输入框可控（容器在线时不可调整）
+    ui->lineEdit_disk_size->setReadOnly(!editable);
+    const QString style = editable ? QString("") : QString("QLineEdit{background-color:#e8e8e8;color:#606060;}");
+    ui->lineEdit_disk_size->setStyleSheet(style);
+}
+
 bool DiskConfTab::getDiskLimit(container::ResourceLimit* cfg, QString& errMsg)
 {
     if (!cfg)
