@@ -93,7 +93,6 @@ Requires:       qt5-qtcharts
 Requires:       c-ares
 Requires:       fcitx-qt5
 Requires:       libarchive
-Requires:       sshpass
 
 %if 0%{?enable_set_palette}
 Requires:	kiran-qt5-integration >= 2.4
