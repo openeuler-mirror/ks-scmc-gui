@@ -1290,21 +1290,33 @@ void ContainerSetting::onAddItem(QAction *action)
 void ContainerSetting::onDelItem()
 {
     GuideItem *guideItem = qobject_cast<GuideItem *>(sender());
-    auto ret = MessageDialog::message(tr("Delete Network card"),
-                                      tr("Are you sure you want to delete the network card?"),
+    QString itemText = guideItem ? guideItem->getItemText() : "";
+    if (itemText == DISK && m_type == CONTAINER_SETTING_TYPE_CONTAINER_EDIT && !isOfflineContainerStatus(m_containerStatus))
+    {
+        MessageDialog::message(windowTitle(),
+                               tr("Operation not allowed"),
+                               tr("Creating or modifying disks requires the container to be offline."),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+    QString title = (itemText == DISK) ? tr("Delete Disk") : tr("Delete Network card");
+    QString msg = (itemText == DISK) ? tr("Are you sure you want to delete the disk?") : tr("Are you sure you want to delete the network card?");
+    auto ret = MessageDialog::message(title,
+                                      msg,
                                       tr("It can't be recovered after deletion.Are you sure you want to continue?"),
                                       ":/images/warning.svg",
                                       MessageDialog::StandardButton::Yes | MessageDialog::StandardButton::Cancel);
     if (ret == MessageDialog::StandardButton::Yes)
     {
         int row = 0;
-        while (row < ui->listwidget_base_config->count() && m_netWorkCount > 1)
+        while (row < ui->listwidget_base_config->count())
         {
             QListWidgetItem *item = ui->listwidget_base_config->item(row);
             if (ui->listwidget_base_config->itemWidget(item) == guideItem)
             {
-                deleteItem(NETWORK_CARD, row);
-                updateRemovableItem(NETWORK_CARD);
+                deleteItem(itemText, row);
+                updateRemovableItem(itemText);
                 break;
             }
             row++;
