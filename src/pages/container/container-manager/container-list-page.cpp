@@ -655,7 +655,8 @@ void ContainerListPage::onTerminal(int row)
     //    auto cmd = QString("%1 \"ssh -Xt root@%2 CONTAINER_NAME=%3 bash --rcfile %4\"")
     //                   .arg(TERMINAL_CMD, nodeAddr, containerName, BASHRC_FILE);
 
-    auto cmd = LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName);
+    auto cmd = withContainerTerminalTitle(LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName), nodeAddr,
+                                          containerName);
     KLOG_DEBUG() << "Terminal command:" << cmd;
     qint64 pid = 0;
     if (!QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid))
