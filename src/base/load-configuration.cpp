@@ -8,6 +8,7 @@
 #include <kiran-log/qt5-log-i.h>
 #include <QByteArray>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QProcess>
 #include <QSettings>
 #include <QString>
