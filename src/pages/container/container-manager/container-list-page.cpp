@@ -622,10 +622,10 @@ void ContainerListPage::onTerminal(int row)
     //                   .arg(TERMINAL_CMD, nodeAddr, containerName, BASHRC_FILE);
 
     auto cmd = LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName);
-
     KLOG_DEBUG() << "Terminal command:" << cmd;
-    QProcess proc;
-    proc.startDetached(cmd);
+    qint64 pid = 0;
+    if (!QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid))
+        KLOG_ERROR() << "Failed to start detached terminal for container:" << containerName;
 }
 
 void ContainerListPage::getContainerListResult(const QString objId, const QPair<grpc::Status, container::ListReply> &reply)
