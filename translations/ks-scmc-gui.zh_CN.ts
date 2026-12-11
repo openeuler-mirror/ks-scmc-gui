@@ -1019,6 +1019,11 @@ The first characters must be letter or digit</source>
         <translation>重启中</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="120"/>
+        <source>In maintenance</source>
+        <translation>维护中</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="200"/>
         <source>Update Image Version</source>
         <translation>更新镜像版本</translation>
