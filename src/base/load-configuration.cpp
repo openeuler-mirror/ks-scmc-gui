@@ -205,9 +205,10 @@ QString LoadConfiguration::getTerminalConfig(QString nodeAddr, QString container
     return ensureSshpassInTerminalCmd(result);
 }
 
-bool LoadConfiguration::startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut)
+bool LoadConfiguration::startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut, int nodeSshPort)
 {
-    QString cmd = getTerminalConfig(nodeAddr, containerName, appexec);
+    QString cmd = getTerminalConfig(nodeAddr, containerName, appexec, nodeSshPort);
+    
     KLOG_DEBUG() << "Detached graphic container command:" << redactSshpassInCmdForLog(cmd);
     qint64 pid = 0;
     bool ok = QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid);
