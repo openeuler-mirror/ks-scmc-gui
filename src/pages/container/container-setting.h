@@ -86,6 +86,8 @@ public:
     void getTemplateInspect();
     void getTemplateInspect(int templateID);
 
+    ContainerSettingType settingType() const { return m_type; }
+
 protected:
     bool eventFilter(QObject *obj, QEvent *ev);
 
