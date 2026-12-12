@@ -3772,6 +3772,11 @@ Instruction</source>
         <translation>请输入完整信息！</translation>
     </message>
     <message>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="425"/>
+        <source>Invalid network interface name.</source>
+        <translation>无效的网卡名称。</translation>
+    </message>
+    <message>
         <location filename="../src/pages/node/network/network-list-page.cpp" line="403"/>
         <source>Cancel</source>
         <translation>取消</translation>
