@@ -52,36 +52,36 @@ void TransmissionItem::setStatus(ImageTransmissionStatus status, const QString &
     switch (status)
     {
     case IMAGE_TRANSMISSION_STATUS_CALCULATING:
-        strStatus = tr("Calculating checksum");
+        strStatus = detail.isEmpty() ? tr("Calculating checksum") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING:
-        strStatus = tr("Uploading");
+        strStatus = detail.isEmpty() ? tr("Uploading") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER:
-        strStatus = tr("Awaiting server confirmation");
+        strStatus = detail.isEmpty() ? tr("Awaiting server confirmation") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
         allowClose = false;
         break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED:
-        strStatus = tr("Uploading failed");
+        strStatus = detail.isEmpty() ? tr("Uploading failed") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #e53935;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL:
-        strStatus = tr("Uploading successful");
+        strStatus = detail.isEmpty() ? tr("Uploading successful") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #00921b;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_DOWNLOADING:
-        strStatus = tr("Downloading");
+        strStatus = detail.isEmpty() ? tr("Downloading") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #2eb3ff;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_DOWNLOADING_FAILED:
-        strStatus = tr("Downloading failed");
+        strStatus = detail.isEmpty() ? tr("Downloading failed") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #2eb3ff;}");
         break;
     case IMAGE_TRANSMISSION_STATUS_DOWNLOADING_SUCCESSFUL:
-        strStatus = tr("Downloading successful");
+        strStatus = detail.isEmpty() ? tr("Downloading successful") : detail;
         ui->progressBar->setStyleSheet("#progressBar::chunk{background-color: #2eb3ff;}");
         break;
     default:
