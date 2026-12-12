@@ -71,6 +71,10 @@ private slots:
 
     void updateContainerVersionFinished(const QString objId, const QPair<grpc::Status, container::UpdateContainerVersionReply> &);
 
+    void onAppRun();
+    void onAppStop();
+    void onAppRestart();
+
 signals:
     void sigContainerNameClicked(QMap<QString, QVariant> infoMap);
 
