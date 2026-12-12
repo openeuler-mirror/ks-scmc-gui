@@ -6,6 +6,8 @@
  */
 #include "table-page.h"
 #include <kiran-log/qt5-log-i.h>
+#include <QAbstractScrollArea>
+#include <QHeaderView>
 #include <QHBoxLayout>
 #include <QPainter>
 #include <QProxyStyle>
@@ -194,7 +196,7 @@ void TablePage::setSortableCol(int col, Qt::SortOrder order)
     ui->tableView->sortByColumn(col, order);
 }
 
-void TablePage::setHeaderSections(QStringList names)
+void TablePage::setHeaderSections(QStringList names, int dataColumnWidth, int actionColumnWidth, int minimumSectionSize)
 {
     // 插入表头数据
     for (int i = 0; i < names.size(); i++)
@@ -203,16 +205,28 @@ void TablePage::setHeaderSections(QStringList names)
         headItem->setTextAlignment(Qt::AlignVCenter | Qt::AlignLeft);
         m_model->setHorizontalHeaderItem(i, headItem);
     }
-    ui->tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-    ui->tableView->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
-    ui->tableView->horizontalHeader()->setSectionResizeMode(names.size() - 1, QHeaderView::Fixed);
+    QHeaderView *hh = ui->tableView->horizontalHeader();
+    hh->setSectionResizeMode(QHeaderView::Stretch);
+    if (!names.isEmpty())
+        hh->setSectionResizeMode(0, QHeaderView::Fixed);
+    if (names.size() > 1)
+        hh->setSectionResizeMode(names.size() - 1, QHeaderView::Fixed);
+    if (minimumSectionSize >= 0)
+        hh->setMinimumSectionSize(minimumSectionSize);
 
-    // 设置列宽度
-    for (int i = 0; i < names.size(); i++)
-    {
-        ui->tableView->setColumnWidth(i + 1, 150);
-    }
     ui->tableView->setColumnWidth(0, 30);
+    // 中间列为 Stretch 时的初始宽度；末列单独设置以便容纳操作按钮
+    for (int c = 1; c + 1 < names.size(); ++c)
+        ui->tableView->setColumnWidth(c, dataColumnWidth);
+    if (names.size() >= 2 && actionColumnWidth > 0)
+        ui->tableView->setColumnWidth(names.size() - 1, actionColumnWidth);
+}
+
+void TablePage::setTableHorizontalFitViewportWidth(bool on)
+{
+    ui->tableView->setHorizontalScrollBarPolicy(on ? Qt::ScrollBarAlwaysOff : Qt::ScrollBarAsNeeded);
+    if (on)
+        ui->tableView->setSizeAdjustPolicy(QAbstractScrollArea::AdjustIgnored);
 }
 
 void TablePage::setHeaderCheckable(bool checkable)
@@ -372,7 +386,8 @@ void TablePage::initUI()
 
     // 设置表头
     m_headerView = new HeaderView(true, ui->tableView);
-    m_headerView->setStretchLastSection(true);
+    // 末列多为固定宽度的操作列；若 stretchLastSection 为 true，与 Fixed 末列并存时中间列不易被压缩，易出横向滚动条
+    m_headerView->setStretchLastSection(false);
     ui->tableView->setHorizontalHeader(m_headerView);
 
     // 隐藏列表头

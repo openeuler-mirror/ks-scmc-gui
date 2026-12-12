@@ -679,29 +679,24 @@ void ContainerSetting::updateRemovableItem(QString itemText)
     if (itemText == DISK)
     {
         count = 1;
-        if (m_diskCount > 1)
+        bool rootDiskMarked = false;
+        for (int i = 0; i < m_baseItems.count(); i++)
         {
-            for (int i = 0; i < m_baseItems.count(); i++)
+            GuideItem *item = m_baseItems.at(i);
+            if (item->getItemText() != itemText)
+                continue;
+
+            // 根磁盘（第一个磁盘）永远不可删除；其余额外磁盘可删除。
+            if (!rootDiskMarked)
             {
-                GuideItem *item = m_baseItems.at(i);
-                if (item->getItemText() == itemText)
-                {
-                    item->setDeleteBtnVisible(true);
-                    item->setName(QString("%1%2").arg(itemText).arg(count++));
-                }
+                item->setDeleteBtnVisible(false);
+                rootDiskMarked = true;
             }
-        }
-        else if (m_diskCount == 1)
-        {
-            for (int i = 0; i < m_baseItems.count(); i++)
+            else
             {
-                GuideItem *item = m_baseItems.at(i);
-                if (item->getItemText() == itemText)
-                {
-                    item->setDeleteBtnVisible(false);
-                    item->setName(QString("%1%2").arg(itemText).arg(count++));
-                }
+                item->setDeleteBtnVisible(true);
             }
+            item->setName(QString("%1%2").arg(itemText).arg(count++));
         }
     }
 }
@@ -907,6 +902,17 @@ void ContainerSetting::createContainer()
 
     /* 去掉名称的前后空格 */
     QString contName = ui->lineEdit_name->text().trimmed();
+    if (contName.isEmpty())
+    {
+        MessageDialog::message(windowTitle(),
+                               tr("Input error"),
+                               tr("Please input container name"),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        ui->btn_confirm->setEnabled(true);
+        return;
+    }
+
     cntrCfg->set_name(contName.toStdString());
 
     cntrCfg->set_hostname("");
@@ -1324,6 +1330,16 @@ void ContainerSetting::onDelItem()
             QListWidgetItem *item = ui->listwidget_base_config->item(row);
             if (ui->listwidget_base_config->itemWidget(item) == guideItem)
             {
+                if (itemText == DISK && row == firstBaseItemIndex(DISK))
+                {
+                    // 防御性保护：根磁盘不允许删除（理论上不会显示删除按钮）。
+                    MessageDialog::message(windowTitle(),
+                                           tr("Operation not allowed"),
+                                           tr("Root disk cannot be deleted."),
+                                           ":/images/error.svg",
+                                           MessageDialog::StandardButton::Ok);
+                    return;
+                }
                 deleteItem(itemText, row);
                 updateRemovableItem(itemText);
                 break;

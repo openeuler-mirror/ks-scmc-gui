@@ -499,7 +499,7 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
 
     QString filePath = QString("%1%2_%3.tar").arg(path).arg(name).arg(version);
     QFile imgFile(filePath);
-    if (!imgFile.open(QIODevice::ReadWrite | QIODevice::Text))
+    if (!imgFile.open(QIODevice::ReadWrite))
     {
         KLOG_WARNING() << "Failed to open " << filePath;
         r.first = grpc::Status(grpc::StatusCode::INTERNAL,

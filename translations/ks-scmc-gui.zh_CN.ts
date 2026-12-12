@@ -1446,6 +1446,11 @@ The first characters must be letter or digit</source>
         <translation>请输入2 - 50个字符</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-setting.cpp" line="778"/>
+        <source>Please input container name</source>
+        <translation>请输入容器名</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-setting.cpp" line="197"/>
         <source>Please input 0 to 50 characters</source>
         <translation>请输入0-50个字符</translation>
@@ -1521,6 +1526,18 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/container/container-setting.cpp" line="1056"/>
         <source>It can&apos;t be recovered after deletion.Are you sure you want to continue?</source>
         <translation>该操作不可恢复，确定要继续操作？</translation>
+    </message>
+    <message>
+        <source>Delete Disk</source>
+        <translation>删除磁盘</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to delete the disk?</source>
+        <translation>确定要删除该磁盘吗？</translation>
+    </message>
+    <message>
+        <source>Root disk cannot be deleted.</source>
+        <translation>根磁盘不允许删除。</translation>
     </message>
     <message>
         <location filename="../src/pages/container/container-setting.cpp" line="1118"/>

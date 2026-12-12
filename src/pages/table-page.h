@@ -56,7 +56,10 @@ public:
     void setTableSingleChoose(bool isSingleChoose);
     void setSortableCols(QList<int> cols);
     void setSortableCol(int col, Qt::SortOrder order);
-    void setHeaderSections(QStringList names);
+    // 可选 dataColumnWidth / actionColumnWidth / minimumSectionSize，默认与其它列表页行为一致
+    void setHeaderSections(QStringList names, int dataColumnWidth = 150, int actionColumnWidth = 200, int minimumSectionSize = -1);
+    /** 为 true 时关闭横向滚动条，列宽随视口压缩（配合 Stretch 中间列与文本省略）。用于列很多的列表页。 */
+    void setTableHorizontalFitViewportWidth(bool on);
     void setHeaderCheckable(bool checkable);
     void setTableDefaultContent(QString text);
     void setSearchableCol(int col);
