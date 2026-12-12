@@ -29,16 +29,23 @@ void Common::setAuthKey(std::string str)
     s_authKey = str;
 }
 
-void Common::stopTransfer(const QString &name, const QString &version, bool isStop)
+QString Common::transferKey(const QString &name, const QString &version, const QString &transferSessionId)
 {
-    QMutexLocker locker(&mutex);
-    m_transferStatusMap.insert(name + "-" + version, isStop);
+    if (!transferSessionId.isEmpty())
+        return transferSessionId;
+    return name + "-" + version;
 }
 
-bool Common::isTransferStoped(const QString &name, const QString &version)
+void Common::stopTransfer(const QString &name, const QString &version, bool isStop, const QString &transferSessionId)
 {
-    if (m_transferStatusMap.contains(name + "-" + version))
-        return m_transferStatusMap.value(name + "-" + version);
-    else
-        return false;
+    QMutexLocker locker(&mutex);
+    m_transferStatusMap.insert(transferKey(name, version, transferSessionId), isStop);
+}
+
+bool Common::isTransferStoped(const QString &name, const QString &version, const QString &transferSessionId)
+{
+    const QString key = transferKey(name, version, transferSessionId);
+    if (m_transferStatusMap.contains(key))
+        return m_transferStatusMap.value(key);
+    return false;
 }
