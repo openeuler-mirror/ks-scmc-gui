@@ -40,6 +40,7 @@ signals:
 private:
     Ui::TransmissionItem *ui;
     ImageTransmissionStatus m_status;
+    QString m_transferSessionId;
 };
 
 #endif  // TRANSMISSIONITEM_H
