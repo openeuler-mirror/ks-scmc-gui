@@ -3719,12 +3719,22 @@ Instruction</source>
         <translation>更新虚拟网卡失败！</translation>
     </message>
     <message>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="285"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="68"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="228"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="235"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="322"/>
         <source>Add virt interface</source>
         <translation>添加虚拟网卡</translation>
     </message>
     <message>
-        <location filename="../src/pages/node/network/network-list-page.cpp" line="285"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="69"/>
+        <source>No bindable physical network interface. Cannot create a virtual network interface.</source>
+        <translation>没有可绑定的物理网卡，无法创建虚拟网卡</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="272"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="279"/>
+        <location filename="../src/pages/node/network/network-list-page.cpp" line="322"/>
         <source>Edit virt interface</source>
         <translation>编辑虚拟网卡</translation>
     </message>
