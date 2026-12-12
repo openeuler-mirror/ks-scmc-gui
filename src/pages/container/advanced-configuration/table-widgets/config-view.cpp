@@ -35,6 +35,16 @@ ConfigDelegate::~ConfigDelegate()
     dealMemberVar();
 }
 
+bool ConfigDelegate::isBuiltInItem(const QModelIndex &index) const
+{
+    const QModelIndex firstCol = index.sibling(index.row(), FIRST_COLUMN_HEADER);
+    const QString key = index.model()->data(firstCol, Qt::EditRole).toString();
+    return m_buildIn.indexOf(key) != -1;
+}
+
+static const char *kDisabledLineEditStyle =
+    "QLineEdit:disabled{background-color:#F0F0F0;color:#909399;border:1px solid #E4E7ED;}";
+
 QWidget *ConfigDelegate::createEditor(QWidget *parent, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     Q_UNUSED(option);
