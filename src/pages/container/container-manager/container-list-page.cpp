@@ -666,13 +666,7 @@ void ContainerListPage::onMonitor(int row)
     if (!m_monitor)
     {
         m_monitor = new MonitorDialog(nodeId, containerId);
-        int screenNum = QApplication::desktop()->screenNumber(QCursor::pos());
-        QRect screenGeometry = QApplication::desktop()->screenGeometry(screenNum);
         m_monitor->resize(QSize(1650, 832));
-        m_monitor->move(screenGeometry.x() + (screenGeometry.width() - m_monitor->width()) / 2,
-                        screenGeometry.y() + (screenGeometry.height() - m_monitor->height()) / 2);
-
-        m_monitor->show();
 
         connect(m_monitor, &MonitorDialog::destroyed,
                 [=]
