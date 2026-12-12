@@ -62,8 +62,8 @@ private slots:
     void onWarningPage(bool check);
     void setApprovalTipNums(int);
     void setWarningTipNums(int64_t);
-    void getTransferImageStatus(ImageTransmissionStatus status, QString name, QString version, int rate);
-    void onTransferItemDeleted(QString name, QString version, ImageTransmissionStatus status);
+    void getTransferImageStatus(ImageTransmissionStatus status, QString name, QString version, int rate, QString detail = QString(), QString transferSessionId = QString());
+    void onTransferItemDeleted(QString name, QString version, ImageTransmissionStatus status, QString transferSessionId);
     void outlineJumpPage(OutlineCellType type);
 signals:
     void sigLogout();
