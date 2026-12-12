@@ -81,6 +81,12 @@ void TablePage::setOperateSearchVisible(bool visible)
 
 void TablePage::addSingleOperationButton(QAbstractButton *btn)
 {
+    btn->setFocusPolicy(Qt::NoFocus);
+    if (auto pushBtn = qobject_cast<QPushButton *>(btn))
+    {
+        pushBtn->setAutoDefault(false);
+        pushBtn->setDefault(false);
+    }
     ui->operate_btns->layout()->addWidget(btn);
     m_singleOpBtns.append(btn);
 }
