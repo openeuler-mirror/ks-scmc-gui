@@ -69,50 +69,6 @@ static QString withContainerTerminalTitle(const QString &cmd, const QString &nod
     return cmd;
 }
 
-constexpr int kSshProbeTimeoutMs = 1000;
-
-QString cacheKeyForNodeSshPort(qint64 nodeId)
-{
-    return QString("ssh_port_cache/%1").arg(nodeId);
-}
-
-int loadCachedNodeSshPort(qint64 nodeId)
-{
-    if (nodeId <= 0)
-    {
-        return 0;
-    }
-    QSettings cache(QSettings::IniFormat, QSettings::UserScope, "kylinsec", "ks-scmc-config");
-    const int port = cache.value(cacheKeyForNodeSshPort(nodeId), 0).toInt();
-    if (port <= 0 || port > 65535)
-    {
-        return 0;
-    }
-    return port;
-}
-
-void saveCachedNodeSshPort(qint64 nodeId, int port)
-{
-    if (nodeId <= 0 || port <= 0 || port > 65535)
-    {
-        return;
-    }
-    QSettings cache(QSettings::IniFormat, QSettings::UserScope, "kylinsec", "ks-scmc-config");
-    cache.setValue(cacheKeyForNodeSshPort(nodeId), port);
-}
-
-bool isTcpPortReachable(const QString &host, int port)
-{
-    if (host.isEmpty() || port <= 0 || port > 65535)
-    {
-        return false;
-    }
-    QTcpSocket socket;
-    socket.connectToHost(host, static_cast<quint16>(port));
-    const bool connected = socket.waitForConnected(kSshProbeTimeoutMs);
-    socket.abort();
-    return connected;
-}
 }  // namespace
 
 ContainerListPage::ContainerListPage(QWidget *parent)
