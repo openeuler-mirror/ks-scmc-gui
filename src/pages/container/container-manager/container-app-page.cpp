@@ -265,7 +265,10 @@ void ContainerAppPage::onStop(int row)
             else if (pid == 0)
             {
                 // PID 为 0 表示已启动但 PID 未知，无法通过 PID 停止
-                NotificationManager::sendNotify(tr("Cannot stop app(%1) automatically. Please close the terminal window manually.").arg(appName), "");
+                MessageDialog::showInformation(
+                    tr("Cannot stop app(%1) automatically. Please close the terminal window manually.").arg(appName),
+                    QString(),
+                    QStringLiteral(":/images/warning.svg"));
                 m_detachedPids.remove(appID);
                 removeDetachedPidFromConfig(appID);
                 guiAppStatus(row, QProcess::ProcessState::NotRunning);
