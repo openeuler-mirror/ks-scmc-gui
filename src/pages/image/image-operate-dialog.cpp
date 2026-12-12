@@ -210,17 +210,16 @@ void ImageOperateDialog::updateParamDeal()
 QString ImageOperateDialog::ChooseFile(QString nameFilter)
 {
     QString file;
-    QFileDialog *pFile = new QFileDialog(this);
-    pFile->setWindowTitle(tr("Please select an image file"));
-    pFile->setDirectory(".");
-    pFile->setNameFilter(nameFilter);
-    pFile->setViewMode(QFileDialog::Detail);
-    if (pFile->exec())
+    QFileDialog dialog(this);
+    dialog.setWindowTitle(tr("Please select an image file"));
+    dialog.setDirectory(".");
+    dialog.setNameFilter(nameFilter);
+    dialog.setViewMode(QFileDialog::Detail);
+    FileDialogHelper::setupSafeFileDialog(&dialog);
+    if (dialog.exec() == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
     {
-        KLOG_DEBUG() << "Get selectd file names: " << pFile->selectedFiles()[0];
-        file = pFile->selectedFiles()[0];
-        delete pFile;
-        pFile = nullptr;
+        file = dialog.selectedFiles().first();
+        KLOG_DEBUG() << "Get selectd file names: " << file;
     }
     return file;
 }
