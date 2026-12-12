@@ -138,7 +138,7 @@ private:
 signals:
     void sessionExpire();
     void transferImageFinished(QString, QString);
-    void transferImageStatus(ImageTransmissionStatus, QString, QString, int);
+    void transferImageStatus(ImageTransmissionStatus, QString, QString, int, QString detail = QString(), QString transferSessionId = QString());
 
 private:
     QMutex mutex;
