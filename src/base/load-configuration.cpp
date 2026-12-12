@@ -423,3 +423,64 @@ QMap<qint64, qint64> LoadConfiguration::loadAllDetachedPids(int64_t nodeId, cons
     KLOG_DEBUG() << "Loaded" << result.size() << "detached PIDs for node" << nodeId << "container" << QString::fromStdString(containerId);
     return result;
 }
+
+bool LoadConfiguration::tryGetDetachedPid(int64_t nodeId, const std::string &containerId, qint64 appID, qint64 *pidOut)
+{
+    QString key = QString("node_%1_container_%2_app_%3")
+                      .arg(nodeId)
+                      .arg(QString::fromStdString(containerId))
+                      .arg(appID);
+
+    m_settings->beginGroup(DETACHED_PIDS_GROUP_NAME);
+    if (!m_settings->contains(key))
+    {
+        m_settings->endGroup();
+        return false;
+    }
+    bool pidOk = false;
+    qint64 pid = m_settings->value(key).toLongLong(&pidOk);
+    m_settings->endGroup();
+
+    if (!pidOk || pid < 0)
+        return false;
+    if (pidOut)
+        *pidOut = pid;
+    return true;
+}
+
+QMap<qint64, qint64> LoadConfiguration::loadValidatedDetachedPids(int64_t nodeId, const std::string &containerId)
+{
+    QMap<qint64, qint64> loadedPids = loadAllDetachedPids(nodeId, containerId);
+    QMap<qint64, qint64> result;
+
+    for (auto it = loadedPids.begin(); it != loadedPids.end(); ++it)
+    {
+        qint64 appID = it.key();
+        qint64 pid = it.value();
+
+        if (pid > 0)
+        {
+            QProcess checkProcess;
+            checkProcess.start(QStringLiteral("kill"), QStringList() << QStringLiteral("-0") << QString::number(pid));
+            checkProcess.waitForFinished();
+
+            if (checkProcess.exitCode() == 0)
+            {
+                result[appID] = pid;
+                KLOG_DEBUG() << "Restored detached PID from config: appID=" << appID << ", PID=" << pid;
+            }
+            else
+            {
+                removeDetachedPid(nodeId, containerId, appID);
+                KLOG_DEBUG() << "Removed invalid detached PID from config: appID=" << appID << ", PID=" << pid;
+            }
+        }
+        else if (pid == 0)
+        {
+            result[appID] = 0;
+            KLOG_DEBUG() << "Restored detached PID (unknown) from config: appID=" << appID;
+        }
+    }
+
+    return result;
+}
