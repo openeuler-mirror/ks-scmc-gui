@@ -23,10 +23,12 @@ public:
     ~TransmissionItem();
     void setName(QString name);
     void setVersion(QString version);
-    void setStatus(ImageTransmissionStatus status);
+    void setStatus(ImageTransmissionStatus status, const QString &detail = QString());
     void setRate(int rate);
+    void setTransferSessionId(const QString &sessionId);
     QString name();
     QString version();
+    QString transferSessionId() const;
     ImageTransmissionStatus status();
 
 protected:
