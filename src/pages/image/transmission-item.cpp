@@ -98,6 +98,11 @@ void TransmissionItem::setRate(int rate)
     ui->progressBar->setValue(rate);
 }
 
+void TransmissionItem::setTransferSessionId(const QString &sessionId)
+{
+    m_transferSessionId = sessionId;
+}
+
 QString TransmissionItem::name()
 {
     return ui->lab_name->toolTip();
