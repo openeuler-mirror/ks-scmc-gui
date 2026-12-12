@@ -13,6 +13,7 @@
 #include <QTimer>
 #include "base/interface/common.h"
 #include "base/interface/image.h"
+#include "base/interface/node.h"
 #include "base/interface/system.h"
 #include "image-operate-dialog.h"
 #include "table-page.h"
