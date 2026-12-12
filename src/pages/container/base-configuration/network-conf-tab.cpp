@@ -6,9 +6,41 @@
  */
 #include "network-conf-tab.h"
 #include <kiran-log/qt5-log-i.h>
-#include <QRegExpValidator>
 #include <QDoubleValidator>
+#include <QFile>
+#include <QProcess>
+#include <QRegExpValidator>
+#include <QStandardPaths>
+#include <QtGlobal>
 #include "ui_network-conf-tab.h"
+
+namespace
+{
+/** 目标系统默认提供 arping；优先 PATH，其次 /usr/sbin，最后回退为程序名由 shell 解析 */
+QString arpingExecutable()
+{
+    const QString fromPath = QStandardPaths::findExecutable(QStringLiteral("arping"));
+    if (!fromPath.isEmpty())
+        return fromPath;
+    const QString sbin = QStringLiteral("/usr/sbin/arping");
+    if (QFile::exists(sbin))
+        return sbin;
+    return QStringLiteral("arping");
+}
+
+QString ipv4OutboundIfaceLinux(const QString &destIp)
+{
+    QProcess p;
+    p.start(QStringLiteral("/bin/sh"),
+            QStringList() << QStringLiteral("-c")
+                            << QStringLiteral("ip -4 route get \"%1\" 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i==\"dev\"){print $(i+1); exit}}'")
+                                    .arg(destIp));
+    p.waitForFinished(3000);
+    if (p.exitStatus() != QProcess::NormalExit)
+        return QString();
+    return QString::fromUtf8(p.readAllStandardOutput()).trimmed();
+}
+}  // namespace
 NetworkConfTab::NetworkConfTab(QWidget *parent) : QWidget(parent),
                                                   ui(new Ui::NetworkConfTab),
                                                   m_virtNetwork("")
@@ -169,6 +201,62 @@ void NetworkConfTab::initVirtNetworkInfo(QList<QString> networks)
     ui->lineEdit_ip->clear();
     ui->download_speed_edit->setText("0");
     ui->upload_speed_edit->setText("0");
+}
+
+QString NetworkConfTab::staticIpv4Text() const
+{
+    return ui->lineEdit_ip->getIpAddress();
+}
+
+bool NetworkConfTab::hasRequiredStaticIpv4ForSecureContainer(QString &errMsg) const
+{
+    const QString ip = staticIpv4Text();
+    if (ip.contains(QLatin1Char('-')))
+    {
+        errMsg = tr("Please enter a full static IPv4 address for each virtual NIC (no empty octets).");
+        return false;
+    }
+    if (!ui->lineEdit_ip->isValidIp(ip))
+    {
+        errMsg = tr("Invalid IPv4 address.");
+        return false;
+    }
+    return true;
+}
+
+bool NetworkConfTab::probeStaticIpv4ArpConflict(QString &detailOut) const
+{
+    detailOut.clear();
+#ifdef Q_OS_WIN
+    return true;
+#else
+    const QString ip = staticIpv4Text();
+    const QString arpingBin = arpingExecutable();
+    const QString iface = ipv4OutboundIfaceLinux(ip);
+    if (iface.isEmpty())
+    {
+        detailOut = tr("Could not resolve outbound interface for this IP (ip route failed). Check host routing.");
+        return false;
+    }
+
+    QProcess proc;
+    proc.start(arpingBin,
+               QStringList() << QStringLiteral("-q") << QStringLiteral("-f") << QStringLiteral("-c") << QStringLiteral("2")
+                               << QStringLiteral("-w") << QStringLiteral("3") << QStringLiteral("-I") << iface << ip);
+    if (!proc.waitForFinished(8000))
+    {
+        proc.kill();
+        detailOut = tr("ARP probe timed out.");
+        return false;
+    }
+    // arping -f: exit 0 when a reply is received (address in use on segment)
+    if (proc.exitCode() == 0)
+    {
+        detailOut = tr("容器IP冲突，请重新输入");
+        return false;
+    }
+    return true;
+#endif
 }
 
 void NetworkConfTab::initUI()

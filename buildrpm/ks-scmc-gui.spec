@@ -77,6 +77,7 @@ BuildRequires: fcitx-qt5
 %endif
 
 Requires:       ks-license-client
+Requires:       iputils
 
 %if %{_is_generate_to_run} == 0
 %if "%{kylin_version}" == "3.3"

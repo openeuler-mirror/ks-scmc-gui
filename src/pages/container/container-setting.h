@@ -108,6 +108,9 @@ private:
     void updateRemovableItem(QString itemText);
     void setNodeNetworkList(int nodeId);
 
+    /** 创建/从模板创建/编辑容器时校验静态 IPv4 与 ARP 冲突 */
+    bool validateNetworkStaticIpAndArp();
+
     bool writeContainerConfig(container::ContainerConfigs *cntrCfg);
     void createContainer();
     void updateContainer();

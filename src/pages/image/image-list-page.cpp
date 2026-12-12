@@ -21,6 +21,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonValue>
+#include <QMap>
+#include <QPair>
 #include <QPlainTextEdit>
 #include <QStandardPaths>
 #include <QToolTip>
@@ -1095,9 +1097,45 @@ void ImageListPage::getRemoveResult(const QString objId, const QPair<grpc::Statu
     }
     else
     {
+        const QString errMsg = QString::fromStdString(reply.first.error_message());
+        QString detail = errMsg;
+        if (reply.first.error_code() == FAILED_PRECONDITION)
+        {
+            const QLatin1String prefix("SCMC_IMAGE_IN_USE\n");
+            if (errMsg.startsWith(prefix))
+            {
+                // Lines: imageTag \t nodeName \t container1,container2,...
+                const QString rest = errMsg.mid(prefix.size());
+                const QStringList lines = rest.split(QLatin1Char('\n'), QString::SkipEmptyParts);
+                typedef QPair<QString, QString> NodeContainers;
+                QMap<QString, QList<NodeContainers>> byImage;
+                for (const QString &line : lines)
+                {
+                    const QStringList p = line.split(QLatin1Char('\t'));
+                    if (p.size() < 3)
+                        continue;
+                    byImage[p[0]].append(NodeContainers(p[1], p[2]));
+                }
+                QStringList paragraphs;
+                for (auto it = byImage.constBegin(); it != byImage.constEnd(); ++it)
+                {
+                    QStringList nodeSegs;
+                    for (const NodeContainers &nc : it.value())
+                    {
+                        const QStringList cnames = nc.second.split(QLatin1Char(','), QString::SkipEmptyParts);
+                        const QString cs = cnames.join(QStringLiteral("\u3001"));
+                        nodeSegs.append(tr("Node \"%1\" containers: %2").arg(nc.first, cs));
+                    }
+                    paragraphs.append(tr("Image \"%1\" is used by: %2").arg(it.key(), nodeSegs.join(QStringLiteral("; "))));
+                }
+                detail = paragraphs.join(QStringLiteral("\n\n"));
+                detail += QStringLiteral("\n\n");
+                detail += tr("Open Container Manager, remove the containers above, then try deleting the image again.");
+            }
+        }
         MessageDialog::message(tr("Remove Image"),
                                tr("Remove image failed!"),
-                               reply.first.error_message().data(),
+                               detail,
                                ":/images/error.svg",
                                MessageDialog::StandardButton::Ok);
     }
