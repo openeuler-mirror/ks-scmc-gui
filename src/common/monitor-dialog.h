@@ -9,15 +9,20 @@
 
 #include <kiran-titlebar-window.h>
 #include <QWidget>
+class MonitorContent;
+
 class MonitorDialog : public KiranTitlebarWindow
 {
     Q_OBJECT
 public:
     explicit MonitorDialog(int nodeId, const std::string &containerId, QWidget *parent = nullptr);
     virtual QSize sizeHint() const override;
+    // 复用监控窗口时刷新节点/容器并重新拉取历史（含最新 memory_limit）
+    void refreshMonitor(int nodeId, const std::string &containerId);
 
 private:
-    void setMonitorContent(int nodeId, std::string containerId = "");
+    void ensureMonitorContent();
+    MonitorContent *m_monitorContent = nullptr;
 };
 
 #endif  // MONITORDIALOG_H
