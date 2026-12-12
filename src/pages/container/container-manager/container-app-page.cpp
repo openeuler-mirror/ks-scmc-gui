@@ -179,31 +179,28 @@ void ContainerAppPage::onRun(int row)
             return;
         }
 
-        // Detached 方式启动进程
         qint64 pid = 0;
-        bool success = QProcess::startDetached("/bin/sh", QStringList() << "-c" << cmd, QString(), &pid);
-        
+        bool success = LoadConfiguration::Instance().startDetachedGraphicApp(m_nodeAddr, m_containerName, appInfo.value(CONTAINER_APP_PATH).toString(), &pid);
+
         if (success)
         {
             if (pid > 0)
             {
-                // 成功获取到 PID，存储真实的进程 ID
                 m_detachedPids[appID] = pid;
                 saveDetachedPidToConfig(appID, pid);
-                KLOG_DEBUG() << "Started detached process successfully, PID: " << pid << ", command: " << cmd;
+                KLOG_DEBUG() << "Started detached process successfully, PID: " << pid;
             }
             else
             {
-                // 启动成功但未获取到 PID（理论上不应该发生）
                 m_detachedPids[appID] = 0;
                 saveDetachedPidToConfig(appID, 0);
-                KLOG_INFO() << "Started detached process but PID is 0, command: " << cmd;
+                KLOG_INFO() << "Started detached process but PID is 0";
             }
             guiAppStatus(row, QProcess::ProcessState::Running);
         }
         else
         {
-            KLOG_ERROR() << "Failed to start detached process, command: " << cmd;
+            KLOG_ERROR() << "Failed to start detached graphic app for path:" << appInfo.value(CONTAINER_APP_PATH).toString();
             NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()), "");
         }
     }
