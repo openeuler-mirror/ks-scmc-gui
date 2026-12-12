@@ -431,6 +431,8 @@ void TablePage::initUI()
                 {
                     m_searchTimer->start(TIMEOUT);
                 });
+
+    ui->btn_refresh->setFocusPolicy(Qt::NoFocus);
 }
 
 void TablePage::initPaging()
