@@ -9,6 +9,7 @@
 #include "common.h"
 
 #include <kiran-log/qt5-log-i.h>
+#include <QFile>
 #include <QMutexLocker>
 #include <QUuid>
 
