@@ -163,7 +163,10 @@ fi
 
 
 %postun
-xdg-desktop-icon uninstall --novendor %{_datadir}/applications/ks-scmc-gui.desktop
+# 升级时 $1=1，勿卸载桌面图标，否则会删掉新包 %post 刚安装的图标
+if [ "$1" -eq 0 ]; then
+    xdg-desktop-icon uninstall --novendor %{_datadir}/applications/ks-scmc-gui.desktop
+fi
 killall ks-scmc-gui > /dev/null 2>&1 || true
 
 %files
