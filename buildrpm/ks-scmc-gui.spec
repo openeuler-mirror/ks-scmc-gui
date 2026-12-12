@@ -146,6 +146,7 @@ echo %{version}-%{release} > %{_datadir}/ks-scmc-gui/ks-scmc-gui.version
 chmod 0744 %{_datadir}/ks-scmc-gui/ks-scmc-gui.version > /dev/null || :
 
 gtk-update-icon-cache -f /usr/share/icons/hicolor/
+xdg-desktop-icon uninstall --novendor %{_datadir}/applications/ks-scmc-gui.desktop > /dev/null 2>&1 || :
 xdg-desktop-icon install --novendor %{_datadir}/applications/ks-scmc-gui.desktop
 
 if [ ! -f /etc/kiran-qt5-integration/kiran-qt5-integration.ini ]; then
