@@ -115,14 +115,18 @@ void FileProtectionPage::getFileProtectFinished(const QString objId, const QPair
 
     if (!reply.first.ok())
     {
-        NotificationManager::sendNotify(tr("Failed to get node protected files!"), reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Failed to get node protected files!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
         KLOG_WARNING() << "Failed to get node:" << m_nodeID << "file protect list:" << reply.first.error_message().data();
         return;
     }
 
     if (!reply.second.has_file_protection())
     {
-        NotificationManager::sendNotify(tr("Failed to get node protected files!"), tr("There is no node protected files."));
+        MessageDialog::showInformation(tr("Failed to get node protected files!"),
+                                       tr("There is no node protected files."),
+                                       QStringLiteral(":/images/warning.svg"));
 
         KLOG_WARNING() << "Failed to get node:" << m_nodeID << "file protect list:"
                        << "file_protection not found";
