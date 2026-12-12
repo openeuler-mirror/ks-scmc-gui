@@ -127,8 +127,9 @@ public:
     static std::string getAuthKey();
     static void setAuthKey(std::string str);
 
-    void stopTransfer(const QString &name, const QString &version, bool isStop);
-    bool isTransferStoped(const QString &name, const QString &version);
+    static QString transferKey(const QString &name, const QString &version, const QString &transferSessionId = QString());
+    void stopTransfer(const QString &name, const QString &version, bool isStop, const QString &transferSessionId = QString());
+    bool isTransferStoped(const QString &name, const QString &version, const QString &transferSessionId = QString());
 
 private:
     Common(QObject *parent = nullptr);
