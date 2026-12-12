@@ -169,7 +169,9 @@ void ContainerAppPage::onRun(int row)
             else if (pid == 0)
             {
                 // PID 为 0 表示已启动但 PID 未知，认为正在运行
-                NotificationManager::sendNotify(tr("The app(%1) is running!").arg(appInfo.value(CONTAINER_APP_NAME).toString()), "");
+                MessageDialog::showInformation(tr("The app(%1) is running!").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                               QString(),
+                                               QStringLiteral(":/images/warning.svg"));
                 return;
             }
         }
