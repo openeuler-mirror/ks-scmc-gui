@@ -211,7 +211,9 @@ void NodeConfigPage::getUpdateResult(const QString objId, const QPair<grpc::Stat
     }
     else
     {
-        NotificationManager::sendNotify(tr("Update node config failed!"), reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Update node config failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
         // 还原为修改前的数据
         ui->lineEdit_cpu->setText(QString::number(m_cpuLimit));
         ui->lineEdit_memory->setText(QString::number(m_memoryLimit));
