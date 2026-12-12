@@ -81,12 +81,6 @@ void TablePage::setOperateSearchVisible(bool visible)
 
 void TablePage::addSingleOperationButton(QAbstractButton *btn)
 {
-    btn->setFocusPolicy(Qt::NoFocus);
-    if (auto pushBtn = qobject_cast<QPushButton *>(btn))
-    {
-        pushBtn->setAutoDefault(false);
-        pushBtn->setDefault(false);
-    }
     ui->operate_btns->layout()->addWidget(btn);
     m_singleOpBtns.append(btn);
 }
@@ -95,9 +89,6 @@ void TablePage::addSingleOperationButtons(QList<QPushButton *> opBtns)
 {
     foreach (QPushButton *btn, opBtns)
     {
-        btn->setFocusPolicy(Qt::NoFocus);
-        btn->setAutoDefault(false);
-        btn->setDefault(false);
         ui->operate_btns->layout()->addWidget(btn);
         m_singleOpBtns.append(btn);
     }
@@ -112,9 +103,6 @@ void TablePage::addBatchOperationButtons(QList<QPushButton *> opBtns)
 {
     foreach (QPushButton *btn, opBtns)
     {
-        btn->setFocusPolicy(Qt::NoFocus);
-        btn->setAutoDefault(false);
-        btn->setDefault(false);
         ui->operate_btns->layout()->addWidget(btn);
         m_batchOpBtns.append(btn);
     }
@@ -137,7 +125,6 @@ void TablePage::setOpBtnEnabled(OperatorButtonType type, bool enabled)
         }
     }
 }
-
 
 void TablePage::setTableRowNum(int num)
 {
@@ -431,8 +418,6 @@ void TablePage::initUI()
                 {
                     m_searchTimer->start(TIMEOUT);
                 });
-
-    ui->btn_refresh->setFocusPolicy(Qt::NoFocus);
 }
 
 void TablePage::initPaging()
@@ -763,8 +748,7 @@ void TablePage::updateCheckStatus(bool toggled)
 
     // 使能批量操作按钮后设置删除按钮状态
     emit sigDisableDelBtn(toggled == false ? true : haskRunningCtn);
-    // 与删除按钮一致：当全不选时应保持禁用，避免刷新/切页时短暂启用造成蓝色闪烁
-    emit sigDisableAppStartStopBtn(toggled == false ? true : hasOfflineApp);
+    emit sigDisableAppStartStopBtn(toggled ? hasOfflineApp : false);
 }
 
 void TablePage::lastBtnClick()

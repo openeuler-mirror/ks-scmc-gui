@@ -11,7 +11,9 @@
 
 #define TIMEOUT 500
 CPUConfTab::CPUConfTab(QWidget* parent) : QWidget(parent),
-                                          ui(new Ui::CPUConfTab)
+                                          ui(new Ui::CPUConfTab),
+                                          m_totalCPU(0.0),
+                                          m_timer(nullptr)
 
 {
     ui->setupUi(this);
@@ -57,6 +59,11 @@ CPUConfTab::~CPUConfTab()
 
 void CPUConfTab::setTotalCPU(double totalCPU)
 {
+    if (totalCPU <= 0)
+    {
+        KLOG_WARNING() << "Ignore invalid total CPU value:" << totalCPU;
+        return;
+    }
     m_totalCPU = totalCPU;
     ui->lineEdit_cpu_core->setPlaceholderText(tr("less than or equal to %1, default:system cores %1").arg(QString::number(totalCPU)));
 }

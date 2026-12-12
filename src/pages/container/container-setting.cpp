@@ -1442,25 +1442,33 @@ void ContainerSetting::onConfirm()
 
 void ContainerSetting::onNodeSelectedChanged(const QString &newStr)
 {
+    Q_UNUSED(newStr);
+    const int nodeId = ui->cb_node->currentData().toInt();
+    if (!m_nodeTotalCPU.contains(nodeId) || !m_nodeTotalMemory.contains(nodeId))
+    {
+        KLOG_WARNING() << "Ignore node selection without resource info, node id:" << nodeId;
+        return;
+    }
+
     // 更新网络列表
-    setNodeNetworkList(ui->cb_node->currentData().toInt());
+    setNodeNetworkList(nodeId);
 
     // 更新cpu最大值
     auto cpuPage = qobject_cast<CPUConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_CPU));
-    cpuPage->setTotalCPU(m_nodeTotalCPU.value(ui->cb_node->currentData().toInt()));
+    cpuPage->setTotalCPU(m_nodeTotalCPU.value(nodeId));
 
     // 设置节点内存总数
     auto memoryPage = qobject_cast<MemoryConfTab *>(m_baseConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_MEMORY));
-    memoryPage->setTotalMemory(m_nodeTotalMemory.value(ui->cb_node->currentData().toInt()));
+    memoryPage->setTotalMemory(m_nodeTotalMemory.value(nodeId));
 
     // 更新IPC列表
     auto ipcPage = qobject_cast<IPCTab *>(m_advancedConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_IPC));
-    ipcPage->update(ui->cb_node->currentData().toInt());
+    ipcPage->update(nodeId);
 
     if (m_type == CONTAINER_SETTING_TYPE_CONTAINER_CREATE || 
         m_type == CONTAINER_SETTING_TYPE_TEMPLATE_CREATE)
     {
-        Image::getInstance().listImage(m_objId, ui->cb_node->currentData().toInt());
+        Image::getInstance().listImage(m_objId, nodeId);
         KLOG_WARNING() << "node selected, and list images";
     }
 }
