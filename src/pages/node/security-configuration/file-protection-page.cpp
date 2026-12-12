@@ -54,13 +54,17 @@ void FileProtectionPage::save()
     QStringList fileList;
     if (!m_fileList->getSecurityInfos(fileList))
     {
-        NotificationManager::sendNotify(tr("Failed to save the file protect configuration"), tr("Please check the input parameters."));
+        MessageDialog::showInformation(tr("Failed to save the file protect configuration"),
+                                       tr("Please check the input parameters."),
+                                       QStringLiteral(":/images/warning.svg"));
         return;
     }
 
     if (m_protectEnabled && fileList.isEmpty())
     {
-        NotificationManager::sendNotify(tr("Failed to save the file protect configuration"), tr("Please input file list when the file protection is enabled."));
+        MessageDialog::showInformation(tr("Failed to save the file protect configuration"),
+                                       tr("Please input file list when the file protection is enabled."),
+                                       QStringLiteral(":/images/warning.svg"));
         return;
     }
 
