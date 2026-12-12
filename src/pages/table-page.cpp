@@ -763,7 +763,8 @@ void TablePage::updateCheckStatus(bool toggled)
 
     // 使能批量操作按钮后设置删除按钮状态
     emit sigDisableDelBtn(toggled == false ? true : haskRunningCtn);
-    emit sigDisableAppStartStopBtn(toggled ? hasOfflineApp : false);
+    // 与删除按钮一致：当全不选时应保持禁用，避免刷新/切页时短暂启用造成蓝色闪烁
+    emit sigDisableAppStartStopBtn(toggled == false ? true : hasOfflineApp);
 }
 
 void TablePage::lastBtnClick()
