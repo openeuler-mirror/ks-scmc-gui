@@ -103,7 +103,7 @@ void LogListView::initButtons()
     m_datePickEnd = new DatePickButton(btn_widget);
     QDateTime currTime = QDateTime::currentDateTime();  // 获取当前时间
 
-    m_xEnd = currTime;
+    m_xEnd = QDateTime(currTime.date(), QTime(23, 59, 59), Qt::LocalTime);
     m_xStart.setDate(currTime.date().addDays(-7));
     m_datePickEnd->setText(m_xEnd.date().toString("yy-MM-dd"));
     m_datePickStart->setText(m_xStart.date().toString("yy-MM-dd"));
