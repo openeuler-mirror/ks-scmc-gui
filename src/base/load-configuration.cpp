@@ -14,6 +14,8 @@
 #include <QString>
 #include <QMap>
 #include <QRegExp>
+#include <QRegularExpression>
+#include <QTcpSocket>
 
 #define VERSION_NAME "version"
 #define VERSION_NUMBER "1.1.2"
