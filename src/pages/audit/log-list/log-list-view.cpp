@@ -414,6 +414,7 @@ void LogListView::searchClicked(QString key)
 void LogListView::setLogListPageType(LogListPageType type)
 {
     m_type = type;
+    initTable();
 }
 
 void LogListView::showEvent(QShowEvent *event)
