@@ -191,11 +191,13 @@ void ContainerAppPage::onRun(int row)
         if (portRes != LoadConfiguration::NodeSshPortResolveOk)
         {
             if (portRes == LoadConfiguration::NodeSshPortResolveFetchFailed)
-                NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
-                                                tr("Failed to fetch SSH port from server."));
+                MessageDialog::showInformation(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                               tr("Failed to fetch SSH port from server."),
+                                               QStringLiteral(":/images/error.svg"));
             else
-                NotificationManager::sendNotify(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
-                                                tr("Fetched SSH port is unreachable."));
+                MessageDialog::showInformation(tr("Failed to start app(%1)").arg(appInfo.value(CONTAINER_APP_NAME).toString()),
+                                               tr("Fetched SSH port is unreachable."),
+                                               QStringLiteral(":/images/error.svg"));
             return;
         }
 
