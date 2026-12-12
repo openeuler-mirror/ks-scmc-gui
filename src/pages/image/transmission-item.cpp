@@ -44,7 +44,7 @@ void TransmissionItem::setVersion(QString version)
     ui->lab_version->setToolTip(version);
 }
 
-void TransmissionItem::setStatus(ImageTransmissionStatus status)
+void TransmissionItem::setStatus(ImageTransmissionStatus status, const QString &detail)
 {
     m_status = status;
     QString strStatus;
