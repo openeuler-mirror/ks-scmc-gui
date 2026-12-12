@@ -825,24 +825,29 @@ void MainWindow::getTransferImageStatus(ImageTransmissionStatus status, QString 
     }
 }
 
-void MainWindow::onTransferItemDeleted(QString name, QString version, ImageTransmissionStatus status)
+void MainWindow::onTransferItemDeleted(QString name, QString version, ImageTransmissionStatus status, QString transferSessionId)
 {
-    QString transferImage = name + "-" + version;
-    if (!transferImage.isEmpty())
+    const QString trackKey = Common::transferKey(name, version, transferSessionId);
+    if (trackKey.isEmpty())
+        return;
+
+    if (m_transferImages.contains(trackKey, Qt::CaseInsensitive))
     {
-        if (m_transferImages.contains(transferImage, Qt::CaseInsensitive))
+        QMutexLocker locker(&m_mutex);
+        if (status == IMAGE_TRANSMISSION_STATUS_DOWNLOADING ||
+            status == IMAGE_TRANSMISSION_STATUS_UPLOADING ||
+            status == IMAGE_TRANSMISSION_STATUS_CALCULATING ||
+            status == IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER)
         {
-            QMutexLocker locker(&m_mutex);
-            if (status == IMAGE_TRANSMISSION_STATUS_DOWNLOADING ||
-                status == IMAGE_TRANSMISSION_STATUS_UPLOADING ||
-                status == IMAGE_TRANSMISSION_STATUS_CALCULATING ||
-                status == IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER)
-            {
-                Common::getInstance().stopTransfer(name, version, true);
-            }
-            m_transferImages.removeOne(transferImage);
-            m_btnTransmission->setTipMsg(m_transferImages.size());
-            KLOG_DEBUG() << "stop transfer:" << name << version << ",tipMsg:" << m_transferImages.size();
+            Common::getInstance().stopTransfer(name, version, true, transferSessionId);
         }
+        else
+        {
+            // 已完成/失败条目点 X 仅关闭提示，清除本会话的取消标记
+            Common::getInstance().stopTransfer(name, version, false, transferSessionId);
+        }
+        m_transferImages.removeOne(trackKey);
+        m_btnTransmission->setTipMsg(m_transferImages.size());
+        KLOG_DEBUG() << "stop transfer:" << name << version << transferSessionId << ",tipMsg:" << m_transferImages.size();
     }
 }
