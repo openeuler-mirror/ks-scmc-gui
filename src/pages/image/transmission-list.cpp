@@ -12,6 +12,15 @@
 #include <QVBoxLayout>
 #include "transmission-item.h"
 
+namespace {
+bool matchTransferItem(TransmissionItem *item, const QString &name, const QString &version, const QString &transferSessionId)
+{
+    if (!transferSessionId.isEmpty())
+        return item->transferSessionId() == transferSessionId;
+    return QString::compare(item->name() + "-" + item->version(), name + "-" + version, Qt::CaseInsensitive) == 0;
+}
+} // namespace
+
 #define LIST_ITEM_HEIGHT 80
 #define LIST_ITEM_WIDTH 360
 #define LIST_ITEM_SPACE 2
