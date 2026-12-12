@@ -737,7 +737,7 @@ void ContainerListPage::onTerminal(int row)
     auto cmd = withContainerTerminalTitle(
         LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName, QString(), sshPort),
         nodeAddr, containerName);
-    KLOG_DEBUG() << "Terminal command:" << cmd;
+    KLOG_DEBUG() << "Terminal command:" << LoadConfiguration::redactSshpassInCmdForLog(cmd);
     qint64 pid = 0;
     if (!QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid))
         KLOG_ERROR() << "Failed to start detached terminal for container:" << containerName;
