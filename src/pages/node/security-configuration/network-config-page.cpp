@@ -75,14 +75,18 @@ void NetworkConfigPage::getNetworkRuleFinished(const QString objId, const QPair<
 
     if (!reply.first.ok())
     {
-        NotificationManager::sendNotify(tr("Failed to get node network rules"), reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Failed to get node network rules"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
         KLOG_WARNING() << "Failed to get node:" << m_nodeID << "Network rule list:" << reply.first.error_message().data();
         return;
     }
 
     if (!reply.second.has_network_rule())
     {
-        NotificationManager::sendNotify(tr("Failed to get node network rules!"), tr("There is no network rules."));
+        MessageDialog::showInformation(tr("Failed to get node network rules!"),
+                                       tr("There is no network rules."),
+                                       QStringLiteral(":/images/warning.svg"));
         KLOG_WARNING() << "Failed to get node:" << m_nodeID << "Network rule list:"
                        << "network_rule not found";
         return;
