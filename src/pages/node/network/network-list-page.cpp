@@ -336,15 +336,10 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
 
     QLabel *labName = new QLabel(QString("<font color=red>*</font>%1").arg(tr("Name:")), content);
     QLineEdit *lineEditName = new QLineEdit(content);
-    // 与 Linux 网卡名长度一致（IFNAMSIZ-1）；创建时名称与所选物理网卡同步，由只读框展示
-    lineEditName->setMaxLength(type == OPERATE_TYPE_CREATE ? 15 : 4);
-    lineEditName->setValidator(new QRegularExpressionValidator(
-        QRegularExpression(type == OPERATE_TYPE_CREATE ? "[a-zA-Z0-9._-]*" : "[a-zA-Z0-9]*"), lineEditName));
+    lineEditName->setMaxLength(4);
+    lineEditName->setValidator(new QRegularExpressionValidator(QRegularExpression("[a-zA-Z0-9]*"), lineEditName));
     lineEditName->setFixedHeight(36);
-    if (type == OPERATE_TYPE_CREATE)
-        lineEditName->setPlaceholderText(QString());
-    else
-        lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
+    lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
     if (!name.isEmpty())
         lineEditName->setText(name);
 
@@ -364,27 +359,15 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
     QLabel *labBindRealIfs = new QLabel(tr("Bind real interface:"), content);
     QComboBox *cbBindRealIfs = new QComboBox(content);
     cbBindRealIfs->setFixedHeight(36);
-    QStringList realIfsList;
-    for (const QString &n : m_realIfs)
+    if (!m_realIfs.isEmpty())
     {
-        if (!n.endsWith(QLatin1String("-real")))
-            realIfsList.append(n);
-    }
-    if (type == OPERATE_TYPE_EDIT && !realIfs.isEmpty() && !realIfsList.contains(realIfs))
-        realIfsList.append(realIfs);
-    if (!realIfsList.isEmpty())
-    {
+        QStringList realIfsList = m_realIfs;
+        realIfsList.append(tr("None(bridge)"));  // 不绑定(桥接)
         cbBindRealIfs->addItems(realIfsList);
         if (!realIfs.isEmpty())
+        {
             cbBindRealIfs->setCurrentText(realIfs);
-    }
-
-    if (type == OPERATE_TYPE_CREATE && !realIfsList.isEmpty())
-    {
-        lineEditName->setReadOnly(true);
-        lineEditName->setText(cbBindRealIfs->currentText());
-        connect(cbBindRealIfs, &QComboBox::currentTextChanged, lineEditName,
-                [lineEditName](const QString &text) { lineEditName->setText(text); });
+        }
     }
     QLabel *labTip = new QLabel(content);
     labTip->setStyleSheet("color:#d30000");
@@ -417,13 +400,11 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
                     return;
                 }
 
-                // 创建时名称与物理网卡一致（Linux 网卡名规则）；编辑时沿用 1-4 位字母数字规则
-                QRegularExpression nameRegex(type == OPERATE_TYPE_CREATE ? "^[-a-zA-Z0-9._]{1,15}$"
-                                                                        : "^[a-zA-Z0-9]{1,4}$");
+                // 虚拟网卡名称：1-4 个字母或数字，不能包含特殊字符和中文
+                QRegularExpression nameRegex("^[a-zA-Z0-9]{1,4}$");
                 if (!nameRegex.match(nameText).hasMatch())
                 {
-                    labTip->setText(type == OPERATE_TYPE_CREATE ? tr("Invalid network interface name.")
-                                                                : tr("Please input 1-4 alphanumeric characters"));
+                    labTip->setText(tr("Please input 1-4 alphanumeric characters"));
                     labTip->show();
                     return;
                 }
