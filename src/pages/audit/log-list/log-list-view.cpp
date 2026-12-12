@@ -8,6 +8,7 @@
 #include <kiran-log/qt5-log-i.h>
 #include <widget-property-helper.h>
 #include <QDateTime>
+#include <QTime>
 #include <QHBoxLayout>
 
 #define TIMEOUT 3000
