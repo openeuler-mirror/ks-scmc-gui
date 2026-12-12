@@ -525,8 +525,7 @@ void TemplateListPage::getListTemplateFinishResult(const QString objId, const QP
         auto diskNum = cfg.disks_size() + 1;// 加上根磁盘
         auto memoryNum = cfg.resource_limit().memory_limit() / 1024;
         auto networkNum = cfg.networks_size();
-        // 使用中文作为 tr 源文：避免与 .ts 中空格/换行细微差异导致无法匹配、界面回退为英文
-        QString baseCfg = tr("CPU：%1核  磁盘：%2 块\n内存：%3 G  网卡：%4 块")
+        QString baseCfg = tr("CPU: %1 cores  Disks: %2\nMemory: %3 G  NICs: %4")
                               .arg(cpuNum)
                               .arg(diskNum)
                               .arg(memoryNum)
