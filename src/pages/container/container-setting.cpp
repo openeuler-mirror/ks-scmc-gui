@@ -907,17 +907,6 @@ void ContainerSetting::createContainer()
 
     /* 去掉名称的前后空格 */
     QString contName = ui->lineEdit_name->text().trimmed();
-    if (contName.isEmpty())
-    {
-        MessageDialog::message(windowTitle(),
-                               tr("Input error"),
-                               tr("Please input container name"),
-                               ":/images/error.svg",
-                               MessageDialog::StandardButton::Ok);
-        ui->btn_confirm->setEnabled(true);
-        return;
-    }
-
     cntrCfg->set_name(contName.toStdString());
 
     cntrCfg->set_hostname("");
