@@ -18,8 +18,8 @@ class TransmissionList : public QWidget
 public:
     explicit TransmissionList(QWidget* parent = nullptr);
     ~TransmissionList();
-    void addItem(QString name, QString version, ImageTransmissionStatus status, int rate);
-    void updateItem(QString name, QString version, ImageTransmissionStatus status, int rate);
+    void addItem(QString name, QString version, ImageTransmissionStatus status, int rate, const QString &detail = QString(), const QString &transferSessionId = QString());
+    void updateItem(QString name, QString version, ImageTransmissionStatus status, int rate, const QString &detail = QString(), const QString &transferSessionId = QString());
     int getTransfersNum();
 
 protected:
