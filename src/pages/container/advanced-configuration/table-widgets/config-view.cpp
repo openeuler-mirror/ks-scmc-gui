@@ -263,20 +263,8 @@ void ConfigDelegate::sendDeleteSlot(ConfigOperateWidget *pCurWidget)
 {
     int row = pCurWidget->getCurRow();
 
-    if (m_buildIn.indexOf(m_pEditFirst[row]->text()) != -1)
-    {
-        // "删除容器" "确认继续?" "容器内置配置项，请谨慎删除！"
-        auto ret = MessageDialog::message(tr("Delete Container"),
-                                          tr("Confirm Continue?"),
-                                          tr("Container built-in configuration items, please delete with caution!"),
-                                          ":/images/warning.svg",
-                                          MessageDialog::StandardButton::Confirm | MessageDialog::StandardButton::Cancel);
-        if (ret != MessageDialog::StandardButton::Confirm)
-        {
-            KLOG_DEBUG() << pCurWidget->getCurPage();
-            return;
-        }
-    }
+    if (m_pEditFirst.size() <= row || m_buildIn.indexOf(m_pEditFirst[row]->text()) != -1)
+        return;
 
     // 最后一行，清空数据
     if (m_listPage.size() == 1 || m_pEditFirst.size() == 1 || m_pComboBoxMode.size() == 1)
