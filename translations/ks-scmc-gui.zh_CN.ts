@@ -2699,11 +2699,6 @@ The first characters must be letter or digit</source>
         <translation>操作结果</translation>
     </message>
     <message>
-        <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="71"/>
-        <source>Operation Details</source>
-        <translation>操作详情</translation>
-    </message>
-    <message>
         <location filename="../src/pages/audit/log-list/log-list-view.cpp" line="119"/>
         <source>Apply</source>
         <translation>应用</translation>
