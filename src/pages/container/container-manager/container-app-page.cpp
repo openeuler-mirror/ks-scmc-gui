@@ -525,8 +525,9 @@ void ContainerAppPage::getUpdateAppEntryFinished(const QString objId, const QPai
         NotificationManager::sendNotify(tr("Update container app successful!"), "");
     }
     else
-        NotificationManager::sendNotify(tr("Update container app failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Update container app failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
 }
 
 void ContainerAppPage::getRemoveAppEntryFinished(const QString objId, const QPair<grpc::Status, container::RemoveAppEntryReply> &reply)
