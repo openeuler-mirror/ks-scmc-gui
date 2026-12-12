@@ -25,6 +25,7 @@ ConfigDelegate::ConfigDelegate(ConfigTableType whichTable, bool editContainer, Q
                << tr("ReadOnly");
     m_buildIn << "KS_SCMC_UUID"
               << "XAUTHORITY"
+              << "DISPLAY"
               << "/tmp/.X11-unix"
               << "/tmp/.xauth";
 }
