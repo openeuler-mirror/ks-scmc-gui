@@ -138,6 +138,7 @@ void TablePage::setOpBtnEnabled(OperatorButtonType type, bool enabled)
     }
 }
 
+
 void TablePage::setTableRowNum(int num)
 {
     m_model->setRowCount(num);
