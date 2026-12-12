@@ -25,6 +25,8 @@ public:
     static LoadConfiguration &Instance();
     LoadConfiguration(QObject *parent = nullptr);
     ~LoadConfiguration();
+    // 日志用：将 sshpass -p 后的口令替换为占位符，避免泄露 
+    static QString redactSshpassInCmdForLog(const QString &cmd);
     /** 与容器应用页一致：本机起终端 + SSH，在容器内图形环境执行 appexec（如 /app.sh） */
     bool startDetachedGraphicApp(const QString &nodeAddr, const QString &containerName, const QString &appexec, qint64 *pidOut = nullptr);
     QString getTerminalConfig(QString nodeAddr, QString containerName, QString appexec = "", int nodeSshPort = 0);
