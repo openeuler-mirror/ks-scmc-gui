@@ -683,6 +683,7 @@ bool ContainerAppPage::isGuiAppRunning(int appID)
         // pid < 0 的情况不应该发生，返回 false
         return false;
     }
+    return false; // 无本地 detached 记录时不应调用本函数；兜底避免未定义行为
 }
 
 ContainerAppDialog::ContainerAppDialog(int64_t nodeId, QString nodeAddr, std::string containerId, QString containerName, QWidget *parent) : KiranTitlebarWindow(parent)
