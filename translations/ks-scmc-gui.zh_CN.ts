@@ -376,6 +376,23 @@
         <source>Ok</source>
         <translation>是</translation>
     </message>
+    <message>
+        <location filename="../src/base/interface/container.cpp" line="485"/>
+        <source>Preparing export</source>
+        <translation>正在准备导出</translation>
+    </message>
+    <message>
+        <location filename="../src/base/interface/container.cpp" line="588"/>
+        <source>Saving to local</source>
+        <translation>正在保存到本地</translation>
+    </message>
+    <message>
+        <location filename="../src/base/interface/container.cpp" line="521"/>
+        <location filename="../src/base/interface/container.cpp" line="590"/>
+        <location filename="../src/base/interface/container.cpp" line="618"/>
+        <source>Export completed</source>
+        <translation>导出完成</translation>
+    </message>
 </context>
 <context>
     <name>ContainerAppDialog</name>
