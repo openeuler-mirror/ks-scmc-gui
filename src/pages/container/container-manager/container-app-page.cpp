@@ -541,8 +541,9 @@ void ContainerAppPage::getRemoveAppEntryFinished(const QString objId, const QPai
         NotificationManager::sendNotify(tr("Remove container app successful!"), "");
     }
     else
-        NotificationManager::sendNotify(tr("Remove container app failed!"),
-                                        reply.first.error_message().data());
+        MessageDialog::showInformation(tr("Remove container app failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
 }
 
 void ContainerAppPage::getRunAppEntryFinished(const QString objId, const QPair<grpc::Status, container::RunAppEntryReply> &reply)
