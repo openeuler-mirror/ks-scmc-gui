@@ -804,8 +804,19 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         auto status = m_statusMap[i.info().state().data()];
         QStandardItem *itemStatus = new QStandardItem(status.first);
         itemStatus->setForeground(QBrush(QColor(status.second)));
-        QStandardItem *itemImage = new QStandardItem(i.info().image().data());
 
+        // 应用状态：服务端检测容器内是否存在 /app.sh（1 有，0 无）
+        QString appStatusStr = tr("Offline");
+        QString appStatusColor = "#d30000";
+        if (i.info().app_script_present() == 1)
+        {
+            appStatusStr = tr("Online");
+            appStatusColor = "#00921b";
+        }
+        QStandardItem *itemAppStatus = new QStandardItem(appStatusStr);
+        itemAppStatus->setForeground(QBrush(QColor(appStatusColor)));
+
+        QStandardItem *itemImage = new QStandardItem(i.info().image().data());
         QStandardItem *itemNodeAddress = new QStandardItem(i.node_address().data());
 
         std::string strCpuPct = "0.0";
