@@ -530,14 +530,33 @@ QPair<grpc::Status, QString> Container::_exportBackup(const container::ExportBac
             r.first = grpc::Status(grpc::StatusCode::DEADLINE_EXCEEDED,
                                    QObject::tr("Response timeout").toStdString());
         }
+        if (!r.first.ok())
+        {
+            if (r.first.error_code() == grpc::StatusCode::CANCELLED)
+                lastDetail = tr("The transmission was cancelled.");
+            emit Common::getInstance().transferImageStatus(
+                IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, progress, lastDetail, transferSessionId);
+        }
+        else
+        {
+            progress = 100;
+            emit Common::getInstance().transferImageStatus(
+                IMAGE_TRANSMISSION_STATUS_UPLOADING_SUCCESSFUL, name, version, progress,
+                tr("Export completed"), transferSessionId);
+        }
+        Common::getInstance().stopTransfer(name, version, false, transferSessionId);
         TaskManager::instance().unregisterTask(rpcId);
         return r;
     }
 
+    emit Common::getInstance().transferImageStatus(
+        IMAGE_TRANSMISSION_STATUS_DOWNLOADING, name, version, 3,
+        tr("Preparing export"), transferSessionId);
+
     const auto size = reply.img_size();
     QString exportName = name + "-" + version;
     KLOG_DEBUG() << "export name:" << name << "export version:" << version << "export size:" << size;
-    Common::getInstance().stopTransfer(name, version, false);
+    Common::getInstance().stopTransfer(name, version, false, transferSessionId);
     if (Container::getInstance().m_exportList.contains(exportName))
     {
         r.first = grpc::Status(grpc::StatusCode::ALREADY_EXISTS, tr("The %1 backup is exporting,please wait a minute.").arg(exportName).toStdString());
