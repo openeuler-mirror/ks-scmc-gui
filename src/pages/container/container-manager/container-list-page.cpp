@@ -212,8 +212,14 @@ void ContainerListPage::onAppRun()
             continue;
         }
 
+        int sshPort = 0;
+        if (LoadConfiguration::loadCachedNodeSshPort(nodeId, nodeAddr, &sshPort) != LoadConfiguration::NodeSshPortResolveOk)
+        {
+            KLOG_WARNING() << "Skip graphic session, SSH port resolve failed for container:" << containerName;
+            continue;
+        }
         qint64 pid = 0;
-        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid))
+        if (LoadConfiguration::Instance().startDetachedGraphicApp(nodeAddr, containerName, appScript, &pid, sshPort))
         {
             saveAppScriptDetachedPid(nodeId, containerId, pid);
             ++okCount;
