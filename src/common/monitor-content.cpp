@@ -242,7 +242,16 @@ void MonitorContent::processCPUUsage(const container::MonitorHistoryReply &reply
     }
 
     chart.yStart = 0;
-    chart.yEnd = qMax(maxVal, 100 * cpuLimit);
+    if (m_containerId.empty())
+    {
+        // 主机 cadvisor cpu_usage_total：纵轴上限为整机核数 × 100%（可多核满载）
+        chart.yEnd = qMax(maxVal, 100 * cpuLimit);
+    }
+    else
+    {
+        // 容器 cpu_usage_scmc：值为相对 CPU 配额比例 0～1，与内存图一致固定 0～100%
+        chart.yEnd = 100;
+    }
     chart.yFormat = "%d%%";
     chart.yTitle = tr("CPU usage (%)");
 
