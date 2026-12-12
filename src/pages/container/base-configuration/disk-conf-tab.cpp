@@ -204,7 +204,7 @@ void DiskConfTab::setExtraDiskMode(bool enable)
         ui->lineEdit_mount_point->setPlaceholderText(tr("Mount point, e.g. /data"));
         ui->lineEdit_disk_name->setMaxLength(20);
         ui->lineEdit_disk_size->setValidator(new QDoubleValidator(0.01, 500.0, 2, ui->lineEdit_disk_size));
-        ui->lineEdit_disk_size->setPlaceholderText(tr("Extra disk size in GB, 0.01 to 500"));
+        ui->lineEdit_disk_size->setPlaceholderText(tr("0.01 to 500 GB"));
     }
     else
     {
