@@ -13,6 +13,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QVBoxLayout>
+#include "common/message-dialog.h"
 #include "notification-manager.h"
 #include "authorization-dialog.h"
 #include "user-configuration.h"
