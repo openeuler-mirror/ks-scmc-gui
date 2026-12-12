@@ -139,10 +139,7 @@ void ContainerAppPage::onRun(int row)
     // 判断app类型
     if (appInfo.value(CONTAINER_APP_IS_GUI).toBool())
     {
-        auto cmd = LoadConfiguration::Instance().getTerminalConfig(m_nodeAddr, m_containerName, appInfo.value(CONTAINER_APP_PATH).toString());
-        KLOG_DEBUG() << "Container app command:" << cmd;
-        
-        // 图形app则弹出终端
+        // 图形应用：本机终端 + SSH + access-container-gui 在容器内执行程序路径
         // 判断该应用程序是否已经在运行
         // 优先检查 detached 进程
         if (m_detachedPids.contains(appID))
