@@ -9,6 +9,7 @@
 #include <kiran-log/qt5-log-i.h>
 #include <QIntValidator>
 #include <QKeyEvent>
+#include "common/message-dialog.h"
 #include "notification-manager.h"
 #include "ui_node-config-page.h"
 NodeConfigPage::NodeConfigPage(QWidget *parent) : Page(parent),
