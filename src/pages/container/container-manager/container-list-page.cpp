@@ -671,34 +671,15 @@ void ContainerListPage::onTerminal(int row)
     qint64 nodeId = infoMap.value(NODE_ID).toLongLong();
     //    auto cmd = QString("%1 \"ssh -Xt root@%2 CONTAINER_NAME=%3 bash --rcfile %4\"")
     //                   .arg(TERMINAL_CMD, nodeAddr, containerName, BASHRC_FILE);
-    int sshPort = loadCachedNodeSshPort(nodeId);
-    if (sshPort > 0 && !isTcpPortReachable(nodeAddr, sshPort))
+    int sshPort = 0;
+    const auto portRes = LoadConfiguration::loadCachedNodeSshPort(nodeId, nodeAddr, &sshPort);
+    if (portRes != LoadConfiguration::NodeSshPortResolveOk)
     {
-        KLOG_INFO() << "Cached SSH port is unreachable, fallback to server query";
-        sshPort = 0;
-    }
-    if (sshPort <= 0)
-    {
-        auto reply = Node::getInstance().getNodeDefaultPort(nodeId);
-        if (!reply.first.ok())
-        {
-            KLOG_WARNING() << "Fetch SSH port from server failed:" << QString::fromStdString(reply.first.error_message());
+        if (portRes == LoadConfiguration::NodeSshPortResolveFetchFailed)
             NotificationManager::sendNotify(tr("Open terminal failed"), tr("Failed to fetch SSH port from server."));
-            return;
-        }
-
-        sshPort = reply.second.sshd_port();
-        if (sshPort > 0)
-        {
-            if (!isTcpPortReachable(nodeAddr, sshPort))
-            {
-                KLOG_WARNING() << "Fetched SSH port is unreachable:" << sshPort;
-                NotificationManager::sendNotify(tr("Open terminal failed"), tr("Fetched SSH port is unreachable."));
-                return;
-            }
-            saveCachedNodeSshPort(nodeId, sshPort);
-            KLOG_INFO() << "Updated cached SSH port:" << sshPort;
-        }
+        else
+            NotificationManager::sendNotify(tr("Open terminal failed"), tr("Fetched SSH port is unreachable."));
+        return;
     }
 
     auto cmd = withContainerTerminalTitle(
