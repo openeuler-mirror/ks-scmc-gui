@@ -92,6 +92,7 @@ private:
     bool m_listRequestInFlight = false;
     bool m_preserveCheckStateOnNextResult = false;
     bool m_showAuditOperationColumn = true;
+    QString m_uploadNodeCheckObjId;
 };
 
 #endif  // IMAGELISTPAGE_H
