@@ -336,10 +336,15 @@ KiranTitlebarWindow *NetworkListPage::createOperateDialog(NetworkIfsOperateType 
 
     QLabel *labName = new QLabel(QString("<font color=red>*</font>%1").arg(tr("Name:")), content);
     QLineEdit *lineEditName = new QLineEdit(content);
-    lineEditName->setMaxLength(4);
-    lineEditName->setValidator(new QRegularExpressionValidator(QRegularExpression("[a-zA-Z0-9]*"), lineEditName));
+    // 与 Linux 网卡名长度一致（IFNAMSIZ-1）；创建时名称与所选物理网卡同步，由只读框展示
+    lineEditName->setMaxLength(type == OPERATE_TYPE_CREATE ? 15 : 4);
+    lineEditName->setValidator(new QRegularExpressionValidator(
+        QRegularExpression(type == OPERATE_TYPE_CREATE ? "[a-zA-Z0-9._-]*" : "[a-zA-Z0-9]*"), lineEditName));
     lineEditName->setFixedHeight(36);
-    lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
+    if (type == OPERATE_TYPE_CREATE)
+        lineEditName->setPlaceholderText(QString());
+    else
+        lineEditName->setPlaceholderText(tr("Please input 1-4 alphanumeric characters"));
     if (!name.isEmpty())
         lineEditName->setText(name);
 
