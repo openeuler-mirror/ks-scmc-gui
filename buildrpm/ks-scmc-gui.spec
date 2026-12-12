@@ -1,6 +1,6 @@
 %global pkg_name ks-scmc-gui
 %global pkg_ver 1.2.1
-%global pkg_rel 21
+%global pkg_rel 22
 
 %global _is_grpc_plugins 1
 %global _is_generate_to_run 0
