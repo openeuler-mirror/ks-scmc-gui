@@ -24,7 +24,22 @@
 
 static std::string s_authKey = "";
 
-#define DEADLINE 8000
+/** Default gRPC deadline for most unary RPCs (milliseconds). */
+#define RPC_DEFAULT_DEADLINE_MS 8000
+
+/**
+ * Container / image service only: List, Inspect, MonitorHistory, ListTemplate, etc. (milliseconds).
+ */
+#define RPC_CONTAINER_IMAGE_QUERY_DEADLINE_MS (60 * 1000)
+
+/**
+ * Container / image unary mutations that previously used RPC_IMPL (8s default only).
+ * Does not replace CreateBackup (1h) or stream RPCs that had no client deadline.
+ */
+#define RPC_CONTAINER_IMAGE_MUTATION_DEADLINE_MS (5 * 60 * 1000)
+
+/** Legacy name used by user.cpp login/logout. */
+#define DEADLINE RPC_DEFAULT_DEADLINE_MS
 
 #define RPC_ASYNC(REPLY_TYPE, WORKER, CALLBACK, OBJID, ...)       \
     typedef QPair<grpc::Status, REPLY_TYPE> T;                    \
@@ -35,7 +50,7 @@ static std::string s_authKey = "";
         emit CALLBACK(OBJID, reply);                                        \
         delete watcher; });
 
-#define RPC_IMPL(REPLY_TYPE, STUB, RPC_NAME)                                                \
+#define RPC_IMPL_MS(REPLY_TYPE, STUB, RPC_NAME, DEADLINE_MS)                                \
     /*注册任务*/                                                                        \
     const QString rpcId = __func__ + QUuid::createUuid().toString();                        \
     QSharedPointer<grpc::ClientContext> context(new grpc::ClientContext());                 \
@@ -52,7 +67,8 @@ static std::string s_authKey = "";
         TaskManager::instance().unregisterTask(rpcId);                                      \
         return r;                                                                           \
     }                                                                                       \
-    auto deadline = std::chrono::system_clock::now() + std::chrono::milliseconds(DEADLINE); \
+    auto deadline = std::chrono::system_clock::now() +                                      \
+                    std::chrono::milliseconds(static_cast<int64_t>(DEADLINE_MS));           \
     context->set_deadline(deadline);                                                        \
     if (Common::getInstance().getAuthKey().size() > 0)                                      \
         context->AddMetadata("authorization", Common::getInstance().getAuthKey());          \
@@ -68,6 +84,9 @@ static std::string s_authKey = "";
     /*注销任务*/                                                                        \
     TaskManager::instance().unregisterTask(rpcId);                                          \
     return r;
+
+#define RPC_IMPL(REPLY_TYPE, STUB, RPC_NAME)                                                \
+    RPC_IMPL_MS(REPLY_TYPE, STUB, RPC_NAME, RPC_DEFAULT_DEADLINE_MS)
 
 enum ErrCode
 {

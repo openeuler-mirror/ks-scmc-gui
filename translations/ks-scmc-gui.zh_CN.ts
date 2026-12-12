@@ -1039,6 +1039,20 @@ The first characters must be letter or digit</source>
         <translation>运行容器失败！</translation>
     </message>
     <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="134"/>
+        <source>One or more selected containers are in maintenance and cannot be started.
+Please wait until maintenance is completed, or deselect those containers and try again.</source>
+        <translation>所选容器中存在处于维护状态的容器，无法执行运行操作。
+请等待维护完成，或取消选择这些容器后重试。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="136"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="160"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="155"/>
+        <source>Container &quot;%1&quot; is in maintenance and cannot be started.</source>
+        <translation>容器“%1”处于维护中，无法运行。</translation>
+    </message>
+    <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="468"/>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="489"/>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="510"/>
@@ -2468,6 +2482,30 @@ The first characters must be letter or digit</source>
         <location filename="../src/pages/image/image-list-page.cpp" line="547"/>
         <source>Input Password to Pass Image</source>
         <translation>请输入密码通过镜像审批</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1215"/>
+        <source>The image being uploaded</source>
+        <translation>当前上传镜像</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1217"/>
+        <source>The file upload completed, but the server did not confirm the final result.
+Refresh the image list and check whether image %1 has been created: if it has been created, the image is usually valid and can be used directly; if not, try uploading again.</source>
+        <translation>文件上传已完成，但服务端未确认最终结果。
+建议刷新镜像列表确认镜像“%1”是否已创建：若已创建，通常表示镜像有效并可直接使用；若未创建，请重试上传。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1265"/>
+        <source>The image being updated</source>
+        <translation>当前更新镜像</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/image-list-page.cpp" line="1261"/>
+        <source>The file update completed, but the server did not confirm the final result.
+Refresh the image list and check whether image %1 has been updated (for example, size or update time changed): if it has been updated, the image is usually valid; if not, try updating again.</source>
+        <translation>文件更新已完成，但服务端未确认最终结果。
+建议刷新镜像列表确认镜像“%1”是否已更新（例如大小或更新时间变化）：若已更新，通常表示镜像有效；若未更新，请重试更新。</translation>
     </message>
 </context>
 <context>
@@ -5451,31 +5489,41 @@ RestartPolicy: %2</source>
     </message>
     <message>
         <location filename="../src/pages/image/transmission-item.cpp" line="54"/>
+        <source>Calculating checksum</source>
+        <translation>正在计算校验值</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/transmission-item.cpp" line="58"/>
         <source>Uploading</source>
         <translation>上传中</translation>
     </message>
     <message>
-        <location filename="../src/pages/image/transmission-item.cpp" line="58"/>
+        <location filename="../src/pages/image/transmission-item.cpp" line="62"/>
+        <source>Awaiting server confirmation</source>
+        <translation>等待服务端确认</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/image/transmission-item.cpp" line="66"/>
         <source>Uploading failed</source>
         <translation>上传失败</translation>
     </message>
     <message>
-        <location filename="../src/pages/image/transmission-item.cpp" line="62"/>
+        <location filename="../src/pages/image/transmission-item.cpp" line="70"/>
         <source>Uploading successful</source>
         <translation>上传成功</translation>
     </message>
     <message>
-        <location filename="../src/pages/image/transmission-item.cpp" line="66"/>
+        <location filename="../src/pages/image/transmission-item.cpp" line="74"/>
         <source>Downloading</source>
         <translation>下载中</translation>
     </message>
     <message>
-        <location filename="../src/pages/image/transmission-item.cpp" line="70"/>
+        <location filename="../src/pages/image/transmission-item.cpp" line="78"/>
         <source>Downloading failed</source>
         <translation>下载失败</translation>
     </message>
     <message>
-        <location filename="../src/pages/image/transmission-item.cpp" line="74"/>
+        <location filename="../src/pages/image/transmission-item.cpp" line="82"/>
         <source>Downloading successful</source>
         <translation>下载成功</translation>
     </message>

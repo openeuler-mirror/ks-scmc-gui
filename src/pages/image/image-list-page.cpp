@@ -232,10 +232,11 @@ void ImageListPage::initImageConnect()
     connect(&Image::getInstance(), &Image::updateFinished, this, &ImageListPage::getUpdateResult, Qt::UniqueConnection);
     connect(&Image::getInstance(), &Image::downloadImageFinished, this, &ImageListPage::getDownloadImageResult, Qt::UniqueConnection);
     connect(&System::getInstance(), &System::getSecuritySwitchFinished, this, &ImageListPage::getSecuritySwitchResult, Qt::UniqueConnection);
-    connect(&Common::getInstance(), &Common::transferImageFinished, this, &ImageListPage::getTransferImageFinishedResult, Qt::BlockingQueuedConnection);
+    connect(&Common::getInstance(), &Common::transferImageFinished, this, &ImageListPage::getTransferImageFinishedResult, Qt::QueuedConnection);
+    connect(&Node::getInstance(), &Node::listNodeFinished, this, &ImageListPage::getListNodeBeforeUploadResult, Qt::UniqueConnection);
 }
 
-int ImageListPage::getImageFileInfo(const QString fileName, QString &strSha256, qint64 &fileSize)
+int ImageListPage::getImageFileInfo(const QString &fileName, const QString &imageName, const QString &version, QString &strSha256, qint64 &fileSize)
 {
     QFile f(fileName);
     if (!f.open(QIODevice::ReadOnly))
@@ -244,17 +245,41 @@ int ImageListPage::getImageFileInfo(const QString fileName, QString &strSha256, 
         return -1;
     }
 
+    fileSize = f.size();
+    if (fileSize <= 0)
+    {
+        f.close();
+        return -1;
+    }
+
     QCryptographicHash hash(QCryptographicHash::Sha256);
     QByteArray buffer(1024 * 1024, '\0');
     int bytesRead = 0;
+    qint64 totalRead = 0;
+    int progress = -1;
     while ((bytesRead = f.read(buffer.data(), buffer.size())) > 0)
     {
+        if (Common::getInstance().isTransferStoped(imageName, version))
+        {
+            KLOG_DEBUG() << "Checksum calculation interrupted";
+            f.close();
+            return -2;
+        }
         hash.addData(buffer.constData(), bytesRead);
+        totalRead += bytesRead;
+        const int prog = int((totalRead * 100.0) / fileSize);
+        if (prog != progress)
+        {
+            progress = prog;
+            const int overallPct = (prog * 30) / 100;
+            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_CALCULATING, imageName, version, overallPct);
+            QApplication::processEvents(QEventLoop::AllEvents, 5);
+        }
     }
     f.close();
 
     strSha256 = hash.result().toHex();
-    fileSize = f.size();
+    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_CALCULATING, imageName, version, 30);
     KLOG_DEBUG() << "Get file hash:" << strSha256 << ", fileSize:" << fileSize;
     return 0;
 }
@@ -661,17 +686,11 @@ void ImageListPage::uploadSaveSlot(QMap<QString, QString> Info)
 
     const QString imageFile = Info["Image File"];
     const QString signFile = Info["Sign File"];
+    const QString imageName = Info["Image Name"];
+    const QString imageVersion = Info["Image Version"];
+    Q_UNUSED(signFile);
     QString strSha256 = "";
-    qint64 fileSize = getImageFileSize(imageFile);
-    if (fileSize == 0)
-    {
-        MessageDialog::message(tr("Upload Image"),
-                               tr("Can't open \"%1\" file").arg(imageFile),
-                               tr("Please make sure the file exists!"),
-                               ":/images/warning.svg",
-                               MessageDialog::StandardButton::Ok);
-        return;
-    }
+    qint64 fileSize = 0;
 
 
     //    QString checkRet = checkImageLegality(imageFile);
@@ -686,25 +705,51 @@ void ImageListPage::uploadSaveSlot(QMap<QString, QString> Info)
     //    }
 
     // 在检查文件成功后再将其加入传输任务列表
-    if (!imageIsTransfering(Info["Image Name"], Info["Image Version"], tr("Upload Image")))
+    if (!imageIsTransfering(imageName, imageVersion, tr("Upload Image")))
     {
-        m_transferImages.append(Info["Image Name"] + "-" + Info["Image Version"]);
+        m_transferImages.append(imageName + "-" + imageVersion);
     }
     else
         return;
 
+    Common::getInstance().stopTransfer(imageName, imageVersion, false);
+    emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_CALCULATING, imageName, imageVersion, 0);
+    QApplication::processEvents(QEventLoop::AllEvents, 5);
+
+    if (getImageFileInfo(imageFile, imageName, imageVersion, strSha256, fileSize) != 0 ||
+        fileSize == 0 || strSha256.isEmpty())
+    {
+        m_transferImages.removeOne(imageName + "-" + imageVersion);
+        emit Common::getInstance().transferImageFinished(imageName, imageVersion);
+        if (Common::getInstance().isTransferStoped(imageName, imageVersion))
+        {
+            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, imageName, imageVersion, 0);
+            MessageDialog::message(tr("Upload Image"),
+                                   tr("Upload image failed!"),
+                                   tr("The transmission was cancelled."),
+                                   ":/images/error.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return;
+        }
+        MessageDialog::message(tr("Upload Image"),
+                               tr("Can't open \"%1\" file").arg(imageFile),
+                               tr("Please make sure the file exists and can be read!"),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     image::UploadRequest request;
     auto pInfo = request.mutable_info();
-    pInfo->set_name(Info["Image Name"].toStdString());
-    pInfo->set_version(Info["Image Version"].toStdString());
+    pInfo->set_name(imageName.toStdString());
+    pInfo->set_version(imageVersion.toStdString());
     QString suffix = "." + QFileInfo(imageFile).suffix();
     pInfo->set_type(suffix.toStdString());
     pInfo->set_checksum(strSha256.toStdString());
     pInfo->set_description(Info["Image Description"].toStdString());
     pInfo->set_size(fileSize);
 
-    Common::getInstance().stopTransfer(Info["Image Name"], Info["Image Version"], false);
-    m_uploadingImages[m_objId] = QPair<QString, QString>(Info["Image Name"], Info["Image Version"]);
+    m_uploadingImages[m_objId] = QPair<QString, QString>(imageName, imageVersion);
     Image::getInstance().uploadImage(m_objId, request, imageFile);
 }
 
@@ -721,20 +766,7 @@ void ImageListPage::updateSaveSlot(QMap<QString, QString> Info)
     bool check = false;
 
     if (!imageFile.isEmpty())
-    {
-        fileSize = getImageFileSize(imageFile);
-        if (fileSize == 0)
-        {
-            MessageDialog::message(tr("Update Image"),
-                                   tr("Can't open \"%1\" file").arg(imageFile),
-                                   tr("Please make sure the file exists!"),
-                                   ":/images/warning.svg",
-                                   MessageDialog::StandardButton::Ok);
-            return;
-        }
-        else
-            check = true;
-    }
+        check = true;
 
     // 在检查文件成功后再将其加入传输任务列表
     if (!imageIsTransfering(Info["Image Name"], Info["Image Version"], tr("Update Image")))
@@ -744,6 +776,39 @@ void ImageListPage::updateSaveSlot(QMap<QString, QString> Info)
     }
     else
         return;
+
+    if (check)
+    {
+        Common::getInstance().stopTransfer(Info["Image Name"], Info["Image Version"], false);
+        emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_CALCULATING, Info["Image Name"], Info["Image Version"], 0);
+        QApplication::processEvents(QEventLoop::AllEvents, 5);
+        if (getImageFileInfo(imageFile, Info["Image Name"], Info["Image Version"], strSha256, fileSize) != 0 ||
+            fileSize == 0 || strSha256.isEmpty())
+        {
+            m_transferImages.removeOne(Info["Image Name"] + "-" + Info["Image Version"]);
+            emit Common::getInstance().transferImageFinished(Info["Image Name"], Info["Image Version"]);
+            if (Common::getInstance().isTransferStoped(Info["Image Name"], Info["Image Version"]))
+            {
+                emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, Info["Image Name"], Info["Image Version"], 0);
+                MessageDialog::message(tr("Update Image"),
+                                       tr("Update image failed!"),
+                                       tr("The transmission was cancelled."),
+                                       ":/images/error.svg",
+                                       MessageDialog::StandardButton::Ok);
+                return;
+            }
+            MessageDialog::message(tr("Update Image"),
+                                   tr("Can't open \"%1\" file").arg(imageFile),
+                                   tr("Please make sure the file exists and can be read!"),
+                                   ":/images/warning.svg",
+                                   MessageDialog::StandardButton::Ok);
+            return;
+        }
+    }
+    else
+    {
+        fileSize = 0;
+    }
 
     image::UpdateRequest request;
     request.set_image_id(Info["Image Id"].toInt());
@@ -1155,17 +1220,31 @@ void ImageListPage::getUploadResult(const QString objId, const QPair<grpc::Statu
     }
     else
     {
+        QString name;
+        QString version;
         if (m_uploadingImages.contains(objId))
         {
             QPair<QString, QString> imageInfo = m_uploadingImages[objId];
-            QString name = imageInfo.first;
-            QString version = imageInfo.second;
-            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, 99);
+            name = imageInfo.first;
+            version = imageInfo.second;
+            emit Common::getInstance().transferImageStatus(IMAGE_TRANSMISSION_STATUS_UPLOADING_FAILED, name, version, 95);
             m_uploadingImages.remove(objId);
+        }
+        QString detail = QString::fromStdString(reply.first.error_message());
+        if (detail == QStringLiteral("UPLOAD_FINALIZE_FAILED"))
+        {
+            const QString imageDisplay = (name.isEmpty() || version.isEmpty())
+                                             ? tr("The image being uploaded")
+                                             : QStringLiteral("%1:%2").arg(name, version);
+            detail = tr("The file upload completed, but the server did not confirm the final result.\n"
+                        "Refresh the image list and check whether image %1 has been created: "
+                        "if it has been created, the image is usually valid and can be used directly; if not, try uploading again.")
+                         .arg(imageDisplay);
+            getImageList();
         }
         MessageDialog::message(tr("Upload Image"),
                                tr("Upload image failed!"),
-                               reply.first.error_message().data(),
+                               detail,
                                ":/images/error.svg",
                                MessageDialog::StandardButton::Ok);
     }
@@ -1183,9 +1262,18 @@ void ImageListPage::getUpdateResult(const QString objId, const QPair<grpc::Statu
     }
     else
     {
+        QString detail = QString::fromStdString(reply.first.error_message());
+        if (detail == QStringLiteral("UPLOAD_FINALIZE_FAILED"))
+        {
+            detail = tr("The file update completed, but the server did not confirm the final result.\n"
+                        "Refresh the image list and check whether image %1 has been updated (for example, size or update time changed): "
+                        "if it has been updated, the image is usually valid; if not, try updating again.")
+                         .arg(tr("The image being updated"));
+            getImageList();
+        }
         MessageDialog::message(tr("Update Image"),
                                tr("Update image failed!"),
-                               reply.first.error_message().data(),
+                               detail,
                                ":/images/error.svg",
                                MessageDialog::StandardButton::Ok);
     }

@@ -831,7 +831,10 @@ void MainWindow::onTransferItemDeleted(QString name, QString version, ImageTrans
         if (m_transferImages.contains(transferImage, Qt::CaseInsensitive))
         {
             QMutexLocker locker(&m_mutex);
-            if (status == IMAGE_TRANSMISSION_STATUS_DOWNLOADING || status == IMAGE_TRANSMISSION_STATUS_UPLOADING)
+            if (status == IMAGE_TRANSMISSION_STATUS_DOWNLOADING ||
+                status == IMAGE_TRANSMISSION_STATUS_UPLOADING ||
+                status == IMAGE_TRANSMISSION_STATUS_CALCULATING ||
+                status == IMAGE_TRANSMISSION_STATUS_UPLOADING_AWAIT_SERVER)
             {
                 Common::getInstance().stopTransfer(name, version, true);
             }
