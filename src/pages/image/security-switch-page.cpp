@@ -42,8 +42,9 @@ void SecuritySwitchPage::getSecuritySwitchResult(const QString objId, const QPai
     else
     {
         KLOG_WARNING() << "Get security switch result failed!" << reply.first.error_message().data();
-        NotificationManager::sendNotify(tr("Get security switch result failed!"),
-                                        QString::fromStdString(reply.first.error_message()));
+        MessageDialog::showInformation(tr("Get security switch result failed!"),
+                                       QString::fromStdString(reply.first.error_message()),
+                                       QStringLiteral(":/images/error.svg"));
     }
 }
 
