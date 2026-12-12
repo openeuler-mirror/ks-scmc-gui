@@ -734,11 +734,13 @@ void ContainerListPage::onTerminal(int row)
         }
     }
 
-    auto cmd = LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName, QString(), sshPort);
-
+    auto cmd = withContainerTerminalTitle(
+        LoadConfiguration::Instance().getTerminalConfig(nodeAddr, containerName, QString(), sshPort),
+        nodeAddr, containerName);
     KLOG_DEBUG() << "Terminal command:" << cmd;
-    QProcess proc;
-    proc.startDetached(cmd);
+    qint64 pid = 0;
+    if (!QProcess::startDetached(QStringLiteral("/bin/sh"), QStringList() << QStringLiteral("-c") << cmd, QString(), &pid))
+        KLOG_ERROR() << "Failed to start detached terminal for container:" << containerName;
 }
 
 void ContainerListPage::getContainerListResult(const QString objId, const QPair<grpc::Status, container::ListReply> &reply)
