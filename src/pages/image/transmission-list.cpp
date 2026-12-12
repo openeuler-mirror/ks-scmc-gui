@@ -56,9 +56,10 @@ void TransmissionList::addItem(QString name, QString version, ImageTransmissionS
     newItem = new QListWidgetItem(m_listWidget);
 
     customItem = new TransmissionItem(m_listWidget);
+    customItem->setTransferSessionId(transferSessionId);
     customItem->setName(name);
     customItem->setVersion(version);
-    customItem->setStatus(status);
+    customItem->setStatus(status, detail);
     customItem->setRate(rate);
 
     m_listWidget->addItem(newItem);
