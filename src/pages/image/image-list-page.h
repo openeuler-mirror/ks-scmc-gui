@@ -72,6 +72,7 @@ private slots:
     void getDownloadImageResult(const QString objId, const QPair<grpc::Status, downloadImageInfo> &reply);
     void getSecuritySwitchResult(const QString objId, const QPair<grpc::Status, sys::GetSecuritySwitchReply> &reply);
     void getTransferImageFinishedResult(QString name, QString version);
+    void getListNodeBeforeUploadResult(const QString objId, const QPair<grpc::Status, node::ListReply> &reply);
 
 signals:
     // void sigTransferImageInfo(ImageTransmissionStatus status, std::string name, std::string version, int rate);
