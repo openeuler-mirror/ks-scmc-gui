@@ -135,7 +135,7 @@ QPair<grpc::Status, image::UploadReply> Image::_uploadImage(image::UploadRequest
     }
 
     const auto imgFileSize = imgFile.size();
-    int64_t trans(0), progress(0);
+    int64_t trans(0); int progress(0);
     size_t n;
     char buf[CHUNK_SIZE];
 
