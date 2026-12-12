@@ -676,9 +676,13 @@ void ContainerListPage::onTerminal(int row)
     if (portRes != LoadConfiguration::NodeSshPortResolveOk)
     {
         if (portRes == LoadConfiguration::NodeSshPortResolveFetchFailed)
-            NotificationManager::sendNotify(tr("Open terminal failed"), tr("Failed to fetch SSH port from server."));
+            MessageDialog::showInformation(tr("Open terminal failed"),
+                                           tr("Failed to fetch SSH port from server."),
+                                           QStringLiteral(":/images/error.svg"));
         else
-            NotificationManager::sendNotify(tr("Open terminal failed"), tr("Fetched SSH port is unreachable."));
+            MessageDialog::showInformation(tr("Open terminal failed"),
+                                           tr("Fetched SSH port is unreachable."),
+                                           QStringLiteral(":/images/error.svg"));
         return;
     }
 
