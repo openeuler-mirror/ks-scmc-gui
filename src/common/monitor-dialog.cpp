@@ -14,7 +14,7 @@ MonitorDialog::MonitorDialog(int nodeId, const std::string &containerId = "", QW
     setTitle(tr("Monitor"));
     //#132957 应用级模态会阻塞主窗口输入，按照需求改为非模态窗口
     setWindowModality(Qt::NonModal);
-    setMonitorContent(nodeId, containerId);
+    refreshMonitor(nodeId, containerId);
 }
 
 QSize MonitorDialog::sizeHint() const
