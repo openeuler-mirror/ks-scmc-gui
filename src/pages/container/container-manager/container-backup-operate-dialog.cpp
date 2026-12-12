@@ -8,8 +8,8 @@
 #include <kiran-log/qt5-log-i.h>
 #include <widget-property-helper.h>
 #include <QDateTime>
-#include <QFileDialog>
 #include <QTextEdit>
+#include "common/file-dialog-helper.h"
 #include "ui_container-backup-operate-dialog.h"
 ContainerBackupOperateDialog::ContainerBackupOperateDialog(BackupOperateType type, QString backup, QWidget *parent) : KiranTitlebarWindow(parent),
                                                                                                                       ui(new Ui::ContainerBackupOperateDialog),
