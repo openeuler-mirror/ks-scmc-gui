@@ -13,7 +13,6 @@
 #include <QTimer>
 #include "base/interface/common.h"
 #include "base/interface/image.h"
-#include "base/interface/node.h"
 #include "base/interface/system.h"
 #include "image-operate-dialog.h"
 #include "table-page.h"
@@ -72,7 +71,6 @@ private slots:
     void getDownloadImageResult(const QString objId, const QPair<grpc::Status, downloadImageInfo> &reply);
     void getSecuritySwitchResult(const QString objId, const QPair<grpc::Status, sys::GetSecuritySwitchReply> &reply);
     void getTransferImageFinishedResult(QString name, QString version);
-    void getListNodeBeforeUploadResult(const QString objId, const QPair<grpc::Status, node::ListReply> &reply);
 
 signals:
     // void sigTransferImageInfo(ImageTransmissionStatus status, std::string name, std::string version, int rate);
@@ -92,7 +90,6 @@ private:
     bool m_listRequestInFlight = false;
     bool m_preserveCheckStateOnNextResult = false;
     bool m_showAuditOperationColumn = true;
-    QString m_uploadNodeCheckObjId;
 };
 
 #endif  // IMAGELISTPAGE_H

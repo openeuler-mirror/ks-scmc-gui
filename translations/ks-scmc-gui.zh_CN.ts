@@ -2333,23 +2333,11 @@ The first characters must be letter or digit</source>
         <translation>该操作不可恢复，确定要继续操作？</translation>
     </message>
     <message>
-        <location filename="../src/pages/image/image-list-page.cpp" line="514"/>
-        <location filename="../src/pages/image/image-list-page.cpp" line="523"/>
         <location filename="../src/pages/image/image-list-page.cpp" line="598"/>
         <location filename="../src/pages/image/image-list-page.cpp" line="617"/>
         <location filename="../src/pages/image/image-list-page.cpp" line="936"/>
         <source>Upload Image</source>
         <translation>上传镜像</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/image/image-list-page.cpp" line="515"/>
-        <source>Failed to load node list. Please try again.</source>
-        <translation>加载节点列表失败，请重试。</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/image/image-list-page.cpp" line="524"/>
-        <source>Please create a node in Node Management first, then upload the image.</source>
-        <translation>请先在节点管理中创建节点，再上传镜像。</translation>
     </message>
     <message>
         <location filename="../src/pages/image/image-list-page.cpp" line="599"/>
