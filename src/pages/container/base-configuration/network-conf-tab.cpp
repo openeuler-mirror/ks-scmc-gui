@@ -43,7 +43,9 @@ QString ipv4OutboundIfaceLinux(const QString &destIp)
 }  // namespace
 NetworkConfTab::NetworkConfTab(QWidget *parent) : QWidget(parent),
                                                   ui(new Ui::NetworkConfTab),
-                                                  m_virtNetwork("")
+                                                  m_virtNetwork(""),
+                                                  m_initialIp(""),
+                                                  m_initialInterface("")
 {
     ui->setupUi(this);
     initUI();
@@ -142,6 +144,8 @@ void NetworkConfTab::setNetworkInfo(container::NetworkConfig *networkCfg, QList<
                  << "mac:" << networkCfg->mac_address().data();
     KLOG_DEBUG() << "All network list:" << networkList;
     auto name = networkCfg->interface().data();
+    m_initialInterface = QString::fromStdString(name);
+    m_initialIp = QString::fromStdString(networkCfg->ip_address().data());
 
     ui->cb_virt_networkcard->clear();
     ui->cb_virt_networkcard->addItems(QStringList(networkList));
@@ -201,6 +205,8 @@ void NetworkConfTab::initVirtNetworkInfo(QList<QString> networks)
     ui->lineEdit_ip->clear();
     ui->download_speed_edit->setText("0");
     ui->upload_speed_edit->setText("0");
+    m_initialIp.clear();
+    m_initialInterface.clear();
 }
 
 QString NetworkConfTab::staticIpv4Text() const
@@ -231,6 +237,12 @@ bool NetworkConfTab::probeStaticIpv4ArpConflict(QString &detailOut) const
     return true;
 #else
     const QString ip = staticIpv4Text();
+    if (!m_initialIp.isEmpty() && ip == m_initialIp &&
+        !m_initialInterface.isEmpty() && currentInterfaceName() == m_initialInterface)
+    {
+        // Edit scenario: unchanged IP on same NIC is owned by current container itself.
+        return true;
+    }
     const QString arpingBin = arpingExecutable();
     const QString iface = ipv4OutboundIfaceLinux(ip);
     if (iface.isEmpty())
@@ -257,6 +269,13 @@ bool NetworkConfTab::probeStaticIpv4ArpConflict(QString &detailOut) const
     }
     return true;
 #endif
+}
+
+QString NetworkConfTab::currentInterfaceName() const
+{
+    const QString str = ui->cb_virt_networkcard->currentText();
+    const QString networkSplitStr = " (" + tr("Subnet");
+    return str.split(networkSplitStr).first();
 }
 
 void NetworkConfTab::initUI()

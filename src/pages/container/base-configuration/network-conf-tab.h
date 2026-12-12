@@ -36,6 +36,7 @@ public:
 
 private:
     void setVirtNetwork(QString virtNetwork);
+    QString currentInterfaceName() const;
 
 private:
     void initUI();
@@ -43,6 +44,8 @@ private:
 private:
     Ui::NetworkConfTab *ui;
     QString m_virtNetwork;
+    QString m_initialIp;
+    QString m_initialInterface;
 };
 
 #endif  // NETWORKCONFTAB_H
