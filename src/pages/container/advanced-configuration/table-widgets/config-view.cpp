@@ -93,13 +93,15 @@ QWidget *ConfigDelegate::createEditor(QWidget *parent, const QStyleOptionViewIte
         }
         pBox->setItemDelegate(new QStyledItemDelegate(parent));
         m_pComboBoxMode.append(pBox);
-        if (curPage)
+        if (curPage || builtIn)
             pBox->setDisabled(true);
         return pBox.data();
     }
     else if (index.column() == OPERATE_HEADER)
     {
         ConfigOperateWidget *pWidget = new ConfigOperateWidget(row, curPage, parent);
+        if (builtIn)
+            pWidget->setBuiltInMode(true);
         dealOperateSig(pWidget);
         // pWidget->setFocus();
         return pWidget;
