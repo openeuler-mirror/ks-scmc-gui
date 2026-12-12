@@ -11,6 +11,7 @@
 #include <QFileInfo>
 #include <QRegExpValidator>
 #include <QToolTip>
+#include "common/file-dialog-helper.h"
 #include "common/message-dialog.h"
 #include "ui_image-operate-dialog.h"
 ImageOperateDialog::ImageOperateDialog(ImageOperateType type, bool securityOpen, QWidget *parent) : KiranTitlebarWindow(parent),
