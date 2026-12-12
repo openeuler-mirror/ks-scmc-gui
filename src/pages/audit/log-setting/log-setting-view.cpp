@@ -10,6 +10,7 @@
 #include <QIntValidator>
 #include <QLabel>
 #include <QVBoxLayout>
+#include "common/message-dialog.h"
 #include "notification-manager.h"
 LogSettingView::LogSettingView(QWidget *parent) : Page(parent),
                                                   m_edit(nullptr),
