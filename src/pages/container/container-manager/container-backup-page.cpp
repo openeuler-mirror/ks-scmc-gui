@@ -380,8 +380,9 @@ void ContainerBackupPage::getResumeBackupFinished(const QString objId, const QPa
     }
     else
     {
-        NotificationManager::sendNotify(tr("Resume container backup failed!"),
-                                        tr("Error: %1").arg(reply.first.error_message().data()));
+        MessageDialog::showInformation(tr("Resume container backup failed!"),
+                                       tr("Error: %1").arg(QString::fromStdString(reply.first.error_message())),
+                                       QStringLiteral(":/images/error.svg"));
     }
 }
 
