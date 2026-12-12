@@ -22,13 +22,20 @@ QSize MonitorDialog::sizeHint() const
     return QSize(1630, 820);
 }
 
-void MonitorDialog::setMonitorContent(int nodeId, std::string containerId)
+void MonitorDialog::ensureMonitorContent()
 {
-    QVBoxLayout *mainVLayout = new QVBoxLayout(getWindowContentWidget());
+    if (m_monitorContent)
+    {
+        return;
+    }
+    auto *mainVLayout = new QVBoxLayout(getWindowContentWidget());
     mainVLayout->setMargin(0);
+    m_monitorContent = new MonitorContent(getWindowContentWidget());
+    mainVLayout->addWidget(m_monitorContent);
+}
 
-    MonitorContent *monitorContent = new MonitorContent(this);
-    monitorContent->setParent(getWindowContentWidget());
-    mainVLayout->addWidget(monitorContent);
-    monitorContent->updateMonitorInfo(nodeId, containerId);
+void MonitorDialog::refreshMonitor(int nodeId, const std::string &containerId)
+{
+    ensureMonitorContent();
+    m_monitorContent->updateMonitorInfo(nodeId, containerId);
 }
