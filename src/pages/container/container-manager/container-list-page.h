@@ -119,6 +119,8 @@ private:
     QMultiMap<int, QString> m_networksMap;
     QMap<int, NodeInfo *> m_nodeInfoMap;
     QStringList m_imageInfos;
+    /** key: nodeId|containerId */
+    QMap<QString, qint64> m_listAppScriptDetachedPids;
 };
 
 #endif  // CONTAINERLISTPAGE_H
