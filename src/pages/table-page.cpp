@@ -719,7 +719,6 @@ void TablePage::updateCheckStatus(bool toggled)
     int rowCounts = m_model->rowCount();
     int checkableNum = 0;
     bool haskRunningCtn = false;
-    bool hasOfflineApp = false;
 
     // 批量操作
     m_isBatchUpdating = true;
