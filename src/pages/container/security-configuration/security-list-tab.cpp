@@ -109,8 +109,12 @@ void SecurityListTab::setSecurityListInfo(container::SecurityConfig *securityCfg
     case NET_EXEC_WHITELIST:
     {
         if (!securityCfg->has_nproc_protection())
+        {
+            resetListWidget();
             return;
+        }
 
+        resetListWidget();
         auto processProtect = securityCfg->nproc_protection();
         if (processProtect.is_on())
             m_btnOpen->setChecked(true);
