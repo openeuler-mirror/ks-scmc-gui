@@ -32,6 +32,7 @@ public:
     bool getSecurityListInfo(container::SecurityConfig *securityCfg, QString &errMsg);
 
 private:
+    void resetListWidget();
     SecurityListItem *createItem(int index);
     void addItem();
     void deleteItem();
