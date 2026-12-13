@@ -95,6 +95,8 @@ private:
 
     /** 列表批量 /app.sh 图形会话的 PID 缓存（与 ContainerAppPage detached 逻辑一致，使用虚拟 appId 写入配置） */
     void hydrateAppScriptDetachedFromConfig(qint64 nodeId, const QString &containerId);
+    /** GUI 本地 /app.sh 图形会话是否仍存活（detached PID） */
+    bool isListAppScriptGraphicRunning(qint64 nodeId, const QString &containerId);
     bool trySkipIfAppScriptGraphicRunning(qint64 nodeId, const QString &containerId, const QString &containerName);
     void saveAppScriptDetachedPid(qint64 nodeId, const QString &containerId, qint64 pid);
     void removeAppScriptDetachedPid(qint64 nodeId, const QString &containerId);
