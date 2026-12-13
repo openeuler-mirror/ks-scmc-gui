@@ -25,7 +25,12 @@ arch=$(uname -m 2>/dev/null || uname -i)
 # normalize arch: x86_64, aarch64
 [[ "$arch" == "x86_64" || "$arch" == "amd64" ]] && arch="x86_64"
 [[ "$arch" == "aarch64" || "$arch" == "arm64" ]] && arch="aarch64"
-allow_os=("3.3-6" "3.4-4")
+# x86_64 支持 3.3 和 3.4，其他架构（aarch64）只支持 3.4
+if [[ "$arch" == "x86_64" ]]; then
+    allow_os=("3.3-6" "3.4-4")
+else
+    allow_os=("3.4-4")
+fi
 
 mock_build() {
 	mock_cfg=mock-${ky_version}-${arch}.cfg
