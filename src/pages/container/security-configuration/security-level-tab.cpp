@@ -7,7 +7,6 @@
 
 #include "security-level-tab.h"
 #include <kiran-log/qt5-log-i.h>
-#include <QEvent>
 #include <QObject>
 #include "ui_security-level-tab.h"
 
