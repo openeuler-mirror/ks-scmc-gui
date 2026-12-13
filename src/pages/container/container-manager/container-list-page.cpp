@@ -158,6 +158,17 @@ ContainerListPage::~ContainerListPage()
 void ContainerListPage::onBtnRun()
 {
     QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    QString runningName;
+    if (findFirstRunningContainer(rows, &runningName))
+    {
+        MessageDialog::message(tr("Start Container"),
+                               tr("Start container failed!"),
+                               tr("Container \"%1\" is already online.").arg(runningName),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     for (const auto &info : rows)
     {
         if (info.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_MAINTENANCE))
