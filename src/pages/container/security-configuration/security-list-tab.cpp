@@ -148,6 +148,7 @@ bool SecurityListTab::getSecurityListInfo(container::SecurityConfig *securityCfg
         auto emptyRowCount = 0;
         auto fileProtect = securityCfg->mutable_file_protection();
         fileProtect->set_is_on(m_isEnable);
+        fileProtect->clear_file_list();
         for (int i = 0; i < m_listWidget->count(); ++i)
         {
             auto listItem = m_listWidget->item(i);
