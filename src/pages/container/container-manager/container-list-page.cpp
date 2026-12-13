@@ -272,11 +272,12 @@ void ContainerListPage::onAppRun()
                                QString(),
                                ":/images/warning.svg",
                                MessageDialog::StandardButton::Ok);
-    }                     
-    else {
+    }
+    else
+    {
         MessageDialog::message(tr("Run Graphic Session"),
                                tr("No session started."),
-                               tr("Choose running containers that have the application script (/app.sh)."),
+                               tr("Choose running containers to start the graphic session."),
                                ":/images/error.svg",
                                MessageDialog::StandardButton::Ok);
     }
