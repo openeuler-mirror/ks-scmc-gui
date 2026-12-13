@@ -1158,6 +1158,11 @@ void ImageListPage::getListDBResult(const QString objId, const QPair<grpc::Statu
         setOpBtnEnabled(OPERATOR_BUTTON_TYPE_SINGLE, false);
     }
     emit sigUpdateAPproveTipSums(count);
+
+    if (!getSearchKey().isEmpty())
+    {
+        search();
+    }
 }
 
 void ImageListPage::setDelRow(const QString type1, const QString type2)
