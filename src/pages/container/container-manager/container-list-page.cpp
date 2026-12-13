@@ -460,13 +460,12 @@ void ContainerListPage::onAppRestart()
             KLOG_WARNING() << "Skip graphic /app.sh restart, container not running:" << containerName;
             continue;
         }
-        if (info.value(CONTAINER_APP_SCRIPT_PRESENT).toInt() != 1)
+        if (!Container::getInstance().checkAppScriptAvailable(nodeId, containerId))
         {
-            ++skipNoScriptCount;
-            KLOG_WARNING() << "Skip graphic /app.sh restart, script not present:" << containerName;
+            KLOG_WARNING() << containerName << " 容器未正确配置容器应用 /app.sh";
+            ++skipNoAppScriptCount;
             continue;
         }
-
         if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
             continue;
 
