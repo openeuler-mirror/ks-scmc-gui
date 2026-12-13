@@ -87,6 +87,10 @@ private:
     void getTemplateList();
     void getCheckedItemsId(QMap<int64_t, QStringList> &ids);
     void getItemId(int row, QMap<int64_t, QStringList> &ids);
+    void updateBatchOpButtonsFromSelection(bool hasRunningCtn);
+    bool isContainerAppOnline(const QMap<QString, QVariant> &info);
+    bool findFirstAppOnlineContainer(const QList<QMap<QString, QVariant>> &rows, QString *nameOut);
+    bool findFirstAppOfflineContainer(const QList<QMap<QString, QVariant>> &rows, QString *nameOut);
     void getContainerList();
     void getNetworkInfo(int64_t node_id);
     void getNodeInfo();
