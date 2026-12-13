@@ -46,7 +46,9 @@ fi
 
 if [[ "\${OS_VERSION}" && "\${ARCH_TYPE}" ]]; then
     echo "Current os is \${OS_VERSION}, arch is \${ARCH_TYPE}"
-    if [[ "\${OS_VERSION}" == "3.3-6" || "\${OS_VERSION}" > "3.3-6" ]] && [[ "\${ARCH_TYPE}" == "x86_64" ]]; then
+    if [[ "\${OS_VERSION}" == "3.4-4" ]]; then
+        RPM_PATH=\${CURR_PATH}/"3.4-4"/\${ARCH_TYPE}    
+    elif [[ "\${OS_VERSION}" == "3.3-6" || "\${OS_VERSION}" > "3.3-6" ]] && [[ "\${ARCH_TYPE}" == "x86_64" ]]; then
         RPM_PATH=\${CURR_PATH}/"3.3-6"/\${ARCH_TYPE}
     else
         echo "Cannot find os or arch"
