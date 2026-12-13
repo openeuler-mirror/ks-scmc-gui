@@ -1651,13 +1651,7 @@ void ContainerListPage::initButtons()
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_RESTART], SIGNAL(clicked()), this, SLOT(onBtnRestart()));
     connect(m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_DELETE], &QPushButton::clicked, this, &ContainerListPage::onBtnDelete);
 
-    connect(this, &ContainerListPage::sigDisableDelBtn,
-            [this](bool hasRunningCtn)
-            {
-                m_batchOpBtnMap[OPERATION_BUTTOM_CONTAINER_LIST_DELETE]->setDisabled(hasRunningCtn);
-                if (QPushButton *btn = m_batchOpBtnMap.value(OPERATION_BUTTOM_CONTAINER_LIST_APP_START_STOP))
-                    btn->setEnabled(true);
-            });
+    connect(this, &ContainerListPage::sigDisableDelBtn, this, &ContainerListPage::updateBatchOpButtonsFromSelection);
 
     addSingleOperationButton(btnCreate);
     QList<QPushButton *> batchBtns = m_batchOpBtnMap.values();
