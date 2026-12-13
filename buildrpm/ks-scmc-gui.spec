@@ -176,6 +176,9 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Wed Jul  1 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-27.ky3
+- Sync release version with ks-scmc 1.2.1-30.
+
 * Mon Jun  8 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-26.ky3
 - Extend virtual NIC create/delete timeout. (b:156325)
 - Fix container app operation issues. (b:158140)
