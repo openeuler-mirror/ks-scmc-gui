@@ -6,9 +6,28 @@
  */
 #include "config-view.h"
 #include <kiran-log/qt5-log-i.h>
+#include <QTableView>
 #include "common/message-dialog.h"
 #include "config-group.h"
 #include "config-operate-widget.h"
+
+namespace {
+QTableView *tableViewFromWidget(QWidget *widget)
+{
+    for (QWidget *w = widget; w; w = w->parentWidget())
+    {
+        if (auto *view = qobject_cast<QTableView *>(w))
+            return view;
+    }
+    return nullptr;
+}
+
+void syncLineEditToolTip(QLineEdit *edit)
+{
+    if (edit)
+        edit->setToolTip(edit->text());
+}
+}  // namespace
 
 ConfigView::ConfigView(Qt::Orientation orientation, QWidget *parent) : QHeaderView(orientation, parent)
 {
