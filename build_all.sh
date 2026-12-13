@@ -24,6 +24,7 @@ dobuild() {
 				cp -aR $SHELL_FOLDER/buildrpm/_buildres/${pkgname}-*.$arch.rpm $SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/$os/$arch
 				# for 3.3-6, also build for 3.4-4
 				if [[ "$os" == "3.3-6" && "$arch" == "x86_64" ]]; then
+				    rm -f $SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/$os/3.4-4/${pkgname}*
 				    cp -aR $SHELL_FOLDER/buildrpm/_buildres/${pkgname}-*.$arch.rpm $SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/3.4-4/$arch
 					deps_dir=$SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/$os/$arch
 					pushd "$deps_dir"
