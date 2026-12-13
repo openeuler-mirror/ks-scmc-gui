@@ -141,12 +141,12 @@ QPair<grpc::Status, network::RemoveIPtablesReply> Network::_removeIPtables(const
 
 QPair<grpc::Status, network::CreateNicReply> Network::_createNic(const network::CreateNicRequest &req)
 {
-    RPC_IMPL(network::CreateNicReply, network::Network::NewStub, CreateNic);
+    RPC_IMPL_MS(network::CreateNicReply, network::Network::NewStub, CreateNic, RPC_NETWORK_NIC_MUTATION_DEADLINE_MS);
 }
 
 QPair<grpc::Status, network::RemoveNicReply> Network::_removeNic(const network::RemoveNicRequest &req)
 {
-    RPC_IMPL(network::RemoveNicReply, network::Network::NewStub, RemoveNic);
+    RPC_IMPL_MS(network::RemoveNicReply, network::Network::NewStub, RemoveNic, RPC_NETWORK_NIC_MUTATION_DEADLINE_MS);
 }
 
 QPair<grpc::Status, network::UpdateNicReply> Network::_updateNic(const network::UpdateNicRequest &req)
