@@ -5906,8 +5906,8 @@ RestartPolicy: %2</source>
     </message>
     <message>
         <location filename="../src/pages/audit/warning-list/warning-list-view.cpp" line="62"/>
-        <source>Upadate Times</source>
-        <translation>更新时间</translation>
+        <source>Create Time</source>
+        <translation>创建时间</translation>
     </message>
     <message>
         <location filename="../src/pages/audit/warning-list/warning-list-view.cpp" line="63"/>
