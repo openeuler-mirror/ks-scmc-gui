@@ -127,6 +127,9 @@ void ContainerSetting::setTemplateList(QMultiMap<int, QPair<int, QString>> templ
 void ContainerSetting::setNodeInfos(QMap<int, NodeInfo *> nodeInfoMap)
 {
     m_nodeInfoMap = nodeInfoMap;
+    m_nodeTotalCPU.clear();
+    m_nodeTotalMemory.clear();
+    ui->cb_node->blockSignals(true);
     ui->cb_node->clear();
     auto iter = nodeInfoMap.begin();
     while (iter != nodeInfoMap.end())
