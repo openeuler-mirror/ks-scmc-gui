@@ -1511,13 +1511,6 @@ void ContainerSetting::onNodeSelectedChanged(int index)
     // 更新IPC列表
     auto ipcPage = qobject_cast<IPCTab *>(m_advancedConfStack->widget(TAB_CONFIG_GUIDE_ITEM_TYPE_IPC));
     ipcPage->update(nodeId);
-
-    if (m_type == CONTAINER_SETTING_TYPE_CONTAINER_CREATE || 
-        m_type == CONTAINER_SETTING_TYPE_TEMPLATE_CREATE)
-    {
-        Image::getInstance().listImage(m_objId, nodeId);
-        KLOG_WARNING() << "node selected, and list images";
-    }
 }
 
 void ContainerSetting::onTempSelectedChanged(QString newStr)
