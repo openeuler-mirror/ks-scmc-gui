@@ -176,14 +176,14 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
-* Sun Jun  8 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-26.ky3
+* Mon Jun  8 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-26.ky3
 - Extend virtual NIC create/delete timeout. (b:156325)
 - Fix container app operation issues. (b:158140)
 - Fix image search failure. (b:157358)
 - Fix image list not refresh on node switch in create container dialog. (b:158308)
 - Fix container shortcut button states. (158137)
 
-* Sun Jun  8 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-24.ky3
+* Mon Jun  8 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-24.ky3
 - Bundle sshpass in GUI run package for container terminal. (b:156003)
 - Skip bundled sshpass install when sshpass is already present.
 
