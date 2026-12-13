@@ -279,6 +279,17 @@ void ContainerListPage::onAppRun()
         return;
     }
 
+    QString appOnlineName;
+    if (findFirstAppOnlineContainer(rows, &appOnlineName))
+    {
+        MessageDialog::message(tr("Run Graphic Session"),
+                               tr("Run graphic session failed!"),
+                               tr("Container application \"%1\" is already online.").arg(appOnlineName),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     const QString appScript = QStringLiteral("/app.sh");
 
     int notRunningCount = 0;
