@@ -38,6 +38,9 @@ static std::string s_authKey = "";
  */
 #define RPC_CONTAINER_IMAGE_MUTATION_DEADLINE_MS (5 * 60 * 1000)
 
+/** Virtual NIC create/remove (macvlan + Docker network). */
+#define RPC_NETWORK_NIC_MUTATION_DEADLINE_MS (60 * 1000)
+
 /** Legacy name used by user.cpp login/logout. */
 #define DEADLINE RPC_DEFAULT_DEADLINE_MS
 
