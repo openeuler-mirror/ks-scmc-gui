@@ -417,6 +417,7 @@ void ContainerAppPage::guiAppStatus(int row, QProcess::ProcessState state)
             appInfo.insert(CONTAINER_APP_IS_RUNNING, false);
             dataItem->setData(appInfo);
         }
+        refreshTableRow(row);
     }
 }
 
