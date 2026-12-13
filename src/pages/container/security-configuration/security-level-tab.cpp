@@ -126,8 +126,6 @@ void SecurityLevelTab::initUI()
 
     ui->label_access_ctl->hide();
     ui->checkbox_access_ctl->hide();
-    ui->textEdit_level->setAcceptDrops(false);
-    ui->textEdit_level->viewport()->installEventFilter(this);
 
     QStringList keys;
     for (const auto &pair : m_securityLevelMap)
