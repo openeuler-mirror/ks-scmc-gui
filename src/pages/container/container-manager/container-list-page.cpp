@@ -789,7 +789,8 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         infoMap.insert(CONTAINER_STATUS, i.info().state().data());
         infoMap.insert(NODE_ADDRESS, i.node_address().data());
         infoMap.insert(CONTAINER_IMAGE, i.info().image().data());
-        infoMap.insert(CONTAINER_APP_SCRIPT_PRESENT, static_cast<int>(i.info().app_script_present()));
+        const bool appRunning = isListAppScriptGraphicRunning(nodeId, containerID);
+        infoMap.insert(CONTAINER_APP_IS_RUNNING, appRunning);
 
         QStandardItem *itemCheck = new QStandardItem();
         itemCheck->setCheckable(true);
