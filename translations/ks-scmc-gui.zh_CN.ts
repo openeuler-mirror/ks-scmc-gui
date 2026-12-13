@@ -1278,13 +1278,23 @@ Please wait until maintenance is completed, or deselect those containers and try
         <translation>请选择运行中的容器以启动图形会话。</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="235"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="248"/>
+        <source>%1 container is not running.</source>
+        <translation>%1 容器未运行。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="249"/>
+        <source>%1 container(s) are not running.</source>
+        <translation>有 %1 个容器未运行。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="261"/>
         <source>%1 container is not configured with the container application correctly.</source>
         <translation>%1 容器未正确配置容器应用</translation>
     </message>
     <message>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="275"/>
-        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="500"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="263"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="548"/>
         <source>%1 container(s) are not configured with an executable /app.sh.</source>
         <translation>有 %1 个容器未正确配置可执行的 /app.sh 应用程序。</translation>
     </message>
