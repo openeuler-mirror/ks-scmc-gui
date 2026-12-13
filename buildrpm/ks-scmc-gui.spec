@@ -182,6 +182,10 @@ killall ks-scmc-gui > /dev/null 2>&1 || true
 %{_sysconfdir}/ks-scmc-gui/*
 
 %changelog
+* Sun Jun  8 2026 zhangxiaoqi<zhangxiaoqi@kylinsec.com.cn> - 1.2.1-24.ky3
+- Bundle sshpass in GUI run package for container terminal. (b:156003)
+- Skip bundled sshpass install when sshpass is already present.
+
 * Mon Jun 1 2026 yubin<yubin@kylinsec.com.cn> - 1.2.1-23.ky3
 - Fix freeze on dragging container security level description (b:146099)
 - Move ks-license dependency to ks-scmc-gui (b:154692)
