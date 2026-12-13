@@ -260,7 +260,7 @@ void ContainerAppPage::onStop(int row)
                 m_detachedPids.remove(appID);
                 removeDetachedPidFromConfig(appID);
                 guiAppStatus(row, QProcess::ProcessState::NotRunning);
-                NotificationManager::sendNotify(tr("Stopped app(%1)").arg(appName), "");
+                NotificationManager::sendNotify(tr("Stop container app successful!"), "");
             }
             else if (pid == 0)
             {
