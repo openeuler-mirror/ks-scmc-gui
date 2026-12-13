@@ -119,11 +119,16 @@ RPM_NAMES=(
     "qt5-qtbase-devel-5.11.1-18.kb1.ky3_4.aarch64.rpm"
     "qt5-qtbase-gui-5.11.1-18.kb1.ky3_4.aarch64.rpm"
     "qt5-qtcharts-5.11.1-5.kb1.ky3.aarch64.rpm"
+    "qt5-qtmultimedia-5.11.1-6.kb1.ky3.aarch64.rpm"
+    "qt5-qtscript-5.11.1-5.kb1.ky3.aarch64.rpm"
     "qt5-qtx11extras-devel-5.11.1-6.kb1.ky3.aarch64.rpm"
     "qt5-rpm-macros-5.14.2-1.kb1.ky3.noarch.rpm"
     "re2-20200801-1.kb1.ky3.aarch64.rpm"
     "re2-devel-20200801-1.kb1.ky3.aarch64.rpm"
     "xcb-util-devel-0.4.0-13.kb1.ky3.aarch64.rpm"
+    "xerces-c-3.2.2-3.kb2.ky3.aarch64.rpm"
+    "xl2tpd-1.3.16-1.kb2.ky3_4.aarch64.rpm"
+    "zeromq-4.3.3-1.kb1.ky3.aarch64.rpm"
     "zlog-1.2.15-8.kb2.ky3_4.aarch64.rpm"
 )
 
