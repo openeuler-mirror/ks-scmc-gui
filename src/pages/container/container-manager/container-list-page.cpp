@@ -214,30 +214,70 @@ void ContainerListPage::onAppRun()
     }
 
     const QString appScript = QStringLiteral("/app.sh");
+
+    int notRunningCount = 0;
+    QString firstNotRunningName;
+    int noAppScriptCount = 0;
+    QString firstNoAppScriptName;
+    for (const auto &info : rows)
+    {
+        const QString containerName = info.value(CONTAINER_NAME).toString();
+        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
+        {
+            KLOG_WARNING() << "Skip graphic /app.sh run, container not running:" << containerName;
+            ++notRunningCount;
+            if (firstNotRunningName.isEmpty())
+                firstNotRunningName = containerName;
+            continue;
+        }
+
+        const qint64 nodeId = info.value(NODE_ID).toLongLong();
+        const QString containerId = info.value(CONTAINER_ID).toString();
+        if (!Container::getInstance().checkAppScriptAvailable(nodeId, containerId))
+        {
+            KLOG_WARNING() << containerName << " is not configured with the container application correctly /app.sh";
+            ++noAppScriptCount;
+            if (firstNoAppScriptName.isEmpty())
+                firstNoAppScriptName = containerName;
+        }
+    }
+
+    if (notRunningCount > 0)
+    {
+        const QString message = notRunningCount == 1
+                                    ? tr("%1 container is not running.").arg(firstNotRunningName)
+                                    : tr("%1 container(s) are not running.").arg(notRunningCount);
+        MessageDialog::message(tr("Run Graphic Session"),
+                               message,
+                               QString(),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
+    if (noAppScriptCount > 0)
+    {
+        const QString message = noAppScriptCount == 1
+                                    ? tr("%1 container is not configured with the container application correctly.")
+                                          .arg(firstNoAppScriptName)
+                                    : tr("%1 container(s) are not configured with an executable /app.sh.")
+                                          .arg(noAppScriptCount);
+        MessageDialog::message(tr("Run Graphic Session"),
+                               message,
+                               QString(),
+                               ":/images/warning.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     int okCount = 0;
     int alreadyRunningCount = 0;
     for (const auto &info : rows)
     {
-        if (info.value(CONTAINER_STATUS).toString() != QLatin1String(CONTAINER_STATUS_RUNNING))
-        {
-            KLOG_WARNING() << "Skip graphic /app.sh run, container not running:" << info.value(CONTAINER_NAME).toString();
-            continue;
-        }
         const qint64 nodeId = info.value(NODE_ID).toLongLong();
         const QString containerId = info.value(CONTAINER_ID).toString();
-        QString nodeAddr = info.value(NODE_ADDRESS).toString();
-        QString containerName = info.value(CONTAINER_NAME).toString();
-
-        if (!Container::getInstance().checkAppScriptAvailable(nodeId, containerId))
-        {
-            KLOG_WARNING() << containerName << " is not configured with the container application correctly /app.sh";
-            MessageDialog::message(tr("Run Graphic Session"),
-                                   tr("%1 container is not configured with the container application correctly.").arg(containerName),
-                                   QString(),
-                                   ":/images/warning.svg",
-                                   MessageDialog::StandardButton::Ok);
-            return;
-        }
+        const QString nodeAddr = info.value(NODE_ADDRESS).toString();
+        const QString containerName = info.value(CONTAINER_NAME).toString();
 
         if (trySkipIfAppScriptGraphicRunning(nodeId, containerId, containerName))
         {
