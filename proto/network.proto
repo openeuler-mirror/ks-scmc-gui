@@ -137,6 +137,7 @@ message NetworkInterface {
 
     bool is_up   = 21;  // 是否启用
     bool is_real = 22;  // 是否物理网卡
+    bool is_nvic_parent = 23;  // 是否为 [nvic].parent 配置的安全容器业务网口
 
     repeated ContainerNetwork containers = 31;
 }
