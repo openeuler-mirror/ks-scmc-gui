@@ -524,6 +524,17 @@ void ContainerListPage::onAppStop()
         return;
     }
 
+    QString appOfflineName;
+    if (findFirstAppOfflineContainer(rows, &appOfflineName))
+    {
+        MessageDialog::message(tr("Stop Graphic Session"),
+                               tr("Stop graphic session failed!"),
+                               tr("Container \"%1\" is already offline.").arg(appOfflineName),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     int killedCount = 0;
     int manualCloseCount = 0;
     int missingPidCount = 0;
