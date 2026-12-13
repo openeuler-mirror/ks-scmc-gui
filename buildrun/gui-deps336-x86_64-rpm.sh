@@ -13,9 +13,6 @@ JFROG_RPM_BASE="https://jfrog.kylinsec.com.cn/artifactory/dev-OS/ks-scmc-gui-dep
 RPM_URLS=(
 	# kiran-log
 	"kiran-log-2.4.0-5.kb3.x86_64.rpm"
-	"kiran-log-gtk3-2.4.0-5.kb3.x86_64.rpm"
-	"kiran-log-qt5-2.4.0-5.kb3.x86_64.rpm"
-	"zlog-1.2.15-5.kb11.x86_64.rpm"
 	# ks-license
 	"ks-license-client-2.7.9-8.ky3_3.x86_64.rpm"
 	"ks-license-gui-client-2.7.9-8.ky3_3.x86_64.rpm"
