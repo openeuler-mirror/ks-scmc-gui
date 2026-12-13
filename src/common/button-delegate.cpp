@@ -44,7 +44,10 @@ bool rowActionsHidden(const QAbstractItemModel *model, const QModelIndex &index)
 ButtonDelegate::ButtonDelegate(QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>> btnInfo, QObject *parent)
     : QStyledItemDelegate(parent),
       m_btnInfo(btnInfo),
-      m_menu(nullptr)
+      m_menu(nullptr),
+      m_actRun(nullptr),
+      m_actStop(nullptr),
+      m_actRestart(nullptr)
 {
     if (m_btnInfo.contains(ACTION_BUTTON_TYPE_MENU))
     {
