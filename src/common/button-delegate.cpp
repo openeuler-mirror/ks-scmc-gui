@@ -213,6 +213,8 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
         // 鼠标滑过
         case QEvent::MouseMove:
         {
+            if (disabled)
+                break;
             // 设置鼠标样式为手型
             QApplication::setOverrideCursor(Qt::PointingHandCursor);
 
