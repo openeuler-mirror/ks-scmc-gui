@@ -81,8 +81,12 @@ void SecurityListTab::setSecurityListInfo(container::SecurityConfig *securityCfg
     case EXEC_WHITELIST:
     {
         if (!securityCfg->has_proc_protection())
+        {
+            resetListWidget();
             return;
+        }
 
+        resetListWidget();
         auto processProtect = securityCfg->proc_protection();
         if (processProtect.is_on())
             m_btnOpen->setChecked(true);
