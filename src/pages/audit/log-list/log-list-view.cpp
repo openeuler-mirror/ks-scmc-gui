@@ -361,10 +361,11 @@ void LogListView::getListRuntime(const QString objId, const QPair<grpc::Status, 
         }
         else
         {
+            QStandardItem *itemDetail = new QStandardItem(QString::fromStdString(logging.detail()));
             QStandardItem *itemObj = new QStandardItem(QString::fromStdString(logging.target()));
             QStandardItem *itemUser = new QStandardItem(QString::fromStdString(logging.username()));
             setTableItems(row, 0,
-                          QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemObj << itemOpt << itemUser << itemRes);
+                          QList<QStandardItem *>() << itemCheck << itemUpdateTime << itemObj << itemOpt << itemUser << itemRes << itemDetail);
         }
         row++;
     }
