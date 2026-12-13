@@ -14,8 +14,8 @@ RPM_URLS=(
     # kiran-log
     "kiran-log-2.4.0-5.kb6.ky3_4.x86_64.rpm"
     # ks-license
-    "ks-license-client-2.7.9-35.ky3_4.x86_64.rpm"
-    "ks-license-gui-client-2.7.8-8.ky3_4.x86_64.rpm"
+    "ks-license-gui-client-2.7.9-4.ky3_3.x86_64.rpm"
+    "ks-license-client-2.7.11-8.ky3_3.x86_64.rpm"
     # container terminal (mate-terminal -e sshpass ...)
     "sshpass-1.06-1.kb1.ky3.x86_64.rpm"
 )
