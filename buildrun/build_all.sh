@@ -85,26 +85,24 @@ filter_installed_rpms() {
 }
 
 # upgrade kiran-log then ks-license (two steps)
+# 第 1 个参数：0 正常安装，1 强制安装；其余为 RPM 文件/通配符
 install_preflight_rpms() {
-    local rpms="" pkg nevra
-    for pkg in "\$@"; do
-        [[ -f "\$pkg" ]] || continue
-        nevra=\$(rpm -qp --queryformat '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' "\$pkg" 2>/dev/null | head -1)
-        if [[ -n "\$nevra" ]] && rpm -q "\$nevra" >/dev/null 2>&1; then
-            echo "软件包 \$nevra 已安装，跳过安装。" >&2
-            continue
-        fi
-        rpms="\$rpms \$pkg"
-    done
-    rpms="\${rpms# }"
+    local force_install=\$1
+    shift
+    local rpms
+    rpms=\$(filter_installed_rpms "\$@")
     if [[ -n "\$rpms" ]]; then
-        rpm -Uvh \$rpms --nodeps --force
+        if [[ "\$force_install" -eq 1 ]]; then
+            rpm -Uvh \$rpms --nodeps --force
+        else
+            rpm -Uvh \$rpms
+        fi
     fi
     rm -rf "\$@"
 }
 
-install_preflight_rpms kiran-log* zlog*
-install_preflight_rpms ks-license*
+install_preflight_rpms 0 kiran-log*
+install_preflight_rpms 1 ks-license*
 
 deppgs=\$(ls | grep -v '^$g_software_name')
 kspkgs=\$(ls | grep -E "^$g_software_name")
