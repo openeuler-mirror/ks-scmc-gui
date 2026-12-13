@@ -1274,8 +1274,19 @@ Please wait until maintenance is completed, or deselect those containers and try
     </message>
     <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="216"/>
-        <source>Choose running containers that have the application script (/app.sh).</source>
-        <translation>请选择运行中且具备应用程序脚本（/app.sh）的容器。</translation>
+        <source>Choose running containers to start the graphic session.</source>
+        <translation>请选择运行中的容器以启动图形会话。</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="235"/>
+        <source>%1 container is not configured with the container application correctly.</source>
+        <translation>%1 容器未正确配置容器应用</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="275"/>
+        <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="500"/>
+        <source>%1 container(s) are not configured with an executable /app.sh.</source>
+        <translation>有 %1 个容器未正确配置可执行的 /app.sh 应用程序。</translation>
     </message>
     <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="331"/>
