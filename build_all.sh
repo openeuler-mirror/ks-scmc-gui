@@ -20,7 +20,21 @@ dobuild() {
 				pushd $SHELL_FOLDER/buildrpm
 				bash ./build.sh "$1" $os
 				popd
+
 				cp -aR $SHELL_FOLDER/buildrpm/_buildres/${pkgname}-*.$arch.rpm $SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/$os/$arch
+				# for 3.3-6, also build for 3.4-4
+				if [[ "$os" == "3.3-6" && "$arch" == "x86_64" ]]; then
+				    cp -aR $SHELL_FOLDER/buildrpm/_buildres/${pkgname}-*.$arch.rpm $SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/3.4-4/$arch
+					deps_dir=$SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/$os/$arch
+					pushd "$deps_dir"
+					bash $SHELL_FOLDER/buildrun/gui-deps336-x86_64-rpm.sh
+					popd
+
+					deps_dir=$SHELL_FOLDER/buildrun/ks-run/$pkgname/$pkgver/3.4-4/$arch
+					pushd "$deps_dir"
+					bash $SHELL_FOLDER/buildrun/gui-deps344-x86_64-rpm.sh
+					popd
+				fi
 			fi
 		done
 	done
