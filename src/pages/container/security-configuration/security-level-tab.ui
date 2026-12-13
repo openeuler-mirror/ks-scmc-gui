@@ -106,6 +106,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SecurityLevelDescBrowser</class>
+   <extends>QTextBrowser</extends>
+   <header>container/security-configuration/security-level-desc-browser.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
