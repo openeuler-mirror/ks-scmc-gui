@@ -381,6 +381,13 @@ void ContainerListPage::onAppRun()
     if (okCount > 0)
     {
         KLOG_DEBUG() << "Started graphic session for " << okCount << " container(s).";
+        bool hasRunningCtn = false;
+        for (const auto &info : rows)
+        {
+            if (info.value(CONTAINER_STATUS).toString() == QLatin1String(CONTAINER_STATUS_RUNNING))
+                hasRunningCtn = true;
+        }
+        updateBatchOpButtonsFromSelection(hasRunningCtn);
     }
     else if (alreadyRunningCount > 0)
     {
