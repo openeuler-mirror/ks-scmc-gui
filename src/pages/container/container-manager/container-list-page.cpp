@@ -803,10 +803,10 @@ void ContainerListPage::getContainerListResult(const QString objId, const QPair<
         QStandardItem *itemStatus = new QStandardItem(status.first);
         itemStatus->setForeground(QBrush(QColor(status.second)));
 
-        // 应用状态：服务端检测容器内是否存在 /app.sh（1 有，0 无）
+        // 应用状态：GUI 本地 /app.sh 图形会话 detached PID 是否仍存活
         QString appStatusStr = tr("Offline");
         QString appStatusColor = "#d30000";
-        if (i.info().app_script_present() == 1)
+        if (appRunning)
         {
             appStatusStr = tr("Online");
             appStatusColor = "#00921b";
