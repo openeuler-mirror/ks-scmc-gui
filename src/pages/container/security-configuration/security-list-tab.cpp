@@ -245,6 +245,9 @@ bool SecurityListTab::getSecurityListInfo(container::SecurityConfig *securityCfg
                 return false;
             }
 
+            if (seenPaths.contains(filePath))
+                continue;
+            seenPaths.insert(filePath);
             processProtect->add_exe_list(filePath.toStdString());
         }
 
