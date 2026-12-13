@@ -149,21 +149,3 @@ void SecurityLevelTab::initUI()
 
     ui->cb_level->setCurrentText(m_securityLevelMap.value(LEVEL_NUM_5).first);  // 默认五级模板
 }
-
-bool SecurityLevelTab::eventFilter(QObject *obj, QEvent *event)
-{
-    if (obj == ui->textEdit_level->viewport())
-    {
-        switch (event->type())
-        {
-        case QEvent::DragEnter:
-        case QEvent::DragMove:
-        case QEvent::DragLeave:
-        case QEvent::Drop:
-            return true;
-        default:
-            break;
-        }
-    }
-    return QWidget::eventFilter(obj, event);
-}
