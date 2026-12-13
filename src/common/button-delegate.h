@@ -50,9 +50,14 @@ private slots:
     void onActTriggered(QAction* act);
 
 private:
+    void updateContainerMenuActions(const QAbstractItemModel *model, int row);
+
     QModelIndex m_index;
     QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>> m_btnInfo;
     QMenu* m_menu;
+    QAction* m_actRun;
+    QAction* m_actStop;
+    QAction* m_actRestart;
 };
 
 #endif  // BUTTONDELEGATE_H
