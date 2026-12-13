@@ -501,11 +501,16 @@ void ContainerListPage::onAppRestart()
                                ":/images/error.svg",
                                MessageDialog::StandardButton::Ok);
     }
-    else if (skipNotRunningCount > 0 || skipNoScriptCount > 0)
+    else if (skipNotRunningCount > 0 || skipNoAppScriptCount > 0)
     {
+        QString detail;
+        if (skipNoAppScriptCount > 0)
+            detail = tr("%1 container(s) are not configured with an executable /app.sh.").arg(skipNoAppScriptCount);
+        else
+            detail = tr("Select running containers to restart the graphic session.");
         MessageDialog::message(tr("Restart Graphic Session"),
                                tr("No graphic session restarted."),
-                               tr("Select running containers with the application script (/app.sh)."),
+                               detail,
                                ":/images/error.svg",
                                MessageDialog::StandardButton::Ok);
     }
