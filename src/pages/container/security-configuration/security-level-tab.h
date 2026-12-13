@@ -34,7 +34,6 @@ signals:
 
 private:
     void initUI();
-    bool eventFilter(QObject *obj, QEvent *event) override;
 
 private:
     Ui::SecurityLevelTab *ui;
