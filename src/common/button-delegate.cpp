@@ -56,9 +56,9 @@ ButtonDelegate::ButtonDelegate(QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>
         font.setPixelSize(12);
         m_menu->setFont(font);
         m_menu->setObjectName("moreInTableMenu");
-        m_menu->addAction(MENU_CONTAINER_RUN);
-        m_menu->addAction(MENU_CONTAINER_STOP);
-        m_menu->addAction(MENU_CONTAINER_RESTART);
+        m_actRun = m_menu->addAction(MENU_CONTAINER_RUN);
+        m_actStop = m_menu->addAction(MENU_CONTAINER_STOP);
+        m_actRestart = m_menu->addAction(MENU_CONTAINER_RESTART);
         m_menu->addAction(MENU_CONTAINER_GENERATE_TEMPLATE);
         m_menu->addAction(MENU_CONTAINER_UPDATE_IMAGE_VERSION);
         connect(m_menu, &QMenu::triggered, this, &ButtonDelegate::onActTriggered);
