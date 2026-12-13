@@ -29,12 +29,18 @@ function process_install_shell()
 ARCH_TYPE=\$(cat /etc/.kyinfo | sed 's/ //g' | grep ^arch= | awk -F= '{ print \$2 }')
 OS_VERSION="\$(cat /etc/.kyinfo | sed 's/ //g' | grep ^milestone | awk -F= '{print \$2}')"
 # task 46273, support new version format
-if [[ "\${OS_VERSION:0:2}" == "3-" ]];then
+# milestone 有两种格式：x86 为 "3-241114-2015"，ARM 为 "3.4-4A-2203-031747"
+# 先检查 milestone 前缀（ARM 直接判断），再 fallback 到 dist_id 提取（x86 用）
+if [[ "\${OS_VERSION}" == 3.4* ]]; then
+    OS_VERSION="3.4-4"
+elif [[ "\${OS_VERSION}" == 3.3* ]]; then
+    OS_VERSION="3.3-6"
+elif [[ "\${OS_VERSION:0:2}" == "3-" ]]; then
     TMP_VERSION="\$(cat /etc/.kyinfo | sed 's/ //g' | grep dist_id | tr '-' '\n' | tail -n 2 | head -n 1)"
     if [[ "\$TMP_VERSION" == "44"* ]];then
         OS_VERSION="3.4-4"
     elif [[ "\$TMP_VERSION" == "36"* ]];then
-	    OS_VERSION="3.3-6"
+	OS_VERSION="3.3-6"
     fi
 fi
 
