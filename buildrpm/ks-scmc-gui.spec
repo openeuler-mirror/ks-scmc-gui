@@ -78,6 +78,7 @@ BuildRequires: fcitx-qt5
 
 Requires:       ks-license-client
 Requires:       iputils
+Requires:       sshpass
 
 %if %{_is_generate_to_run} == 0
 %if "%{kylin_version}" == "3.3"
