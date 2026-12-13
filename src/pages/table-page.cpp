@@ -364,6 +364,7 @@ QString TablePage::getSearchKey()
 
 void TablePage::setSeachPageNone()
 {
+    ui->label_tips->setStyleSheet("");
     ui->label_tips->setText(tr("No search results were found!"));
     // ui->tableView->setFixedHeight(120);
     setOpBtnEnabled(OPERATOR_BUTTON_TYPE_BATCH, false);
