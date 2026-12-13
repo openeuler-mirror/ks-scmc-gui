@@ -1031,6 +1031,7 @@ void ContainerSetting::updateContainer()
 
     // extra disks（新增/删盘/改容量须离线；读写限速可运行中修改）
     request.clear_disks();
+    request.set_set_disks(true);
     for (int i = 1; i < m_diskPages.size(); ++i)
     {
         auto page = m_diskPages.at(i);
