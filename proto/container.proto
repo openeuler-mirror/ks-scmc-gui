@@ -372,6 +372,7 @@ message UpdateRequest {
     string                 ipcname         = 10;  // IPC 基准名称
     ContainerMiscConfig    misc_config     = 11;  // app 高可用
     repeated ContainerDisk disks           = 12;  // 额外挂载磁盘（离线操作）
+    bool                   set_disks       = 13;  // true 表示按 disks 全量替换（含空列表=删光额外盘）
 }
 
 message UpdateReply {}
