@@ -66,6 +66,7 @@ public:
     void setTips(QString text);
     int getRowCount();
     QStandardItem *getItem(int row, int col);
+    void refreshTableRow(int row);
     QList<QMap<QString, QVariant>> getCheckedItemInfo(int col);
     void sleep(int sec);
 
