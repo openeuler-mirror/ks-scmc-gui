@@ -1332,8 +1332,8 @@ Please wait until maintenance is completed, or deselect those containers and try
     </message>
     <message>
         <location filename="../src/pages/container/container-manager/container-list-page.cpp" line="437"/>
-        <source>Select running containers with the application script (/app.sh).</source>
-        <translation>请选择运行中且具备应用程序脚本（/app.sh）的容器。</translation>
+        <source>Select running containers to restart the graphic session.</source>
+        <translation>请选择运行中的容器以重启图形会话。</translation>
     </message>
 </context>
 <context>
