@@ -233,6 +233,8 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
         // 鼠标释放
         case QEvent::MouseButtonRelease:
         {
+            if (disabled)
+                break;
             switch (i.key())
             {
             case ACTION_BUTTON_TYPE_APP:
