@@ -69,22 +69,56 @@ fi
 # install pkg one by one, mariadb-server cannot be started
 cd \$RPM_PATH
 
-# upgrade kiran-log
-rpm -Uvh kiran-log* zlog* --nodeps --force
-rm -rf kiran-log* zlog*
+# Skip RPMs whose NEVRA is already installed.
+filter_installed_rpms() {
+    local out="" pkg nevra
+    for pkg in "\$@"; do
+        [[ -f "\$pkg" ]] || continue
+        nevra=\$(rpm -qp --queryformat '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' "\$pkg" 2>/dev/null | head -1)
+        if [[ -n "\$nevra" ]] && rpm -q "\$nevra" >/dev/null 2>&1; then
+            echo "软件包 \$nevra 已安装，跳过安装。" >&2
+            continue
+        fi
+        out="\$out \$pkg"
+    done
+    echo "\${out# }"
+}
 
-# upgrade ks-license
-rpm -Uvh ks-license* --nodeps --force
-rm -rf ks-license*
+# upgrade kiran-log then ks-license (two steps)
+install_preflight_rpms() {
+    local rpms="" pkg nevra
+    for pkg in "\$@"; do
+        [[ -f "\$pkg" ]] || continue
+        nevra=\$(rpm -qp --queryformat '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' "\$pkg" 2>/dev/null | head -1)
+        if [[ -n "\$nevra" ]] && rpm -q "\$nevra" >/dev/null 2>&1; then
+            echo "软件包 \$nevra 已安装，跳过安装。" >&2
+            continue
+        fi
+        rpms="\$rpms \$pkg"
+    done
+    rpms="\${rpms# }"
+    if [[ -n "\$rpms" ]]; then
+        rpm -Uvh \$rpms --nodeps --force
+    fi
+    rm -rf "\$@"
+}
+
+install_preflight_rpms kiran-log* zlog*
+install_preflight_rpms ks-license*
 
 deppgs=\$(ls | grep -v '^$g_software_name')
 kspkgs=\$(ls | grep -E "^$g_software_name")
 if [[ ! \$deppgs == "" ]];then
-    yum localinstall \$deppgs -y --nogpgcheck --disablerepo=*
-    if [[ \$? -ne 0 ]];then
-        echo "please make sure the repo is valid or remove all invalid repo"
-        exit 1
-    fi 
+    deppgs=\$(filter_installed_rpms \$deppgs)
+    if [[ -n "\$deppgs" ]]; then
+        yum localinstall \$deppgs -y --nogpgcheck --disablerepo=*
+        if [[ \$? -ne 0 ]];then
+            echo "please make sure the repo is valid or remove all invalid repo"
+            exit 1
+        fi
+    else
+        echo "依赖包均已安装，跳过 yum localinstall。"
+    fi
 fi
 
 sudo rpm -Uvh \$kspkgs --nodeps --force
