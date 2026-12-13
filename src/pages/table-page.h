@@ -116,8 +116,6 @@ signals:
     void sigItemEntered(const QModelIndex &index);  // 鼠标进入item
     void sigUpdatePaging(int);                      // 更新页面
     void sigDisableDelBtn(bool);
-    /** 选中项中存在应用离线（本地 /app.sh 图形会话未运行）时为 true，用于禁用批量应用启停 */
-    void sigDisableAppStartStopBtn(bool);
     void sigPagingSearch(QString);
     void sigRefreshSearchResult();  // 刷新搜索结果
 
