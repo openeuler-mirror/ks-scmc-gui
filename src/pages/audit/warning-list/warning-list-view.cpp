@@ -220,13 +220,13 @@ void WarningListView::getListWarningResult(const QString objId, const QPair<grpc
 
         QStandardItem *item_content = new QStandardItem(logging.detail().data());
 
-        QDateTime time = QDateTime::fromSecsSinceEpoch(logging.updated_at());
-        QString update = time.toString("yyyy/MM/dd hh:mm:ss");
-        QStandardItem *item_update_time = new QStandardItem(update);
+        QDateTime time = QDateTime::fromSecsSinceEpoch(logging.created_at());
+        QString created = time.toString("yyyy/MM/dd hh:mm:ss");
+        QStandardItem *item_create_time = new QStandardItem(created);
         if (is_showContainerName)
-            setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << item_container << item_node << item_status << item_content << item_update_time);
+            setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << item_container << item_node << item_status << item_content << item_create_time);
         else
-            setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << item_node << item_status << item_content << item_update_time);
+            setTableItems(row, 0, QList<QStandardItem *>() << itemCheck << item_node << item_status << item_content << item_create_time);
 
         // 恢复选中状态
         if (-1 != ids.indexOf(loging_id))
