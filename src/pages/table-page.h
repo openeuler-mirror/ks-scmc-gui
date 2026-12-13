@@ -72,7 +72,8 @@ public:
     void setPaging(int totalPages = 0);  // 设置分页
     void updatePaging(int page_no = 1);
     QString getSearchKey();
-    void setSeachPageNone();  // 搜索结果为空
+    void setSeachPageNone();     // 搜索结果为空
+    void setSearchPageSuccess(); // 搜索成功
     void hideSearchLine();    // 隐藏搜索框
 
     QString tooptipWordWrap(const QString &org);
