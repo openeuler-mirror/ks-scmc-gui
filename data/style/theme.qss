@@ -1303,7 +1303,7 @@ AuthorizationDialog #btn_cancel:hover
 }
 
 /************************************SecurityLevelTab********************************/
-SecurityLevelTab QTextEdit
+SecurityLevelTab QTextBrowser
 {
     background-color:#ffffff;
     color:#000000;
