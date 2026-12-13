@@ -223,6 +223,8 @@ bool SecurityListTab::getSecurityListInfo(container::SecurityConfig *securityCfg
         auto processProtect = securityCfg->mutable_nproc_protection();
         processProtect->set_protection_type(security::NET_WHITELIST);
         processProtect->set_is_on(m_isEnable);
+        processProtect->clear_exe_list();
+        QSet<QString> seenPaths;
         for (int i = 0; i < m_listWidget->count(); ++i)
         {
             auto listItem = m_listWidget->item(i);
