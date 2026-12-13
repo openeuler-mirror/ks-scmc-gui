@@ -200,6 +200,7 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
         {
             btnRect = QRect(option.rect.x() + BUTTON_SPACE + count * BUTTON_WIDTH + count * BUTTON_SPACE, option.rect.y() + BUTTON_TOP, BUTTON_WIDTH, BUTTON_HEIGHT);
         }
+        const bool disabled = isAppRunStopActionDisabled(i.key(), isRunning);
         // 鼠标位于按钮之上
         if (!btnRect.contains(pEvent->pos()))
         {
