@@ -214,6 +214,18 @@ void ContainerListPage::onBtnRun(QModelIndex index)
 
 void ContainerListPage::onBtnStop()
 {
+    QList<QMap<QString, QVariant>> rows = getCheckedItemInfo(1);
+    QString offlineName;
+    if (findFirstNonRunningContainer(rows, &offlineName))
+    {
+        MessageDialog::message(tr("Stop Container"),
+                               tr("Stop container failed!"),
+                               tr("Container \"%1\" is already offline.").arg(offlineName),
+                               ":/images/error.svg",
+                               MessageDialog::StandardButton::Ok);
+        return;
+    }
+
     QMap<int64_t, QStringList> ids;
     getCheckedItemsId(ids);
     if (!ids.empty())
