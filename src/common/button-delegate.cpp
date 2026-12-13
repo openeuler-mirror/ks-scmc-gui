@@ -201,23 +201,10 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
     {
         // 绘制按钮
         QRect btnRect;
-        if (i.value().second == tr("Refuse") ||
-            i.value().second == tr("Pass") ||
-            i.value().second == tr("Resume") ||
-            i.value().second == tr("Update") ||
-            i.value().second == tr("Remove") ||
-            i.value().second == tr("Readed") ||
-            i.value().second == tr("Ignore") ||
-            i.value().second == tr("Export") ||
-            i.value().second == tr("Run") ||
-            i.value().second == tr("Stop") ||
-            i.value().second == tr("Edit") ||
-            i.value().second == tr("Delete"))
+        if (isTextActionButton(i.key(), i.value().second))
             btnRect = QRect(option.rect.x() + TEXT_SPACE + TEXT_SPACE * count + count * TEXT_WIDTH, option.rect.y() + TEXT_TOP, TEXT_WIDTH, TEXT_HEIGHT);
         else
-        {
             btnRect = QRect(option.rect.x() + BUTTON_SPACE + count * BUTTON_WIDTH + count * BUTTON_SPACE, option.rect.y() + BUTTON_TOP, BUTTON_WIDTH, BUTTON_HEIGHT);
-        }
         const bool disabled = isAppRunStopActionDisabled(i.key(), isRunning);
         // 鼠标位于按钮之上
         if (!btnRect.contains(pEvent->pos()))
