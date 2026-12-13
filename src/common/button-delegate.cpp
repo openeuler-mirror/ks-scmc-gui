@@ -177,6 +177,7 @@ bool ButtonDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const
     QApplication::restoreOverrideCursor();
     int count = 0;
 
+    const bool isRunning = rowContainerAppRunning(model, index.row());
     QMap<ACTION_BUTTON_TYPE, QPair<QString, QString>>::const_iterator i = m_btnInfo.constBegin();
     while (i != m_btnInfo.constEnd())
     {
