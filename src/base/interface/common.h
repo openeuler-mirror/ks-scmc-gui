@@ -41,6 +41,12 @@ static std::string s_authKey = "";
 /** Virtual NIC create/remove (macvlan + Docker network). */
 #define RPC_NETWORK_NIC_MUTATION_DEADLINE_MS (60 * 1000)
 
+/**
+ * IPC baseline create/remove: agent may stop Docker container (ContainerStopGrace ~30s) then remove.
+ * Align with ks-scmc docker.AgentStopRemoveRPCTimeout (150s).
+ */
+#define RPC_IPC_MUTATION_DEADLINE_MS (150 * 1000)
+
 /** Legacy name used by user.cpp login/logout. */
 #define DEADLINE RPC_DEFAULT_DEADLINE_MS
 
