@@ -11,6 +11,7 @@
 #include <QPainter>
 #include <QPushButton>
 #include <QToolTip>
+#include "def.h"
 #define BUTTON_WIDTH 16
 #define BUTTON_HEIGHT 16
 #define BUTTON_SPACE 12
