@@ -9,12 +9,6 @@
 
 %global hide_container_in_node 1
 
-# %if (0%{?kylin_major_version} == 3 && 0%{?kylin_minor_version} == 4 && 0%{?kylin_sub_minor_version} >= 4) || \
-#     (0%{?kylin_major_version} == 3 && 0%{?kylin_minor_version} >= 5) ||  \
-#     (0%{?kylin_major_version} == 3 && 0%{?kylin_minor_version} == 3 && 0%{?kylin_sub_minor_version} == 6)
-# %global enable_set_palette 1
-# %endif
-
 %if (0%{?kylin_major_version} == 3 && 0%{?kylin_minor_version} == 4 && 0%{?kylin_sub_minor_version} >= 4)
 %global enable_set_palette 1
 %endif
