@@ -1457,10 +1457,40 @@ void ContainerSetting::onConfirm()
     }
 }
 
-void ContainerSetting::onNodeSelectedChanged(const QString &newStr)
+bool ContainerSetting::shouldRefreshImageOnNodeChange() const
 {
-    Q_UNUSED(newStr);
+    return m_type == CONTAINER_SETTING_TYPE_CONTAINER_CREATE ||
+           m_type == CONTAINER_SETTING_TYPE_TEMPLATE_CREATE ||
+           m_type == CONTAINER_SETTING_TYPE_CONTAINER_CREATE_FROM_TEMPLATE;
+}
+
+void ContainerSetting::refreshImageListForCurrentNode()
+{
+    if (!shouldRefreshImageOnNodeChange())
+    {
+        return;
+    }
+
     const int nodeId = ui->cb_node->currentData().toInt();
+    if (nodeId <= 0)
+    {
+        return;
+    }
+
+    Image::getInstance().listImage(m_objId, nodeId);
+    KLOG_DEBUG() << "Refresh image list for node id:" << nodeId;
+}
+
+void ContainerSetting::onNodeSelectedChanged(int index)
+{
+    if (index < 0)
+    {
+        return;
+    }
+
+    const int nodeId = ui->cb_node->itemData(index).toInt();
+    refreshImageListForCurrentNode();
+
     if (!m_nodeTotalCPU.contains(nodeId) || !m_nodeTotalMemory.contains(nodeId))
     {
         KLOG_WARNING() << "Ignore node selection without resource info, node id:" << nodeId;
