@@ -653,9 +653,6 @@ void TablePage::onItemChecked(QStandardItem *changeItem)
             {
                 if (infoMap.value(CONTAINER_STATUS).toString() == "running")
                     hasRunningCtn = true;
-                if (infoMap.contains(CONTAINER_APP_IS_RUNNING) &&
-                    !infoMap.value(CONTAINER_APP_IS_RUNNING).toBool())
-                    hasOfflineApp = true;
             }
         }
         // 若为单选，将其他选中复选框置为未选中
