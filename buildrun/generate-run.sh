@@ -32,7 +32,7 @@ ls -l $SRC_PATH > /dev/null 2>&1 || { echo "$SRC_PATH not exist"; exit 1; }
 echo "allowed os version: ${KS_ALLOW_OS[@]}"
 for KS_ARCH_NAME in ${KS_ALLOW_ARCH[@]}
 do
-    RPM_PATH=$SRC_PATH/3.3-6/${KS_ARCH_NAME}
+    RPM_PATH=$SRC_PATH/${KS_ALLOW_OS[0]}/${KS_ARCH_NAME}
     echo ${RPM_PATH}
     if [ ! -e ${RPM_PATH} ];then
         echo "${RPM_PATH} donot exist"
