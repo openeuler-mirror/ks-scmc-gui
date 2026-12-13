@@ -615,10 +615,7 @@ void TablePage::search()
                 setSeachPageNone();
                 return;
             }
-            // sort
-            ui->label_tips->clear();
-            if (m_isHeadCheckable)
-                m_headerView->setCheckable(true);
+            setSearchPageSuccess();
             // adjustTableSize();
         }
         else
