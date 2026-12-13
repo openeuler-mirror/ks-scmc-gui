@@ -283,6 +283,15 @@ QStandardItem *TablePage::getItem(int row, int col)
     return m_model->item(row, col);
 }
 
+void TablePage::refreshTableRow(int row)
+{
+    if (row < 0 || row >= m_model->rowCount())
+        return;
+    const QModelIndex topLeft = m_model->index(row, 0);
+    const QModelIndex bottomRight = m_model->index(row, m_model->columnCount() - 1);
+    emit m_model->dataChanged(topLeft, bottomRight);
+}
+
 QList<QMap<QString, QVariant>> TablePage::getCheckedItemInfo(int col)
 {
     QList<QMap<QString, QVariant>> checkedItemInfo;  // containerId,nodeId
