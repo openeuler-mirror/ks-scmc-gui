@@ -101,7 +101,10 @@ QWidget *ConfigDelegate::createEditor(QWidget *parent, const QStyleOptionViewIte
             pEdit->setStyleSheet(kDisabledLineEditStyle);
         else
             pEdit->setStyleSheet("QLineEdit{border:1px solid #E4E7ED;}");
-        return pEdit.data();
+        QLineEdit *edit = pEdit.data();
+        connect(edit, &QLineEdit::textChanged, edit, [edit](const QString &) { syncLineEditToolTip(edit); });
+        syncLineEditToolTip(edit);
+        return edit;
     }
     else if (index.column() == THIRD_COLUMN_HEADER)
     {
